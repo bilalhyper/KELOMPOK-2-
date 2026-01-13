@@ -1,0 +1,113 @@
+@extends('layouts.app')
+
+@section('title', 'Semua Produk')
+
+@section('content')
+    <div class="breadcrumbs">
+        <a href="/">HOME</a>
+        <i data-lucide="chevron-right"></i>
+        <span class="breadcrumb-current">PRODUCT</span>
+    </div>
+
+    <main>
+        <div class="product-grid-3" id="productGrid">
+            <!-- Products will be injected here -->
+        </div>
+    </main>
+@endsection
+
+@section('styles')
+    <style>
+        .product-card {
+            background: white;
+            border-radius: var(--radius-sm);
+            padding: 1.5rem;
+            transition: var(--transition);
+            cursor: pointer;
+            border: 1px solid rgba(0,0,0,0.05);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-card:hover {
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+        .product-image {
+            width: 100%;
+            aspect-ratio: 3/4;
+            background: #e5e5e5;
+            border-radius: 4px;
+            margin-bottom: 1.5rem;
+            overflow: hidden;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .product-info h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--text);
+        }
+
+        .product-price {
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: var(--text);
+        }
+
+        .product-meta {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 0.5rem;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        @media (max-width: 768px) {
+            .product-grid-3 {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+@endsection
+
+@section('scripts')
+    <script>
+        const products = @json($products);
+
+        function renderProducts(filter = "") {
+            const grid = document.getElementById('productGrid');
+            if (!grid) return;
+            
+            const filteredProducts = products.filter(p => p.name.toLowerCase().includes(filter.toLowerCase()));
+            
+            grid.innerHTML = filteredProducts.map(product => `
+                <div class="product-card" onclick="window.location='/product/${product.id}'">
+                    <div class="product-image">
+                        <img src="${product.image}" alt="${product.name}">
+                    </div>
+                    <div class="product-info">
+                        <h3>${product.name}</h3>
+                        <div class="product-meta">
+                            <span class="product-price">Rp${product.price.toLocaleString('id-ID')}</span>
+                            <span>0 Terjual</span>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+            
+            lucide.createIcons();
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderProducts();
+        });
+    </script>
+@endsection
