@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>@yield('title', 'MinimalShop') - Toko Online Terpercaya</title>
+    <title>@yield('title', 'Trans19 Adventure') - Sewa Trail & Jeep Bromo</title>
     
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -12,6 +12,10 @@
     
     <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- Lenis Smooth Scroll CDN -->
+    <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+    <link rel="stylesheet" href="https://unpkg.com/lenis@1.1.18/dist/lenis.css">
     
     <style>
         :root {
@@ -29,12 +33,32 @@
             --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
+        html {
+            scroll-behavior: smooth;
+        }
+
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
             font-family: 'Outfit', sans-serif;
         }
+
+        /* Global Scroll Reveal Animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal-delay-1 { transition-delay: 0.1s; }
+        .reveal-delay-2 { transition-delay: 0.2s; }
+        .reveal-delay-3 { transition-delay: 0.3s; }
 
         body {
             background-color: var(--bg);
@@ -48,123 +72,144 @@
             position: sticky;
             top: 0;
             z-index: 100;
-            background: rgba(255, 255, 255, 0.8);
-            backdrop-filter: blur(12px);
-            padding: 1rem 5%;
+            background: #0d0d0d;
+            padding: 1rem 3%; /* Reduced padding to move logo/profile to 'corners' */
             display: flex;
             align-items: center;
             justify-content: space-between;
-            border-bottom: 1px solid rgba(0,0,0,0.05);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
         }
 
-        .nav-left, .nav-right {
-            flex: 1;
+        .nav-left {
             display: flex;
             align-items: center;
         }
 
-        .nav-right {
-            justify-content: flex-end;
+        .brand-logo {
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 900;
+            font-size: 2rem;
+            font-style: italic;
+            letter-spacing: -1px;
+        }
+
+        .logo-trans {
+            color: #26a69a;
+            text-shadow: 0 0 10px rgba(38, 166, 154, 0.3);
+        }
+
+        .logo-19 {
+            color: #ff9800;
+            text-shadow: 0 0 10px rgba(255, 152, 0, 0.3);
         }
 
         .nav-center {
             display: flex;
+            gap: 2.5rem;
             align-items: center;
-            gap: 1rem;
-            flex: 2;
-            justify-content: center;
+            position: absolute;
+            left: 65%; /* Shifted further to the right as requested */
+            transform: translateX(-50%);
         }
 
-        .logo {
-            display: flex;
-            align-items: center;
+        .nav-link {
+            color: #a0a0a0;
             text-decoration: none;
-            cursor: pointer;
-        }
-
-        .logo {
-            font-weight: 800;
-            font-size: 1.8rem;
-            color: var(--text);
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            text-decoration: none;
-            cursor: pointer;
-            letter-spacing: 2px;
-        }
-
-        .menu-btn {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 0.6rem;
-            background: var(--primary-light);
-            border-radius: var(--radius-md);
-            color: var(--text);
-            cursor: pointer;
+            font-weight: 600;
+            font-size: 1rem;
+            padding: 4px 0;
             transition: var(--transition);
         }
 
-        .menu-btn:hover {
-            background: var(--primary);
+        .nav-link:hover {
             color: white;
         }
 
-        .search-container {
-            position: relative;
-            width: 300px;
+        .nav-link.active {
+            color: #ff8c00;
+            border-bottom: 2px solid #ff8c00;
         }
 
-        .search-container input {
-            width: 100%;
-            padding: 0.6rem 1rem 0.6rem 2.5rem;
-            border-radius: 99px;
-            border: none;
-            background: var(--primary-light);
-            font-size: 0.85rem;
-            outline: none;
-            transition: var(--transition);
-        }
-
-        .search-container input:focus {
-            box-shadow: 0 0 0 2px var(--primary);
-            background: #fff;
-        }
-
-        .search-icon {
-            position: absolute;
-            left: 0.8rem;
-            top: 50%;
-            transform: translateY(-50%);
-            color: var(--text-muted);
-            width: 16px;
-        }
-
-        .cart-btn {
+        .nav-right {
             display: flex;
             align-items: center;
-            gap: 0.5rem;
-            padding: 0.6rem 1.2rem;
-            background: var(--primary-light);
-            border-radius: 99px;
-            color: var(--text);
+        }
+
+        .profile-circle {
+            width: 42px;
+            height: 42px;
+            background-color: #d8d8d8;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+            color: #333;
+        }
+
+        .profile-circle:hover {
+            background-color: #e0e0e0;
+        }
+
+        /* Profile Dropdown */
+        .profile-dropdown {
+            position: relative;
+        }
+
+        .dropdown-menu {
+            position: absolute;
+            top: calc(100% + 15px);
+            right: 0;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            width: 200px;
+            display: none;
+            flex-direction: column;
+            padding: 0.5rem;
+            z-index: 1001;
+            border: 1px solid rgba(0,0,0,0.05);
+            animation: slideDown 0.3s ease-out;
+        }
+
+        @keyframes slideDown {
+            from { transform: translateY(-10px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .dropdown-menu.show {
+            display: flex;
+        }
+
+        .dropdown-item {
+            padding: 0.8rem 1rem;
+            text-decoration: none;
+            color: #1a1a1a;
             font-weight: 500;
-            cursor: pointer;
+            font-size: 0.9rem;
+            border-radius: 8px;
             transition: var(--transition);
-            position: relative;
-            white-space: nowrap;
+            display: flex;
+            align-items: center;
+            gap: 10px;
         }
 
-        .cart-btn:hover {
-            background: var(--primary);
-            color: white;
+        .dropdown-item:hover {
+            background-color: #f3f0ff;
+            color: #5840d4;
         }
 
-        .cart-badge {
-            position: absolute;
-            top: -5px;
-            right: -5px;
+        .dropdown-divider {
+            height: 1px;
+            background: rgba(0,0,0,0.05);
+            margin: 0.5rem 0;
+        }
+
+        .cart-badge-new {
             background: var(--accent);
             color: white;
             font-size: 0.7rem;
@@ -175,25 +220,9 @@
             align-items: center;
             justify-content: center;
             font-weight: 700;
+            margin-left: -5px;
         }
 
-        .profile-btn {
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            background: var(--surface);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            border: 2px solid transparent;
-            transition: var(--transition);
-            color: var(--text);
-        }
-
-        .profile-btn:hover {
-            border-color: var(--primary);
-        }
 
         /* Drawers (Menu & Cart) */
         .drawer {
@@ -224,6 +253,26 @@
 
         .cart-sidebar.open {
             right: 0;
+        }
+
+        /* Overlay */
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.4);
+            backdrop-filter: blur(4px);
+            z-index: 999;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+        }
+
+        .overlay.active {
+            opacity: 1;
+            visibility: visible;
         }
 
         /* Breadcrumbs */
@@ -497,12 +546,118 @@
             animation: fadeIn 0.6s ease-out forwards;
         }
 
+        /* Footer Styles */
+        footer {
+            background-color: #0d0d0d;
+            color: white;
+            padding: 5rem 10% 3rem 10%;
+            margin-top: 0;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr;
+            gap: 4rem;
+            margin-bottom: 4rem;
+        }
+
+        .footer-logo-col {
+            text-align: center;
+        }
+
+        .footer-logo-col p {
+            margin-top: 1.5rem;
+            color: #ffffff;
+            font-size: 1.1rem;
+            line-height: 1.6;
+            font-weight: 500;
+        }
+
+        .footer-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            color: white;
+            position: relative;
+        }
+
+        .footer-list {
+            list-style: none;
+        }
+
+        .footer-list li {
+            margin-bottom: 1.2rem;
+        }
+
+        .footer-link {
+            color: #ffffff;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 1.1rem;
+            transition: var(--transition);
+        }
+
+        .footer-link i {
+            width: 20px;
+            height: 20px;
+        }
+
+        .footer-link:hover {
+            color: #ff9800;
+        }
+
+        .footer-icon-orange {
+            color: #ff9800 !important;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #333;
+            padding-top: 2rem;
+            text-align: center;
+        }
+
+        .footer-copyright {
+            color: #cccccc;
+            margin-bottom: 1.5rem;
+            font-size: 1rem;
+            letter-spacing: 0.5px;
+        }
+
+        .footer-socials {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+        }
+
+        .footer-social-link {
+            color: white;
+            transition: var(--transition);
+        }
+
+        .footer-social-link:hover {
+            color: #ff9800;
+            transform: translateY(-3px);
+        }
+
         /* Mobile */
+        @media (max-width: 992px) {
+            .footer-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 3rem;
+            }
+            .footer-link {
+                justify-content: center;
+            }
+        }
+
         @media (max-width: 768px) {
             .drawer { width: 100%; }
             .menu-drawer { left: -100%; }
             .cart-sidebar { right: -100%; }
-            .nav-center .search-container { display: none; } /* Hide search on small mobile if needed */
+            .nav-center .search-container { display: none; }
         }
     </style>
     @yield('styles')
@@ -511,32 +666,40 @@
 
     <nav>
         <div class="nav-left">
-            <a href="/" class="logo">
-                <span>HNY STUDIO</span>
+            <a href="/" class="brand-logo">
+                <span class="logo-trans">TRANS</span><span class="logo-19">19</span>
             </a>
+        </div>
+
+        <div class="nav-center">
+            <a href="/" class="nav-link {{ Request::is('/') ? 'active' : '' }}">Home</a>
+            <a href="/#products-section" class="nav-link">Unit Rental</a>
+            <a href="/#paket-trip-section" class="nav-link">Paket Trip</a>
+            <a href="/cart" class="nav-link {{ Request::is('cart') ? 'active' : '' }}">Booking</a>
         </div>
         
-        <div class="nav-center">
-            <div class="menu-btn" id="menuToggle">
-                <i data-lucide="layout-grid"></i>
-            </div>
-            
-            <a href="/cart" class="cart-btn" id="cartToggleOpen">
-                <span>Keranjang</span>
-                <i data-lucide="shopping-cart"></i>
-                <div class="cart-badge" id="cartBadge">0</div>
-            </a>
-
-            <div class="search-container">
-                <i data-lucide="search" class="search-icon"></i>
-                <input type="text" placeholder="Cari..." id="searchInput">
-            </div>
-        </div>
-
         <div class="nav-right">
-            <a href="/profile" class="profile-btn">
-                <i data-lucide="user"></i>
-            </a>
+            <!-- Profile Dropdown Container -->
+            <div class="profile-dropdown">
+                <div class="profile-circle" id="profileToggle">
+                    <i data-lucide="user" style="width:24px; height:24px;"></i>
+                </div>
+                <div class="dropdown-menu" id="profileMenu">
+                    <a href="/login" class="dropdown-item">
+                        <i data-lucide="log-in" style="width:16px"></i>
+                        Login
+                    </a>
+                    <a href="/register" class="dropdown-item">
+                        <i data-lucide="user-plus" style="width:16px"></i>
+                        Register
+                    </a>
+                    <div class="dropdown-divider"></div>
+                    <a href="/admin/dashboard" class="dropdown-item">
+                        <i data-lucide="layout-dashboard" style="width:16px"></i>
+                        Admin Dashboard
+                    </a>
+                </div>
+            </div>
         </div>
     </nav>
 
@@ -548,21 +711,24 @@
         </div>
         <ul class="menu-list">
             <li class="menu-item">
-                <a href="/" class="menu-link">HOME</a>
+                <a href="/" class="menu-link">BERANDA</a>
+            </li>
+            <li class="menu-item">
+                <a href="/admin/dashboard" class="menu-link">DASHBOARD ADMIN</a>
             </li>
             <li class="menu-item">
                 <div class="menu-link has-submenu" data-target="product-submenu">
-                    PRODUCT
+                    PRODUK
                     <i data-lucide="chevron-down"></i>
                 </div>
                 <ul class="submenu active" id="product-submenu">
-                    <li><a href="/category/pria" class="submenu-link bold">Pria</a></li>
-                    <li><a href="/category/wanita" class="submenu-link bold">Wanita</a></li>
-                    <li><a href="/category/anak" class="submenu-link bold">Anak</a></li>
+                    <li><a href="/category/trail" class="submenu-link bold">Trail</a></li>
+                    <li><a href="/category/jeep" class="submenu-link bold">Jeep</a></li>
+                    <li><a href="/category/paket-trip" class="submenu-link bold">Paket Trip</a></li>
                 </ul>
             </li>
             <li class="menu-item">
-                <a href="/contact" class="menu-link">CONTACT</a>
+                <a href="/contact" class="menu-link">KONTAK</a>
             </li>
         </ul>
     </div>
@@ -589,6 +755,43 @@
     <div id="toast">Berhasil ditambahkan ke keranjang!</div>
 
     @yield('content')
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-logo-col">
+                <img src="{{ asset('images/logo.png') }}" alt="Trans19 Adventure" style="width: 220px;">
+                <p>Rental Motor Trail Malang Batu dan Bromo<br>Paket Jeep Bromo | Trip Wisata</p>
+            </div>
+            
+            <div class="footer-info-col">
+                <h3 class="footer-title">Tentang Kami</h3>
+                <ul class="footer-list">
+                    <li><a href="#" class="footer-link"><i data-lucide="layout-grid" class="footer-icon-orange"></i> Profil</a></li>
+                    <li><a href="#" class="footer-link"><i data-lucide="layout-grid" class="footer-icon-orange"></i> Kontak</a></li>
+                    <li><a href="#" class="footer-link"><i data-lucide="layout-grid" class="footer-icon-orange"></i> Blog</a></li>
+                    <li><a href="#" class="footer-link"><i data-lucide="layout-grid" class="footer-icon-orange"></i> Kerja sama</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-info-col">
+                <h3 class="footer-title">Hubungi Kami</h3>
+                <ul class="footer-list">
+                    <li><div class="footer-link"><i data-lucide="map-pin" class="footer-icon-orange"></i> Gadang Gg. 19 No.7, Gadang, Kec. Sukun, Kota Malang</div></li>
+                    <li><div class="footer-link"><i data-lucide="phone" class="footer-icon-orange"></i> +62 877-8141-4321</div></li>
+                    <li><div class="footer-link"><i data-lucide="mail" class="footer-icon-orange"></i> trans19trip@gmail.com</div></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p class="footer-copyright">Trans19 Adventure 2026 | Kelompok 2</p>
+            <div class="footer-socials">
+                <a href="#" class="footer-social-link"><i data-lucide="instagram"></i></a>
+                <a href="#" class="footer-social-link"><i data-lucide="facebook"></i></a>
+                <a href="#" class="footer-social-link"><i data-lucide="youtube"></i></a>
+            </div>
+        </div>
+    </footer>
 
     <script>
         // Use global products from layout if available, or empty array
@@ -698,50 +901,65 @@
             const menuDrawer = document.getElementById('menuDrawer');
             const cartSidebar = document.getElementById('cartSidebar');
             const overlay = document.getElementById('overlay');
+            const menuToggle = document.getElementById('menuToggle');
+            const cartToggleOpen = document.getElementById('cartToggleOpen');
+            const closeMenu = document.getElementById('closeMenu');
+            const closeCart = document.getElementById('closeCart');
             
             // Menu Toggle
-            document.getElementById('menuToggle').onclick = () => {
-                menuDrawer.classList.add('open');
-                overlay.classList.add('active');
-            };
+            if (menuToggle && menuDrawer && overlay) {
+                menuToggle.onclick = () => {
+                    menuDrawer.classList.add('open');
+                    overlay.classList.add('active');
+                };
+            }
 
-            document.getElementById('closeMenu').onclick = () => {
-                menuDrawer.classList.remove('open');
-                overlay.classList.remove('active');
-            };
+            if (closeMenu && menuDrawer && overlay) {
+                closeMenu.onclick = () => {
+                    menuDrawer.classList.remove('open');
+                    overlay.classList.remove('active');
+                };
+            }
 
             // Cart Toggle
-            const cartBtn = document.getElementById('cartToggleOpen');
-            if (cartBtn) {
-                cartBtn.onclick = (e) => {
+            if (cartToggleOpen) {
+                cartToggleOpen.onclick = (e) => {
                     window.location.href = '/cart';
                 };
             }
 
-            document.getElementById('closeCart').onclick = () => {
-                cartSidebar.classList.remove('open');
-                overlay.classList.remove('active');
-            };
+            if (closeCart && cartSidebar && overlay) {
+                closeCart.onclick = () => {
+                    cartSidebar.classList.remove('open');
+                    overlay.classList.remove('active');
+                };
+            }
 
-            overlay.onclick = () => {
-                menuDrawer.classList.remove('open');
-                cartSidebar.classList.remove('open');
-                overlay.classList.remove('active');
-            };
+            if (overlay) {
+                overlay.onclick = () => {
+                    if (menuDrawer) menuDrawer.classList.remove('open');
+                    if (cartSidebar) cartSidebar.classList.remove('open');
+                    overlay.classList.remove('active');
+                };
+            }
 
             // Submenu Toggle
             document.querySelectorAll('.has-submenu').forEach(link => {
                 link.onclick = (e) => {
                     const targetId = link.getAttribute('data-target');
                     const submenu = document.getElementById(targetId);
-                    submenu.classList.toggle('active');
-                    const icon = link.querySelector('i');
-                    if (submenu.classList.contains('active')) {
-                        icon.setAttribute('data-lucide', 'chevron-up');
-                    } else {
-                        icon.setAttribute('data-lucide', 'chevron-down');
+                    if (submenu) {
+                        submenu.classList.toggle('active');
+                        const icon = link.querySelector('i');
+                        if (icon) {
+                            if (submenu.classList.contains('active')) {
+                                icon.setAttribute('data-lucide', 'chevron-up');
+                            } else {
+                                icon.setAttribute('data-lucide', 'chevron-down');
+                            }
+                            lucide.createIcons();
+                        }
                     }
-                    lucide.createIcons();
                 };
             });
 
@@ -754,19 +972,79 @@
                         renderProducts(query);
                     } else if (typeof renderCartPage === 'function') {
                         renderCartPage(query);
-                    } else if (typeof renderRows === 'function') {
-                        // Special handling for homepage rows
-                        const cards = document.querySelectorAll('.product-card');
+                    } else if (typeof renderContent === 'function') {
+                        // Special handling for new homepage layout
+                        const cards = document.querySelectorAll('.product-card, .trip-card');
                         cards.forEach(card => {
                             const name = card.querySelector('h3').innerText.toLowerCase();
-                            card.style.display = name.includes(query) ? 'block' : 'none';
+                            card.style.display = name.includes(query) ? 'flex' : 'none';
                         });
                     }
                 };
             }
+
+            // Profile Dropdown Toggle
+            const profileToggle = document.getElementById('profileToggle');
+            const profileMenu = document.getElementById('profileMenu');
+            if (profileToggle && profileMenu) {
+                profileToggle.onclick = (e) => {
+                    e.stopPropagation();
+                    profileMenu.classList.toggle('show');
+                };
+
+                document.addEventListener('click', () => {
+                    profileMenu.classList.remove('show');
+                });
+
+                profileMenu.onclick = (e) => {
+                    e.stopPropagation();
+                };
+            }
         }
 
-        document.addEventListener('DOMContentLoaded', initData);
+        function initScrollReveal() {
+            const reveals = document.querySelectorAll('.reveal');
+            
+            const revealObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                    }
+                });
+            }, {
+                threshold: 0.1,
+                rootMargin: "0px 0px -50px 0px"
+            });
+
+            reveals.forEach(reveal => {
+                revealObserver.observe(reveal);
+            });
+        }
+
+        function initLenis() {
+            const lenis = new Lenis({
+                duration: 1.2,
+                easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+                direction: 'vertical',
+                gestureDirection: 'vertical',
+                smoothHover: true,
+                smoothWheel: true,
+                touchMultiplier: 2,
+            });
+
+            function raf(time) {
+                lenis.raf(time);
+                requestAnimationFrame(raf);
+            }
+
+            requestAnimationFrame(raf);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            initData(); // initData exists in app.blade.php
+            initLenis(); // Initialize Ultra Smooth Scrolling
+            initScrollReveal();
+        });
     </script>
     @yield('scripts')
 
