@@ -4,6 +4,10 @@
 @section('page_title', 'Halaman Laporan')
 
 @section('admin_content')
+    <div class="page-actions">
+        <a href="#" class="btn-tambah">Tambah Laporan</a>
+    </div>
+
     <div class="admin-table-card">
         <table>
             <thead>

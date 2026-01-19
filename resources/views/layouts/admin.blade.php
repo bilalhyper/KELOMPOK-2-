@@ -139,10 +139,10 @@
 
         .top-bar {
             background: white;
-            border-bottom: 2px solid #ddd;
+            border-bottom: 1px solid #e0e0e0;
             display: flex;
             align-items: center;
-            padding: 1.5rem 2.5rem; /* Further reduced equal padding */
+            padding: 1.5rem 2.5rem;
             position: sticky;
             top: 0;
             z-index: 50;
@@ -161,6 +161,27 @@
             padding: 2.5rem;
         }
 
+        /* Page Actions */
+        .page-actions {
+            margin-bottom: 2rem;
+        }
+
+        .btn-tambah {
+            display: inline-block;
+            background-color: var(--active-orange);
+            color: white;
+            padding: 0.6rem 1.5rem;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: 0.3s;
+        }
+
+        .btn-tambah:hover {
+            background-color: #e67300;
+        }
+
         /* Dashboard Stats Cards */
         .stats-grid {
             display: grid;
@@ -173,7 +194,7 @@
             background: white;
             padding: 1.5rem;
             border-radius: 12px;
-            box-shadow: var(--card-shadow);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
             display: flex;
             align-items: center;
             gap: 1.5rem;
@@ -203,40 +224,40 @@
 
         /* Table Styles */
         .admin-table-card {
-            background: #fdfdfd;
+            background: #ffffff;
             border-radius: 0;
-            margin-top: 2rem;
-            max-width: 900px;
+            margin-top: 1rem;
+            max-width: 100%;
         }
 
         table {
             width: 100%;
             border-collapse: collapse;
-            border: 1px solid #c0c0c0;
+            border: 1px solid #dcdcdc;
         }
 
         th {
             background: #ffffff;
             text-align: center;
-            padding: 1.2rem;
-            font-size: 1.2rem;
+            padding: 1.2rem 1rem;
+            font-size: 1.1rem;
             font-weight: 700;
-            color: #333;
-            border: 1px solid #c0c0c0;
+            color: #000;
+            border: 1px solid #dcdcdc;
         }
 
         td {
-            padding: 1.2rem;
-            font-size: 1.1rem;
-            border: 1px solid #c0c0c0;
+            padding: 1.2rem 1rem;
+            font-size: 1rem;
+            border: 1px solid #dcdcdc;
             text-align: center;
             font-weight: 400;
             color: #333;
-            background: #fafafa;
+            background: rgba(173, 173, 173, 0.09);
         }
         
-        tbody tr:nth-child(odd) td {
-            background: #ffffff;
+        tbody tr td {
+            background: rgba(173, 173, 173, 0.09);
         }
 
         .status-badge {

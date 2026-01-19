@@ -4,6 +4,10 @@
 @section('page_title', 'Halaman Trip Wisata')
 
 @section('admin_content')
+    <div class="page-actions">
+        <a href="#" class="btn-tambah">Tambah Trip</a>
+    </div>
+
     <div class="admin-table-card">
         <table>
             <thead>
