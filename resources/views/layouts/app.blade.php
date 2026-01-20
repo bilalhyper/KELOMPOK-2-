@@ -675,7 +675,7 @@
             <a href="/" class="nav-link {{ Request::is('/') ? 'active' : '' }}">Home</a>
             <a href="/#products-section" class="nav-link">Unit Rental</a>
             <a href="/#paket-trip-section" class="nav-link">Paket Trip</a>
-            <a href="/cart" class="nav-link {{ Request::is('cart') ? 'active' : '' }}">Booking</a>
+            <a href="/history" class="nav-link {{ Request::is('history') ? 'active' : '' }}">Riwayat</a>
         </div>
         
         <div class="nav-right">
@@ -685,15 +685,6 @@
                     <i data-lucide="user" style="width:24px; height:24px;"></i>
                 </div>
                 <div class="dropdown-menu" id="profileMenu">
-                    <a href="/login" class="dropdown-item">
-                        <i data-lucide="log-in" style="width:16px"></i>
-                        Login
-                    </a>
-                    <a href="/register" class="dropdown-item">
-                        <i data-lucide="user-plus" style="width:16px"></i>
-                        Register
-                    </a>
-                    <div class="dropdown-divider"></div>
                     <a href="/admin/dashboard" class="dropdown-item">
                         <i data-lucide="layout-dashboard" style="width:16px"></i>
                         Admin Dashboard
@@ -733,24 +724,8 @@
         </ul>
     </div>
 
-    <!-- Cart Sidebar -->
     <div class="overlay" id="overlay"></div>
-    <div class="drawer cart-sidebar" id="cartSidebar">
-        <div class="drawer-header">
-            <h3>Keranjang</h3>
-            <i data-lucide="x" class="close-drawer" id="closeCart"></i>
-        </div>
-        <div class="cart-items" id="cartItems">
-            <!-- Cart items will be injected here -->
-        </div>
-        <div class="cart-footer">
-            <div class="total-row">
-                <span>Total</span>
-                <span id="cartTotal">Rp0</span>
-            </div>
-            <button class="checkout-btn">Checkout Sekarang</button>
-        </div>
-    </div>
+
 
     <div id="toast">Berhasil ditambahkan ke keranjang!</div>
 
@@ -902,9 +877,7 @@
             const cartSidebar = document.getElementById('cartSidebar');
             const overlay = document.getElementById('overlay');
             const menuToggle = document.getElementById('menuToggle');
-            const cartToggleOpen = document.getElementById('cartToggleOpen');
             const closeMenu = document.getElementById('closeMenu');
-            const closeCart = document.getElementById('closeCart');
             
             // Menu Toggle
             if (menuToggle && menuDrawer && overlay) {
@@ -921,24 +894,9 @@
                 };
             }
 
-            // Cart Toggle
-            if (cartToggleOpen) {
-                cartToggleOpen.onclick = (e) => {
-                    window.location.href = '/cart';
-                };
-            }
-
-            if (closeCart && cartSidebar && overlay) {
-                closeCart.onclick = () => {
-                    cartSidebar.classList.remove('open');
-                    overlay.classList.remove('active');
-                };
-            }
-
             if (overlay) {
                 overlay.onclick = () => {
                     if (menuDrawer) menuDrawer.classList.remove('open');
-                    if (cartSidebar) cartSidebar.classList.remove('open');
                     overlay.classList.remove('active');
                 };
             }

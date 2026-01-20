@@ -6,8 +6,6 @@
     <div class="breadcrumbs">
         <a href="/">HOME</a>
         <i data-lucide="chevron-right"></i>
-        <a href="/products">PRODUCT</a>
-        <i data-lucide="chevron-right"></i>
         <span class="breadcrumb-current">{{ strtoupper($categoryName) }}</span>
     </div>
 

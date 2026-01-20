@@ -5,46 +5,53 @@
 
 @section('styles')
 <style>
-    .order-categories {
+    .admin-content-wrapper {
+        display: flex;
+        flex-direction: column;
+        gap: 2rem;
+        padding-bottom: 2rem;
+    }
+
+    /* Category Cards Row */
+    .category-cards {
         display: grid;
         grid-template-columns: repeat(4, 1fr);
-        gap: 20px;
-        margin-bottom: 2rem;
+        gap: 1.5rem;
     }
 
     .category-card {
         background: white;
-        border: 1px solid #999;
-        border-radius: 20px;
-        height: 180px;
-        padding: 15px 20px;
-        position: relative;
-    }
-
-    .category-card span {
-        font-weight: 700;
+        border: 1px solid #666; /* Thin dark border as in image */
+        border-radius: 15px;
+        height: 140px;
+        display: flex;
+        align-items: flex-start;
+        padding: 1.2rem;
         font-size: 1.1rem;
+        font-weight: 500;
         color: #000;
     }
 
-    .section-card {
+    /* Section Container */
+    .section-container {
         background: white;
-        border: 1px solid #999;
+        border: 1px solid #666;
         border-radius: 20px;
-        padding: 30px;
-        margin-bottom: 2rem;
+        padding: 2rem;
     }
 
     .section-title {
         font-size: 1.8rem;
-        font-weight: 700;
-        margin-bottom: 1.5rem;
+        font-weight: 500;
         color: #000;
+        margin-bottom: 2rem;
     }
 
+    /* Custom Table Styles to match image */
     .custom-table {
         width: 100%;
         border-collapse: collapse;
+        margin-top: 1rem;
     }
 
     .custom-table th {
@@ -53,98 +60,126 @@
         font-size: 1.1rem;
         font-weight: 400;
         color: #333;
+        border: none;
         border-bottom: 2px solid #999;
-        background: transparent !important;
-        border-right: none !important;
-        border-left: none !important;
-        border-top: none !important;
+        background: transparent;
     }
 
     .custom-table td {
         padding: 1rem;
-        text-align: center;
         font-size: 1.1rem;
-        border-bottom: 1px solid #999;
-        background: transparent !important;
-        border-right: none !important;
-        border-left: none !important;
+        color: #000;
+        border: none;
+        border-bottom: 1px solid #ccc;
+        background: transparent;
+        text-align: center;
     }
 
     .custom-table tr:last-child td {
         border-bottom: none;
     }
 
-    .btn-status {
-        display: inline-block;
+    /* Specific for Status Unit Buttons */
+    .status-badge-container {
+        display: flex;
+        justify-content: center;
+        gap: 1.5rem;
+        align-items: center;
+    }
+
+    .badge-text {
+        font-size: 1.1rem;
+        color: #000;
+    }
+
+    .btn-status-orange {
         background: #f57c00;
         color: white;
-        padding: 5px 20px;
-        border-radius: 10px;
-        text-decoration: none;
-        font-weight: 600;
-        font-size: 0.9rem;
+        border: none;
+        padding: 0.5rem 2rem;
+        border-radius: 12px;
+        font-size: 1.1rem;
+        font-weight: 500;
+        cursor: pointer;
+        min-width: 120px;
     }
 
-    .text-link {
-        color: #333;
-        text-decoration: none;
+    /* Bottom table specific */
+    .bottom-table-container {
+        min-height: 250px;
     }
 
-    .text-link:hover {
-        text-decoration: underline;
+    .bottom-table th {
+        border-bottom: 2px solid #ccc;
     }
 </style>
 @endsection
 
 @section('admin_content')
-    <div class="order-categories">
-        <div class="category-card"><span>Motor</span></div>
-        <div class="category-card"><span>Jeep</span></div>
+<div class="admin-content-wrapper">
+    <!-- Top Row: Cards -->
+    <div class="category-cards">
+        <div class="category-card">Motor</div>
+        <div class="category-card">Jeep</div>
         <div class="category-card"></div>
         <div class="category-card"></div>
     </div>
 
-    <div class="section-card">
+    <!-- Section: Status Unit -->
+    <div class="section-container">
         <h3 class="section-title">Status Unit</h3>
         <table class="custom-table">
             <thead>
                 <tr>
                     <th style="width: 40%;">Unit</th>
                     <th style="width: 20%;">Jumlah Unit</th>
-                    <th style="width: 40%;" colspan="2">Status</th>
+                    <th style="width: 40%;">Status</th>
                 </tr>
             </thead>
             <tbody>
                 <tr>
                     <td>Trail Honda CRF 150</td>
                     <td>9</td>
-                    <td>Tersedia</td>
-                    <td><a href="#" class="btn-status">Disewa</a></td>
+                    <td>
+                        <div class="status-badge-container">
+                            <span class="badge-text">Tersedia</span>
+                            <button class="btn-status-orange">Disewa</button>
+                        </div>
+                    </td>
                 </tr>
                 <tr>
                     <td>Trail Yamaha WR155</td>
                     <td>5</td>
-                    <td><a href="#" class="btn-status">Tersedia</a></td>
-                    <td>Disewa</td>
+                    <td>
+                        <div class="status-badge-container">
+                            <button class="btn-status-orange">Tersedia</button>
+                            <span class="badge-text">Disewa</span>
+                        </div>
+                    </td>
                 </tr>
                 <tr>
                     <td>Jeep</td>
                     <td>4</td>
-                    <td>Tersedia</td>
-                    <td><a href="#" class="btn-status">Disewa</a></td>
+                    <td>
+                        <div class="status-badge-container">
+                            <span class="badge-text">Tersedia</span>
+                            <button class="btn-status-orange">Disewa</button>
+                        </div>
+                    </td>
                 </tr>
             </tbody>
         </table>
     </div>
 
-    <div class="section-card">
-        <table class="custom-table">
+    <!-- Section: Recent Orders (Bottom Table) -->
+    <div class="section-container bottom-table-container">
+        <table class="custom-table bottom-table">
             <thead>
                 <tr>
-                    <th style="width: 25%;">Nama</th>
-                    <th style="width: 25%;">Jenis</th>
-                    <th style="width: 25%;">Tanggal</th>
-                    <th style="width: 25%;">Status</th>
+                    <th>Nama</th>
+                    <th>Jenis</th>
+                    <th>Tanggal</th>
+                    <th>Status</th>
                 </tr>
             </thead>
             <tbody>
@@ -169,4 +204,11 @@
             </tbody>
         </table>
     </div>
+</div>
+@endsection
+
+@section('scripts')
+<script>
+    // Lucide icons are handled by layout
+</script>
 @endsection

@@ -65,4 +65,17 @@ class ProductController extends Controller
         
         return view('product-detail', compact('product'));
     }
+
+    public function checkout(Request $request, $id)
+    {
+        $allProducts = $this->getProducts();
+        $product = collect($allProducts)->firstWhere('id', (int)$id);
+        
+        if (!$product) abort(404);
+
+        $type = $request->query('type', 'weekend');
+        $price = $type === 'weekend' ? ($product['price_weekend'] ?? $product['price']) : ($product['price_weekday'] ?? $product['price']);
+        
+        return view('checkout', compact('product', 'type', 'price'));
+    }
 }

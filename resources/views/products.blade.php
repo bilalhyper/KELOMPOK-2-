@@ -6,7 +6,7 @@
     <div class="breadcrumbs">
         <a href="/">HOME</a>
         <i data-lucide="chevron-right"></i>
-        <span class="breadcrumb-current">PRODUCT</span>
+        <span class="breadcrumb-current">SEMUA PRODUK</span>
     </div>
 
     <main>
