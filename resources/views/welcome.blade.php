@@ -51,7 +51,7 @@
         <!-- Paket Trip Section -->
         <div class="trip-section reveal" id="paket-trip-section">
             <div class="section-container">
-                <h2 class="section-title centered">PAKET TRIP</h2>
+                <h2 class="section-title">PAKET TRIP</h2>
                 <div class="trip-list" id="trip-list">
                     <!-- Injected by JS -->
                 </div>
@@ -65,9 +65,9 @@
         /* Typography & Colors */
         :root {
             --section-title-color: #2c3e50;
-            --trip-pink: #fce4ec;
-            --trip-blue: #a7b7d0;
-            --trip-btn: #ad1457;
+            --trip-pink: #0A424D;
+            --trip-blue: #9DADCC;
+            --trip-btn: #F58220;
             --dark-teal: #063d41;
             --booking-orange: #ff8c00;
         }
@@ -310,26 +310,27 @@
 
         /* Trip Section */
         .trip-section {
-            background-color: #f5f5f5;
+            background-color: #ffffff;
             padding: 4rem 0;
-            margin-top: 4rem;
+            margin-top: 2rem;
         }
 
         .trip-list {
             display: flex;
             flex-direction: column;
-            gap: 2.5rem;
-            max-width: 1100px;
+            gap: 2rem;
+            max-width: 1200px;
             margin: 0 auto;
+            padding: 0 5%;
         }
 
         .trip-card {
             display: flex;
-            height: 350px;
-            border-radius: 20px;
+            height: 380px;
+            border-radius: 16px;
             overflow: hidden;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
-            transition: var(--transition);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
             cursor: pointer;
         }
 
@@ -339,36 +340,39 @@
         }
 
         .trip-info {
-            flex: 1;
+            flex: 1.2;
             background-color: var(--trip-pink);
             display: flex;
             flex-direction: column;
-            justify-content: center;
+            justify-content: space-between;
             align-items: flex-start;
             padding: 3rem;
+            position: relative;
         }
 
         .trip-info h3 {
-            font-size: 3.2rem;
-            font-weight: 900;
-            color: black;
-            margin-bottom: 2rem;
-            line-height: 1.1;
-            letter-spacing: -1px;
+            font-size: 4rem;
+            font-weight: 950;
+            color: white;
+            margin: 0;
+            line-height: 0.85;
+            letter-spacing: -2px;
+            text-transform: uppercase;
+            word-break: break-word;
         }
 
         .trip-btn {
             background-color: var(--trip-btn);
             color: white;
             border: none;
-            padding: 1rem 2rem;
-            border-radius: 12px;
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
             font-weight: 700;
             font-size: 1.1rem;
-            text-transform: uppercase;
-            letter-spacing: 1px;
+            text-transform: none;
+            letter-spacing: 0.5px;
             cursor: pointer;
-            transition: var(--transition);
+            transition: all 0.3s ease;
         }
 
         .trip-btn:hover {
@@ -377,8 +381,10 @@
         }
 
         .trip-image {
-            flex: 1.5;
+            flex: 1.8;
             background-color: var(--trip-blue);
+            position: relative;
+            overflow: hidden;
         }
 
         .trip-image img {

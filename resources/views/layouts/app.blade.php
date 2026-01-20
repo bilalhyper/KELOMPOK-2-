@@ -72,7 +72,7 @@
             position: sticky;
             top: 0;
             z-index: 100;
-            background: #0d0d0d;
+            background: #0e0e11;
             padding: 1rem 3%; /* Reduced padding to move logo/profile to 'corners' */
             display: flex;
             align-items: center;
