@@ -50,7 +50,6 @@
 
                 <form action="/history" method="GET" class="checkout-form">
                     <div class="form-group">
-                        <label for="name">Nama Lengkap</label>
                         <div class="input-wrapper">
                             <i data-lucide="user"></i>
                             <input type="text" id="name" name="name" placeholder="Masukkan nama sesuai KTP" required>
@@ -58,7 +57,7 @@
                     </div>
 
                     <div class="form-group">
-                        <label for="phone">Nomor HP / WhatsApp</label>
+                        <label for="phone">Nomor HP/WhatsApp</label>
                         <div class="input-wrapper">
                             <i data-lucide="phone"></i>
                             <input type="tel" id="phone" name="phone" placeholder="Contoh: 081234567890" required>
@@ -80,7 +79,6 @@
                         </p>
                         <button type="submit" class="submit-booking-btn">
                             KONFIRMASI PEMESANAN
-                            <i data-lucide="arrow-right"></i>
                         </button>
                     </div>
                 </form>
@@ -99,9 +97,21 @@
 
         .checkout-grid {
             display: grid;
-            grid-template-columns: 1fr 1.5fr;
-            gap: 3rem;
+            grid-template-columns: 1fr 1fr;
+            gap: 0;
             align-items: flex-start;
+            border-left: none;
+            position: relative;
+        }
+
+        .checkout-grid::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 2rem;
+            bottom: 2rem;
+            width: 2px;
+            background-color: #d1d1d1;
         }
 
         /* Order Summary Card */
@@ -115,9 +125,9 @@
         }
 
         .card-title {
-            font-size: 1.5rem;
-            font-weight: 800;
-            color: #1a1a1a;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #000;
             margin-bottom: 2rem;
             letter-spacing: -0.5px;
         }
@@ -139,17 +149,18 @@
         }
 
         .preview-info h3 {
-            font-size: 1.1rem;
+            font-size: 1.4rem;
             font-weight: 700;
             margin-bottom: 0.5rem;
-            color: #333;
+            color: #000;
+            text-transform: uppercase;
         }
 
         .category-badge {
             display: inline-block;
-            background: #f3f0ff;
-            color: #5840d4;
-            padding: 4px 12px;
+            background: #d1d1d1;
+            color: #333;
+            padding: 4px 16px;
             border-radius: 99px;
             font-size: 0.75rem;
             font-weight: 700;
@@ -180,15 +191,15 @@
         }
 
         .billing-row.total {
-            margin-top: 0.5rem;
-            color: #1a1a1a;
+            margin-top: 1rem;
+            color: #000;
             font-weight: 800;
-            font-size: 1.1rem;
+            font-size: 2rem;
         }
 
         .total-value {
-            color: #ee4d2d;
-            font-size: 1.5rem;
+            color: #000;
+            font-size: 2.2rem;
         }
 
         /* Form Card */
@@ -200,9 +211,10 @@
         }
 
         .card-subtitle {
-            color: #666;
+            font-size: 0.9rem;
+            color: #999;
             margin-top: -1.5rem;
-            margin-bottom: 3rem;
+            margin-bottom: 4rem;
         }
 
         .checkout-form {
@@ -219,8 +231,9 @@
 
         .form-group label {
             font-weight: 700;
-            font-size: 0.95rem;
-            color: #333;
+            font-size: 1.1rem;
+            color: #0A424D;
+            margin-bottom: 0.5rem;
         }
 
         .input-wrapper {
@@ -231,28 +244,29 @@
 
         .input-wrapper i {
             position: absolute;
-            left: 1.2rem;
-            width: 20px;
-            height: 20px;
-            color: #999;
-            transition: 0.3s;
+            left: -3rem;
+            width: 28px;
+            height: 28px;
+            color: #000;
         }
 
         .input-wrapper input, 
         .input-wrapper textarea {
             width: 100%;
-            padding: 1.2rem 1.2rem 1.2rem 3.2rem;
-            background: #f9f9fb;
-            border: 2px solid transparent;
-            border-radius: 16px;
+            padding: 1.2rem 2rem;
+            background: #E8EDEF;
+            border: none;
+            border-radius: 20px;
             font-family: inherit;
             font-size: 1rem;
             outline: none;
-            transition: 0.3s;
+            color: #666;
         }
 
         .input-wrapper textarea {
-            padding-top: 1.2rem;
+            padding-top: 1.5rem;
+            border-radius: 25px;
+            height: 120px;
             resize: none;
         }
 
@@ -293,47 +307,41 @@
         }
 
         .submit-booking-btn {
-            background: #5840d4;
+            background: #0A424D;
             color: white;
             border: none;
-            padding: 1.5rem ;
+            padding: 1.5rem;
             border-radius: 16px;
             font-size: 1.1rem;
-            font-weight: 800;
+            font-weight: 700;
             cursor: pointer;
             display: flex;
             align-items: center;
             justify-content: center;
             gap: 12px;
-            transition: 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            transition: 0.3s ease;
             width: 100%;
+            text-transform: uppercase;
+            letter-spacing: 1px;
         }
 
         .submit-booking-btn:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 15px 30px rgba(88, 64, 212, 0.3);
-            background: #4a34b8;
+            filter: brightness(1.2);
+            transform: translateY(-2px);
         }
 
         .submit-booking-btn i {
-            transition: 0.3s;
-        }
-
-        .submit-booking-btn:hover i {
-            transform: translateX(5px);
+            display: none;
         }
 
         @media (max-width: 992px) {
+            .checkout-grid::after { display: none; }
             .checkout-grid {
                 grid-template-columns: 1fr;
             }
-            .order-summary-card {
-                position: static;
-                order: 2;
-            }
-            .form-card {
-                order: 1;
-            }
+            .order-summary-card { padding: 1.5rem; }
+            .form-card { padding: 1.5rem; }
+            .input-wrapper i { display: none; }
         }
     </style>
 @endsection

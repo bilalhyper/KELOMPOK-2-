@@ -741,8 +741,8 @@
             <div class="footer-info-col">
                 <h3 class="footer-title">Tentang Kami</h3>
                 <ul class="footer-list">
-                    <li><a href="#" class="footer-link"><i data-lucide="layout-grid" class="footer-icon-orange"></i> Profil</a></li>
-                    <li><a href="#" class="footer-link"><i data-lucide="layout-grid" class="footer-icon-orange"></i> Kontak</a></li>
+                    <li><a href="/profile" class="footer-link"><i data-lucide="layout-grid" class="footer-icon-orange"></i> Profil</a></li>
+                    <li><a href="/contact" class="footer-link"><i data-lucide="layout-grid" class="footer-icon-orange"></i> Kontak</a></li>
                     <li><a href="#" class="footer-link"><i data-lucide="layout-grid" class="footer-icon-orange"></i> Blog</a></li>
                     <li><a href="#" class="footer-link"><i data-lucide="layout-grid" class="footer-icon-orange"></i> Kerja sama</a></li>
                 </ul>

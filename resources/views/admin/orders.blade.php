@@ -83,25 +83,32 @@
     .status-badge-container {
         display: flex;
         justify-content: center;
-        gap: 1.5rem;
+        gap: 2rem;
         align-items: center;
+        width: 100%;
+    }
+
+    .badge-text, .btn-status-orange {
+        width: 140px; /* Fixed width for both to ensure perfect centering */
+        text-align: center;
+        display: inline-block;
     }
 
     .badge-text {
         font-size: 1.1rem;
         color: #000;
+        font-weight: 400;
     }
 
     .btn-status-orange {
         background: #f57c00;
         color: white;
         border: none;
-        padding: 0.5rem 2rem;
+        padding: 0.5rem 0; /* Padding top/bottom, width handles horizontal */
         border-radius: 12px;
         font-size: 1.1rem;
         font-weight: 500;
         cursor: pointer;
-        min-width: 120px;
     }
 
     /* Bottom table specific */

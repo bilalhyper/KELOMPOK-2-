@@ -199,7 +199,7 @@
 
         /* Purple Card Left */
         .trip-card-purple {
-            background-color: #f3f0ff;
+            background-color: #EDEDED;
             border-radius: 24px;
             padding: 3rem;
             display: flex;
@@ -218,12 +218,12 @@
         }
 
         .price-pill-trip {
-            background-color: #e0d7ff;
+            background-color: #ffffff;
             padding: 1rem 2rem;
             border-radius: 12px;
             font-size: 2rem;
             font-weight: 700;
-            color: #5e4bb6;
+            color: #0A424D;
             width: 100%;
             position: relative;
             display: flex;
@@ -239,9 +239,9 @@
         }
 
         .price-group.active .price-pill-trip {
-            background-color: #5840d4;
+            background-color: #0A424D;
             color: white;
-            box-shadow: 0 10px 20px rgba(88, 64, 212, 0.2);
+            box-shadow: 0 10px 20px rgba(10, 66, 77, 0.2);
         }
 
         .price-group.active .select-check {
@@ -249,7 +249,7 @@
         }
 
         .trip-action-booking {
-            background-color: #5840d4;
+            background-color: #0A424D;
             color: white;
             border: none;
             padding: 1rem 3rem;
@@ -269,7 +269,7 @@
 
         /* Pink Card Right */
         .trip-card-pink {
-            background-color: #fdf2f8;
+            background-color: #0A424D;
             border-radius: 24px;
             padding: 3rem;
             display: flex;
@@ -288,7 +288,7 @@
             display: flex;
             align-items: center;
             gap: 1.5rem;
-            color: #ad1457;
+            color: white;
             font-weight: 600;
             font-size: 1.1rem;
         }
@@ -296,8 +296,8 @@
         .check-icon-box {
             width: 32px;
             height: 32px;
-            background-color: #ad1457;
-            color: white;
+            background-color: white;
+            color: #0A424D;
             border-radius: 50%;
             display: flex;
             align-items: center;
@@ -456,8 +456,8 @@
         }
 
         .buy-now-btn {
-            background-color: #fce4ec;
-            color: #ad1457;
+            background-color: #0A424D;
+            color: white;
             border: none;
             padding: 1rem 3rem;
             border-radius: 99px;
@@ -468,7 +468,7 @@
         }
 
         .buy-now-btn:hover {
-            background-color: #f8bbd0;
+            filter: brightness(1.2);
             transform: translateY(-2px);
         }
 
