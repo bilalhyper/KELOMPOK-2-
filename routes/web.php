@@ -4,6 +4,7 @@ use Illuminate\Support\Facades\Route;
 
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\ProductController;
+use App\Http\Controllers\AuthController;
 
 Route::get('/', [ProductController::class, 'index']);
 Route::get('/products', [ProductController::class, 'products']);
@@ -19,6 +20,9 @@ Route::get('/profile', function() {
 Route::get('/history', function() {
     return view('history');
 });
+
+Route::get('/login', [AuthController::class, 'showLogin']);
+Route::post('/login', [AuthController::class, 'login']);
 
 Route::get('/admin/dashboard', [AdminController::class, 'index']);
 Route::get('/admin/units', [AdminController::class, 'units']);
