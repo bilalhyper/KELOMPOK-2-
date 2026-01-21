@@ -1,270 +1,141 @@
 @extends('layouts.app')
 
-@section('title', 'Kontak Kami')
+@section('title', 'Contact Us')
 
 @section('content')
     <div class="breadcrumbs">
         <a href="/">HOME</a>
         <i data-lucide="chevron-right"></i>
-        <span class="breadcrumb-current">KONTAK KAMI</span>
+        <span class="breadcrumb-current">CONTACT</span>
     </div>
 
-    <main class="contact-wrapper">
-        <div class="contact-header animate-fade">
-            <h1>Hubungi Kami</h1>
-            <p>Punya pertanyaan atau ingin booking langsung? Tim kami siap membantu Anda.</p>
-        </div>
+    <main class="contact-page">
+        <div class="contact-container">
+            <h1 class="page-title">CONTACT</h1>
 
-        <div class="contact-grid">
-            <!-- Contact Info -->
-            <div class="contact-info-panel animate-fade">
-                <div class="info-card">
-                    <div class="info-icon">
-                        <i data-lucide="map-pin"></i>
-                    </div>
-                    <div class="info-text">
-                        <h3>Alamat</h3>
-                        <p>Gadang Gg. 19 No.7, Gadang, Kec. Sukun, Kota Malang, Jawa Timur</p>
-                    </div>
+            <form class="contact-form">
+                <div class="form-group">
+                    <label for="name">NAME</label>
+                    <input type="text" id="name" name="name" class="form-control">
                 </div>
 
-                <div class="info-card">
-                    <div class="info-icon">
-                        <i data-lucide="phone"></i>
-                    </div>
-                    <div class="info-text">
-                        <h3>Nomor HP / WhatsApp</h3>
-                        <p>+62 877-8141-4321</p>
-                    </div>
+                <div class="form-group">
+                    <label for="email">EMAIL</label>
+                    <input type="email" id="email" name="email" class="form-control">
                 </div>
 
-                <div class="info-card">
-                    <div class="info-icon">
-                        <i data-lucide="mail"></i>
-                    </div>
-                    <div class="info-text">
-                        <h3>Email</h3>
-                        <p>trans19trip@gmail.com</p>
-                    </div>
+                <div class="form-group">
+                    <label for="location">LOCATION</label>
+                    <input type="text" id="location" name="location" class="form-control">
                 </div>
 
-                <div class="info-card">
-                    <div class="info-icon">
-                        <i data-lucide="clock"></i>
-                    </div>
-                    <div class="info-text">
-                        <h3>Jam Operasional</h3>
-                        <p>Senin - Minggu: 24 Jam</p>
-                    </div>
+                <div class="form-group">
+                    <label for="message">MESSEGE</label>
+                    <textarea id="message" name="message" class="form-control" rows="6"></textarea>
                 </div>
-            </div>
 
-            <!-- Contact Form -->
-            <div class="contact-form-panel animate-fade">
-                <form class="premium-form">
-                    <div class="form-row">
-                        <div class="form-group">
-                            <label>Nama Lengkap</label>
-                            <input type="text" placeholder="Masukkan nama Anda">
-                        </div>
-                        <div class="form-group">
-                            <label>Email</label>
-                            <input type="email" placeholder="Alamat email aktif">
-                        </div>
-                    </div>
-
-                    <div class="form-group">
-                        <label>Subjek</label>
-                        <select>
-                            <option>Tanya Sewa Trail</option>
-                            <option>Booking Jeep Bromo</option>
-                            <option>Paket Trip Wisata</option>
-                            <option>Lainnya</option>
-                        </select>
-                    </div>
-
-                    <div class="form-group">
-                        <label>Pesan</label>
-                        <textarea rows="5" placeholder="Tuliskan pesan atau pertanyaan Anda di sini..."></textarea>
-                    </div>
-
-                    <button type="button" class="btn-send-message">KIRIM PESAN</button>
-                </form>
-            </div>
+                <button type="submit" class="subscribe-btn">SUSCRIBE</button>
+            </form>
         </div>
     </main>
 @endsection
 
 @section('styles')
     <style>
-        .contact-wrapper {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 2rem 5% 6rem 5%;
-        }
-
-        .contact-header {
-            text-align: center;
-            margin-bottom: 4rem;
-        }
-
-        .contact-header h1 {
-            font-size: 3rem;
-            font-weight: 800;
-            color: #0A424D;
-            margin-bottom: 1rem;
-            text-transform: uppercase;
-        }
-
-        .contact-header p {
-            font-size: 1.1rem;
-            color: #666;
-            max-width: 600px;
-            margin: 0 auto;
-        }
-
-        .contact-grid {
-            display: grid;
-            grid-template-columns: 1fr 1.5fr;
-            gap: 4rem;
-            align-items: flex-start;
-        }
-
-        /* Info Panel */
-        .contact-info-panel {
+        .contact-page {
+            background-color: #ffffff;
+            padding: 2rem 0 5rem 0;
             display: flex;
-            flex-direction: column;
-            gap: 2rem;
-        }
-
-        .info-card {
-            display: flex;
-            gap: 1.5rem;
-            background: white;
-            padding: 2rem;
-            border-radius: 20px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
-            transition: var(--transition);
-        }
-
-        .info-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 15px 40px rgba(0,0,0,0.08);
-        }
-
-        .info-icon {
-            width: 50px;
-            height: 50px;
-            background-color: #0A424D;
-            color: white;
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
             justify-content: center;
-            flex-shrink: 0;
         }
 
-        .info-text h3 {
-            font-size: 1.1rem;
-            font-weight: 700;
-            margin-bottom: 0.5rem;
-            color: #0A424D;
+        .contact-container {
+            width: 100%;
+            max-width: 600px;
+            padding: 0 5%;
         }
 
-        .info-text p {
-            color: #666;
-            line-height: 1.5;
-            font-size: 0.95rem;
+        .page-title {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #000;
+            margin-bottom: 2.5rem;
+            letter-spacing: 1px;
         }
 
-        /* Form Panel */
-        .contact-form-panel {
-            background: #EDEDED;
-            padding: 4rem;
-            border-radius: 30px;
-        }
-
-        .premium-form {
+        .contact-form {
             display: flex;
             flex-direction: column;
-            gap: 1.5rem;
-        }
-
-        .form-row {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
             gap: 1.5rem;
         }
 
         .form-group {
             display: flex;
             flex-direction: column;
-            gap: 0.75rem;
+            gap: 0.5rem;
         }
 
         .form-group label {
+            font-size: 1.1rem;
             font-weight: 700;
-            font-size: 0.95rem;
             color: #0A424D;
-            padding-left: 0.5rem;
+            letter-spacing: 0.5px;
         }
 
-        .form-group input, 
-        .form-group select, 
-        .form-group textarea {
+        .form-control {
             width: 100%;
-            padding: 1.25rem 1.5rem;
-            background: white;
-            border: none;
-            border-radius: 15px;
+            padding: 0.8rem 1.5rem;
+            border: 2px solid #0A424D;
+            border-radius: 20px;
             font-size: 0.95rem;
-            color: #333;
             outline: none;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.02);
-            transition: var(--transition);
+            transition: all 0.3s ease;
+            background: transparent;
         }
 
-        .form-group input:focus, 
-        .form-group select:focus, 
-        .form-group textarea:focus {
-            box-shadow: 0 5px 20px rgba(10, 66, 77, 0.1);
+        .form-control:focus {
+            box-shadow: 0 0 12px rgba(10, 66, 77, 0.08);
+            border-color: #ff9800;
         }
 
-        .form-group textarea {
+        textarea.form-control {
+            border-radius: 20px;
             resize: none;
         }
 
-        .btn-send-message {
-            margin-top: 1rem;
+        .subscribe-btn {
             background-color: #0A424D;
-            color: white;
+            color: #ff9d00;
             border: none;
-            padding: 1.25rem;
-            border-radius: 15px;
-            font-weight: 700;
-            font-size: 1rem;
+            padding: 1rem;
+            border-radius: 12px;
+            font-size: 1.2rem;
+            font-weight: 800;
             cursor: pointer;
+            margin-top: 1rem;
+            transition: all 0.3s ease;
             letter-spacing: 1px;
-            transition: var(--transition);
         }
 
-        .btn-send-message:hover {
+        .subscribe-btn:hover {
             filter: brightness(1.2);
-            transform: scale(1.02);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(10, 66, 77, 0.3);
         }
 
-        @media (max-width: 992px) {
-            .contact-grid {
-                grid-template-columns: 1fr;
+        /* Mobile */
+        @media (max-width: 768px) {
+            .page-title {
+                font-size: 2.5rem;
+                margin-bottom: 2rem;
             }
-            .contact-form-panel {
-                padding: 2.5rem;
+            .form-group label {
+                font-size: 1.1rem;
             }
-        }
-
-        @media (max-width: 600px) {
-            .form-row {
-                grid-template-columns: 1fr;
+            .subscribe-btn {
+                font-size: 1.2rem;
+                padding: 1.2rem;
             }
         }
     </style>

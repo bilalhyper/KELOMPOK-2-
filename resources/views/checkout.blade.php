@@ -3,12 +3,6 @@
 @section('title', 'Konfirmasi Pemesanan')
 
 @section('content')
-    <div class="breadcrumbs">
-        <a href="/">HOME</a>
-        <i data-lucide="chevron-right"></i>
-        <span class="breadcrumb-current">KONFIRMASI PEMESANAN</span>
-    </div>
-
     <main class="checkout-wrapper">
         <div class="checkout-grid">
             <!-- Left side: Order Summary Card -->

@@ -3,12 +3,6 @@
 @section('title', $product['name'])
 
 @section('content')
-    <div class="breadcrumbs">
-        <a href="/">HOME</a>
-        <i data-lucide="chevron-right"></i>
-        <span class="breadcrumb-current">{{ strtoupper($product['name']) }}</span>
-    </div>
-
     @if($product['category'] === 'paket-trip')
         <!-- Special Layout for Paket Trip -->
         <main class="trip-detail-container">
