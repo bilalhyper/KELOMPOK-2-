@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use App\Models\Unit;
 
 class ProductController extends Controller
 {
@@ -36,7 +37,9 @@ class ProductController extends Controller
     public function index()
     {
         $products = $this->getProducts();
-        return view('welcome', compact('products'));
+        $trailUnits = Unit::where('category', 'Trail')->get();
+        $jeepUnits = Unit::where('category', 'Jeep')->get();
+        return view('welcome', compact('products', 'trailUnits', 'jeepUnits'));
     }
 
     public function products()
@@ -58,6 +61,26 @@ class ProductController extends Controller
 
     public function show($id)
     {
+        // Try to find unit in database first
+        $unit = Unit::find($id);
+        
+        if ($unit) {
+            // Convert unit to product format for the view
+            $product = [
+                'id' => $unit->id,
+                'name' => $unit->name,
+                'category' => strtolower($unit->category),
+                'price' => $unit->price,
+                'price_weekend' => $unit->price_weekend ?? $unit->price,
+                'price_weekday' => $unit->price_weekday ?? $unit->price,
+                'status' => $unit->status,
+                'image' => $unit->image_path ? asset('storage/' . $unit->image_path) : 'https://images.unsplash.com/photo-1525160354320-d8e92641c563?q=80&w=1000&auto=format&fit=crop',
+                'sold' => $unit->status,
+            ];
+            return view('product-detail', compact('product'));
+        }
+        
+        // Fallback to hardcoded products
         $allProducts = $this->getProducts();
         $product = collect($allProducts)->firstWhere('id', (int)$id);
         
@@ -66,16 +89,34 @@ class ProductController extends Controller
         return view('product-detail', compact('product'));
     }
 
-    public function checkout(Request $request, $id)
+
+    public function checkout($id)
     {
+        // Try to find unit in database first
+        $unit = Unit::find($id);
+        
+        if ($unit) {
+            // Convert unit to product format for the view
+            $product = [
+                'id' => $unit->id,
+                'name' => $unit->name,
+                'category' => strtolower($unit->category),
+                'price' => $unit->price,
+                'price_weekend' => $unit->price_weekend ?? $unit->price,
+                'price_weekday' => $unit->price_weekday ?? $unit->price,
+                'status' => $unit->status,
+                'image' => $unit->image_path ? asset('storage/' . $unit->image_path) : 'https://images.unsplash.com/photo-1525160354320-d8e92641c563?q=80&w=1000&auto=format&fit=crop',
+                'sold' => $unit->status,
+            ];
+            return view('checkout', compact('product'));
+        }
+        
+        // Fallback to hardcoded products
         $allProducts = $this->getProducts();
         $product = collect($allProducts)->firstWhere('id', (int)$id);
         
         if (!$product) abort(404);
-
-        $type = $request->query('type', 'weekend');
-        $price = $type === 'weekend' ? ($product['price_weekend'] ?? $product['price']) : ($product['price_weekday'] ?? $product['price']);
         
-        return view('checkout', compact('product', 'type', 'price'));
+        return view('checkout', compact('product'));
     }
 }

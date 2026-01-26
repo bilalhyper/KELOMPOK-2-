@@ -255,6 +255,17 @@
             </div>
 
             <div class="login-form">
+                @if ($errors->any())
+                    <div style="background-color: rgba(220, 53, 69, 0.1); border: 1px solid #dc3545; color: #ff868f; padding: 1rem; border-radius: 8px; margin-bottom: 1.5rem; font-size: 0.9rem;">
+                        <ul style="list-style: none; padding: 0; margin: 0;">
+                            @foreach ($errors->all() as $error)
+                                <li style="display: flex; align-items: center; gap: 8px;">
+                                    <i data-lucide="alert-circle" style="width: 16px;"></i> {{ $error }}
+                                </li>
+                            @endforeach
+                        </ul>
+                    </div>
+                @endif
                 <form action="/login" method="POST">
                     @csrf
                     <div class="form-group">

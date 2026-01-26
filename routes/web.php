@@ -5,6 +5,8 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\Admin\UnitController;
+use App\Http\Controllers\Admin\TripController;
 
 Route::get('/', [ProductController::class, 'index']);
 Route::get('/products', [ProductController::class, 'products']);
@@ -21,12 +23,18 @@ Route::get('/history', function() {
     return view('history');
 });
 
-Route::get('/login', [AuthController::class, 'showLogin']);
-Route::post('/login', [AuthController::class, 'login']);
+Route::middleware(['guest'])->group(function () {
+    Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
+    Route::post('/login', [AuthController::class, 'login']);
+});
 
-Route::get('/admin/dashboard', [AdminController::class, 'index']);
-Route::get('/admin/units', [AdminController::class, 'units']);
-Route::get('/admin/trips', [AdminController::class, 'trips']);
-Route::get('/admin/orders', [AdminController::class, 'orders']);
-Route::get('/admin/reports', [AdminController::class, 'reports']);
+Route::post('/logout', [AuthController::class, 'logout'])->name('logout')->middleware('auth');
+
+Route::middleware(['auth', 'admin'])->group(function () {
+    Route::get('/admin/dashboard', [AdminController::class, 'index']);
+    Route::resource('admin/units', UnitController::class)->names('admin.units');
+    Route::resource('admin/trips', TripController::class)->names('admin.trips');
+    Route::get('/admin/orders', [AdminController::class, 'orders']);
+    Route::get('/admin/reports', [AdminController::class, 'reports']);
+});
 

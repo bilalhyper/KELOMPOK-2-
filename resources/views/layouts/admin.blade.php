@@ -319,10 +319,13 @@
         </nav>
 
         <div class="logout-section">
-            <a href="/" class="logout-link">
-                <i data-lucide="log-out"></i>
-                <span>Log out</span>
-            </a>
+            <form action="/logout" method="POST" id="admin-logout-form">
+                @csrf
+                <a href="#" onclick="event.preventDefault(); document.getElementById('admin-logout-form').submit();" class="logout-link">
+                    <i data-lucide="log-out"></i>
+                    <span>Log out</span>
+                </a>
+            </form>
         </div>
     </aside>
 

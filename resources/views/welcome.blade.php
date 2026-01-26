@@ -233,7 +233,10 @@
 
         .product-card {
             background: white;
-            min-width: 250px;
+            width: 280px;
+            min-width: 280px;
+            max-width: 280px;
+            flex-shrink: 0;
             cursor: pointer;
             transition: var(--transition);
         }
@@ -244,7 +247,7 @@
 
         .product-image {
             width: 100%;
-            aspect-ratio: 3/4;
+            height: 320px;
             background: #e0e0e0; /* Gray placeholder background */
             border-radius: 4px;
             margin-bottom: 1rem;
@@ -256,6 +259,8 @@
             width: 100%;
             height: 100%;
             object-fit: cover;
+            object-position: center;
+            display: block;
         }
 
         .product-info h3 {
@@ -418,6 +423,8 @@
 @section('scripts')
     <script>
         const products = @json($products);
+        const trailUnits = @json($trailUnits ?? []);
+        const jeepUnits = @json($jeepUnits ?? []);
 
         function renderContent() {
             const trailGrid = document.getElementById('trail-grid');
@@ -425,13 +432,11 @@
             const tripList = document.getElementById('trip-list');
 
             if (trailGrid) {
-                const trailProducts = products.filter(p => p.category === 'trail');
-                trailGrid.innerHTML = trailProducts.map(product => renderProductCard(product)).join('');
+                trailGrid.innerHTML = trailUnits.map(unit => renderUnitCard(unit)).join('');
             }
 
             if (jeepGrid) {
-                const jeepProducts = products.filter(p => p.category === 'jeep');
-                jeepGrid.innerHTML = jeepProducts.map(product => renderProductCard(product)).join('');
+                jeepGrid.innerHTML = jeepUnits.map(unit => renderUnitCard(unit)).join('');
             }
 
             if (tripList) {
@@ -440,6 +445,25 @@
             }
 
             lucide.createIcons();
+        }
+
+        function renderUnitCard(unit) {
+            const imageUrl = unit.image_path 
+                ? `/storage/${unit.image_path}` 
+                : 'https://images.unsplash.com/photo-1525160354320-d8e92641c563?q=80&w=1000&auto=format&fit=crop';
+            
+            return `
+                <div class="product-card animate-fade" onclick="window.location='/product/${unit.id}'">
+                    <div class="product-image">
+                        <img src="${imageUrl}" alt="${unit.name}">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">${unit.name}</h3>
+                        <div class="product-price">Rp${parseInt(unit.price).toLocaleString('id-ID')}</div>
+                        <div class="product-badge">${unit.status}</div>
+                    </div>
+                </div>
+            `;
         }
 
         function renderProductCard(product) {

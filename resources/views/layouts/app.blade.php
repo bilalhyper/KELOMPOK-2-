@@ -685,7 +685,7 @@
                     <i data-lucide="user" style="width:24px; height:24px;"></i>
                 </div>
                 <div class="dropdown-menu" id="profileMenu">
-                    <a href="/login" class="dropdown-item">
+                    <a href="/admin/dashboard" class="dropdown-item">
                         <i data-lucide="layout-dashboard" style="width:16px"></i>
                         Admin Dashboard
                     </a>
@@ -705,7 +705,7 @@
                 <a href="/" class="menu-link">BERANDA</a>
             </li>
             <li class="menu-item">
-                <a href="/login" class="menu-link">DASHBOARD ADMIN</a>
+                <a href="/admin/dashboard" class="menu-link">DASHBOARD ADMIN</a>
             </li>
             <li class="menu-item">
                 <div class="menu-link has-submenu" data-target="product-submenu">

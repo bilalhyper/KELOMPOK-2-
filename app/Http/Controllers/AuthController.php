@@ -13,8 +13,28 @@ class AuthController extends Controller
 
     public function login(Request $request)
     {
-        // Simple logic for demonstration or actual auth logic
-        // For now, let's just redirect to admin dashboard
-        return redirect('/admin/dashboard');
+        $credentials = $request->validate([
+            'email' => ['required', 'email'],
+            'password' => ['required'],
+        ]);
+
+        if (auth()->attempt($credentials)) {
+            $request->session()->regenerate();
+            return redirect('/admin/dashboard');
+        }
+
+        return back()->withErrors([
+            'email' => 'email/password do not match',
+        ])->onlyInput('email');
+    }
+
+    public function logout(Request $request)
+    {
+        auth()->logout();
+
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
+
+        return redirect('/login');
     }
 }
