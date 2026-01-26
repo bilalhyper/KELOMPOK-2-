@@ -37,7 +37,7 @@
 
         .login-wrapper {
             display: grid;
-            grid-template-columns: 1.1fr 0.9fr;
+            grid-template-columns: 1fr 1fr;
             height: 100vh;
             width: 100%;
         }
@@ -191,18 +191,17 @@
             background-image: url('/images/login-hero.png');
             background-size: cover;
             background-position: center;
+            background-repeat: no-repeat;
             position: relative;
             overflow: hidden;
-            display: flex;
-            align-items: center;
-            justify-content: center;
+            height: 100%;
         }
 
         .visual-section::after {
             content: '';
             position: absolute;
             inset: 0;
-            background: linear-gradient(135deg, rgba(10, 64, 68, 0.4) 0%, rgba(255, 126, 26, 0.2) 100%);
+            background: linear-gradient(135deg, rgba(10, 64, 68, 0.4) 0%, rgba(255, 126, 26, 0.1) 100%);
         }
 
         .back-to-home {

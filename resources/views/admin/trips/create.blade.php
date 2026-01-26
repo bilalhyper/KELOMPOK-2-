@@ -1,61 +1,86 @@
 @extends('layouts.admin')
 
 @section('title', 'Tambah Trip')
-@section('page_title', 'Tambah Trip Baru')
+@section('page_title', 'Tambah Paket Trip Baru')
 
 @section('admin_content')
-<div class="admin-table-card" style="padding: 2rem; max-width: 600px;">
-    @if ($errors->any())
-        <div style="color: red; margin-bottom: 1rem;">
-            <ul>
-                @foreach ($errors->all() as $error)
-                    <li>{{ $error }}</li>
-                @endforeach
-            </ul>
-        </div>
-    @endif
+<div style="max-width: 850px; margin: 0 auto;">
+    <div class="card" style="padding: 2.5rem;">
+        @if ($errors->any())
+            <div class="alert alert-error" style="margin-bottom: 2rem;">
+                <i data-lucide="alert-circle"></i>
+                <div style="flex: 1;">
+                    <div style="font-weight: 800; margin-bottom: 4px;">Terjadi Kesalahan</div>
+                    <ul style="list-style: none; font-size: 0.85rem; opacity: 0.9;">
+                        @foreach ($errors->all() as $error)
+                            <li>{{ $error }}</li>
+                        @endforeach
+                    </ul>
+                </div>
+            </div>
+        @endif
 
-    <form action="{{ route('admin.trips.store') }}" method="POST" enctype="multipart/form-data">
-        @csrf
-        <div style="margin-bottom: 1rem;">
-            <label>Nama Paket</label>
-            <input type="text" name="name" class="form-control" style="width:100%; padding:0.5rem; margin-top:0.5rem;" required>
-        </div>
-        <div style="margin-bottom: 1rem;">
-            <label>Destinasi</label>
-            <input type="text" name="destination" class="form-control" style="width:100%; padding:0.5rem; margin-top:0.5rem;" required>
-        </div>
-        <div style="margin-bottom: 1rem;">
-            <label>Harga (Normal)</label>
-            <input type="number" name="price" class="form-control" style="width:100%; padding:0.5rem; margin-top:0.5rem;" required>
-        </div>
-        <div style="display: flex; gap: 1rem; margin-bottom: 1rem;">
-            <div style="flex: 1;">
-                <label>Harga Weekend</label>
-                <input type="number" name="price_weekend" class="form-control" style="width:100%; padding:0.5rem; margin-top:0.5rem;" placeholder="Optional">
+        <form action="{{ route('admin.trips.store') }}" method="POST" enctype="multipart/form-data">
+            @csrf
+            
+            <div class="form-group">
+                <label class="form-label">Nama Paket Trip</label>
+                <input type="text" name="name" class="form-control" placeholder="Contoh: Tour Bromo Sunrise" required>
             </div>
-            <div style="flex: 1;">
-                <label>Harga Weekday</label>
-                <input type="number" name="price_weekday" class="form-control" style="width:100%; padding:0.5rem; margin-top:0.5rem;" placeholder="Optional">
+
+            <div class="form-group">
+                <label class="form-label">Destinasi</label>
+                <div style="position: relative;">
+                    <i data-lucide="map-pin" style="position: absolute; left: 1rem; top: 50%; transform: translateY(-50%); width: 18px; color: var(--text-muted);"></i>
+                    <input type="text" name="destination" class="form-control" style="padding-left: 3rem;" placeholder="Contoh: Gunung Bromo, Jawa Timur" required>
+                </div>
             </div>
-        </div>
-        <div style="margin-bottom: 1rem;">
-            <label>Fasilitas (Pisahkan dengan koma)</label>
-            <textarea name="includes" class="form-control" style="width:100%; padding:0.5rem; margin-top:0.5rem; height: 80px;" placeholder="Contoh: Makan Siang, Tiket Masuk, Guide"></textarea>
-        </div>
-        <div style="margin-bottom: 1rem;">
-            <label>Status</label>
-            <select name="status" class="form-control" style="width:100%; padding:0.5rem; margin-top:0.5rem;">
-                <option value="Aktif">Aktif</option>
-                <option value="Nonaktif">Nonaktif</option>
-            </select>
-        </div>
-        <div style="margin-bottom: 1rem;">
-            <label>Banner</label>
-            <input type="file" name="banner" class="form-control" style="width:100%; padding:0.5rem; margin-top:0.5rem;">
-        </div>
-        <button type="submit" class="btn-tambah" style="border:none; cursor:pointer;">Simpan</button>
-        <a href="{{ route('admin.trips.index') }}" style="margin-left: 1rem; color: #666; text-decoration:none;">Batal</a>
-    </form>
+
+            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; padding: 1.5rem; background: #f8fafc; border-radius: var(--radius-md); margin-bottom: 2rem;">
+                <div class="form-group" style="margin-bottom: 0;">
+                    <label class="form-label">Harga Dasar</label>
+                    <input type="number" name="price" class="form-control" placeholder="Rp" required>
+                </div>
+                <div class="form-group" style="margin-bottom: 0;">
+                    <label class="form-label">Harga Weekday</label>
+                    <input type="number" name="price_weekday" class="form-control" placeholder="Opsional">
+                </div>
+                <div class="form-group" style="margin-bottom: 0;">
+                    <label class="form-label">Harga Weekend</label>
+                    <input type="number" name="price_weekend" class="form-control" placeholder="Opsional">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Fasilitas (Includes)</label>
+                <textarea name="includes" class="form-control" style="height: 100px; resize: vertical;" placeholder="Pisahkan dengan koma. Contoh: Makan Siang, Tiket Terusan, Guide Lokal, Air Mineral"></textarea>
+                <p style="font-size: 0.75rem; color: var(--text-muted); margin-top: 6px;">
+                    Item yang dimasukkan akan ditampilkan sebagai poin-poin di halaman detail.
+                </p>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+                <div class="form-group">
+                    <label class="form-label">Banner Trip</label>
+                    <input type="file" name="banner" class="form-control">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Status Paket</label>
+                    <select name="status" class="form-control form-select">
+                        <option value="Aktif">Aktif</option>
+                        <option value="Nonaktif">Nonaktif</option>
+                    </select>
+                </div>
+            </div>
+
+            <div style="display: flex; align-items: center; gap: 1rem; border-top: 1px solid #e2e8f0; padding-top: 2rem; margin-top: 1rem;">
+                <button type="submit" class="btn btn-primary">
+                    <i data-lucide="save" style="width: 18px;"></i>
+                    Simpan Paket Trip
+                </button>
+                <a href="{{ route('admin.trips.index') }}" class="btn btn-secondary">Batal</a>
+            </div>
+        </form>
+    </div>
 </div>
 @endsection
