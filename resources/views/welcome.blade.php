@@ -71,20 +71,7 @@
                             </div>
                         </div>
                     @endforeach
-                    @foreach($hardcodedTrail as $product)
-                        <div class="product-card animate-fade" onclick="window.location='/product/{{ $product['id'] }}'">
-                            <div class="product-image">
-                                <img src="{{ $product['image'] }}" alt="{{ $product['name'] }}">
-                            </div>
-                            <div class="product-info">
-                                <h3>{{ $product['name'] }}</h3>
-                                <div class="price-row">
-                                    <div class="product-price">Rp{{ number_format($product['price'], 0, ',', '.') }}</div>
-                                    <div class="product-badge">{{ $product['sold'] }} Terjual</div>
-                                </div>
-                            </div>
-                        </div>
-                    @endforeach
+
                 </div>
             </div>
         </div>
@@ -110,20 +97,7 @@
                             </div>
                         </div>
                     @endforeach
-                    @foreach($hardcodedJeep as $product)
-                        <div class="product-card animate-fade" onclick="window.location='/product/{{ $product['id'] }}'">
-                            <div class="product-image">
-                                <img src="{{ $product['image'] }}" alt="{{ $product['name'] }}">
-                            </div>
-                            <div class="product-info">
-                                <h3>{{ $product['name'] }}</h3>
-                                <div class="price-row">
-                                    <div class="product-price">Rp{{ number_format($product['price'], 0, ',', '.') }}</div>
-                                    <div class="product-badge">{{ $product['sold'] }} Terjual</div>
-                                </div>
-                            </div>
-                        </div>
-                    @endforeach
+
                 </div>
             </div>
         </div>
@@ -133,17 +107,19 @@
             <div class="section-container">
                 <h2 class="section-title">PAKET TRIP</h2>
                 <div class="trip-list" id="trip-list">
-                    @foreach($hardcodedTrip as $product)
-                        <div class="trip-card animate-fade" onclick="window.location='/product/{{ $product['id'] }}'">
+                    @foreach($tripPackages as $product)
+                        <div class="trip-card animate-fade" onclick="window.location='/product/{{ $product->id }}?type=trip'">
+
                             <div class="trip-info">
-                                <h3>{{ $product['name'] }}</h3>
+                                <h3>{{ $product->name }}</h3>
                                 <button class="trip-btn">Pesan Sekarang</button>
                             </div>
                             <div class="trip-image">
-                                <img src="{{ $product['image'] }}" alt="{{ $product['name'] }}">
+                                <img src="{{ $product->banner_path ? asset('storage/' . $product->banner_path) : asset('images/paket-trip.jpg') }}" alt="{{ $product->name }}">
                             </div>
                         </div>
                     @endforeach
+
                 </div>
             </div>
         </div>

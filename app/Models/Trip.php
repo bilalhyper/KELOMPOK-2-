@@ -8,9 +8,17 @@ class Trip extends Model
 {
     protected $fillable = [
         'name',
+        'category',
         'destination',
         'price',
+        'price_weekend',
+        'price_weekday',
+        'includes',
         'status',
         'banner_path',
+    ];
+
+    protected $casts = [
+        'includes' => 'array',
     ];
 }

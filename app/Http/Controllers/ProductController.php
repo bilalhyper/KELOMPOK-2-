@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Unit;
+use App\Models\Trip;
+
 
 class ProductController extends Controller
 {
@@ -37,24 +39,20 @@ class ProductController extends Controller
     public function index()
     {
         $allHardcoded = $this->getProducts();
-        
-        // Filter and normalize hardcoded products
-        $hardcodedTrail = array_filter($allHardcoded, fn($p) => $p['category'] === 'trail');
-        $hardcodedJeep = array_filter($allHardcoded, fn($p) => $p['category'] === 'jeep');
-        $hardcodedTrip = array_filter($allHardcoded, fn($p) => $p['category'] === 'paket-trip');
 
         // Fetch DB units (case-insensitive)
         $dbTrail = Unit::where('category', 'Trail')->orWhere('category', 'trail')->get();
         $dbJeep = Unit::where('category', 'Jeep')->orWhere('category', 'jeep')->get();
+        
+        // Fetch trips from database
+        $dbTrips = Trip::where('status', 'Aktif')->get();
 
         // Pass everything to the view
         return view('welcome', [
             'products' => $allHardcoded,
             'trailUnits' => $dbTrail,
             'jeepUnits' => $dbJeep,
-            'hardcodedTrail' => $hardcodedTrail,
-            'hardcodedJeep' => $hardcodedJeep,
-            'hardcodedTrip' => $hardcodedTrip
+            'tripPackages' => $dbTrips
         ]);
     }
 
@@ -75,8 +73,27 @@ class ProductController extends Controller
         return view('category', compact('products', 'categoryName'));
     }
 
-    public function show($id)
+    public function show(Request $request, $id)
     {
+        if ($request->query('type') === 'trip') {
+            $trip = Trip::find($id);
+            if ($trip) {
+                $product = [
+                    'id' => $trip->id,
+                    'name' => $trip->name,
+                    'category' => 'paket-trip',
+                    'price' => $trip->price,
+                    'price_weekend' => $trip->price_weekend ?? $trip->price,
+                    'price_weekday' => $trip->price_weekday ?? $trip->price,
+                    'includes' => $trip->includes ?? [],
+                    'status' => $trip->status,
+                    'image' => $trip->banner_path ? asset('storage/' . $trip->banner_path) : asset('images/paket-trip.jpg'),
+                    'sold' => 'Premium',
+                ];
+                return view('product-detail', compact('product'));
+            }
+        }
+
         // Try to find unit in database first
         $unit = Unit::find($id);
         
@@ -108,27 +125,44 @@ class ProductController extends Controller
 
     public function checkout(Request $request, $id)
     {
-        // Try to find unit in database first
-        $unit = Unit::find($id);
-        
-        if ($unit) {
-            // Convert unit to product format for the view
-            $product = [
-                'id' => $unit->id,
-                'name' => $unit->name,
-                'category' => strtolower($unit->category),
-                'price' => $unit->price,
-                'price_weekend' => $unit->price_weekend ?? $unit->price,
-                'price_weekday' => $unit->price_weekday ?? $unit->price,
-                'status' => $unit->status,
-                'image' => $unit->image_path ? asset('storage/' . $unit->image_path) : 'https://images.unsplash.com/photo-1525160354320-d8e92641c563?q=80&w=1000&auto=format&fit=crop',
-                'sold' => $unit->status,
-            ];
+        if ($request->query('type') === 'trip') {
+            $trip = Trip::find($id);
+            if ($trip) {
+                $product = [
+                    'id' => $trip->id,
+                    'name' => $trip->name,
+                    'category' => 'paket-trip',
+                    'price' => $trip->price,
+                    'price_weekend' => $trip->price_weekend ?? $trip->price,
+                    'price_weekday' => $trip->price_weekday ?? $trip->price,
+                    'includes' => $trip->includes ?? [],
+                    'status' => $trip->status,
+                    'image' => $trip->banner_path ? asset('storage/' . $trip->banner_path) : asset('images/paket-trip.jpg'),
+                ];
+            }
         } else {
-            // Fallback to hardcoded products
-            $allProducts = $this->getProducts();
-            $product = collect($allProducts)->firstWhere('id', (int)$id);
-            if (!$product) abort(404);
+            // Try to find unit in database first
+            $unit = Unit::find($id);
+            
+            if ($unit) {
+                // Convert unit to product format for the view
+                $product = [
+                    'id' => $unit->id,
+                    'name' => $unit->name,
+                    'category' => strtolower($unit->category),
+                    'price' => $unit->price,
+                    'price_weekend' => $unit->price_weekend ?? $unit->price,
+                    'price_weekday' => $unit->price_weekday ?? $unit->price,
+                    'status' => $unit->status,
+                    'image' => $unit->image_path ? asset('storage/' . $unit->image_path) : 'https://images.unsplash.com/photo-1525160354320-d8e92641c563?q=80&w=1000&auto=format&fit=crop',
+                    'sold' => $unit->status,
+                ];
+            } else {
+                // Fallback to hardcoded products
+                $allProducts = $this->getProducts();
+                $product = collect($allProducts)->firstWhere('id', (int)$id);
+                if (!$product) abort(404);
+            }
         }
 
         $type = $request->query('type', 'weekday');

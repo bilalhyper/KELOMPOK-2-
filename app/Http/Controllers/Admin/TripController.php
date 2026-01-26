@@ -25,12 +25,20 @@ class TripController extends Controller
             'name' => 'required',
             'destination' => 'required',
             'price' => 'required|numeric',
+            'price_weekend' => 'nullable|numeric',
+            'price_weekday' => 'nullable|numeric',
             'status' => 'required',
             'banner' => 'nullable|image',
+            'includes' => 'nullable|string', // Expecting comma-separated string or array? Let's check view.
         ]);
 
         if ($request->hasFile('banner')) {
             $validated['banner_path'] = $request->file('banner')->store('banners', 'public');
+        }
+
+        // Process 'includes' if it comes as a string (e.g. "Item 1, Item 2")
+        if (isset($validated['includes']) && is_string($validated['includes'])) {
+            $validated['includes'] = array_map('trim', explode(',', $validated['includes']));
         }
 
         Trip::create($validated);
@@ -49,12 +57,19 @@ class TripController extends Controller
             'name' => 'required',
             'destination' => 'required',
             'price' => 'required|numeric',
+            'price_weekend' => 'nullable|numeric',
+            'price_weekday' => 'nullable|numeric',
             'status' => 'required',
             'banner' => 'nullable|image',
+            'includes' => 'nullable|string',
         ]);
 
         if ($request->hasFile('banner')) {
             $validated['banner_path'] = $request->file('banner')->store('banners', 'public');
+        }
+
+        if (isset($validated['includes']) && is_string($validated['includes'])) {
+            $validated['includes'] = array_map('trim', explode(',', $validated['includes']));
         }
 
         $trip->update($validated);

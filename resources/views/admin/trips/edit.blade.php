@@ -27,8 +27,22 @@
             <input type="text" name="destination" value="{{ $trip->destination }}" class="form-control" style="width:100%; padding:0.5rem; margin-top:0.5rem;" required>
         </div>
         <div style="margin-bottom: 1rem;">
-            <label>Harga</label>
+            <label>Harga (Normal)</label>
             <input type="number" name="price" value="{{ $trip->price }}" class="form-control" style="width:100%; padding:0.5rem; margin-top:0.5rem;" required>
+        </div>
+        <div style="display: flex; gap: 1rem; margin-bottom: 1rem;">
+            <div style="flex: 1;">
+                <label>Harga Weekend</label>
+                <input type="number" name="price_weekend" value="{{ $trip->price_weekend }}" class="form-control" style="width:100%; padding:0.5rem; margin-top:0.5rem;">
+            </div>
+            <div style="flex: 1;">
+                <label>Harga Weekday</label>
+                <input type="number" name="price_weekday" value="{{ $trip->price_weekday }}" class="form-control" style="width:100%; padding:0.5rem; margin-top:0.5rem;">
+            </div>
+        </div>
+        <div style="margin-bottom: 1rem;">
+            <label>Fasilitas (Pisahkan dengan koma)</label>
+            <textarea name="includes" class="form-control" style="width:100%; padding:0.5rem; margin-top:0.5rem; height: 80px;">{{ is_array($trip->includes) ? implode(', ', $trip->includes) : $trip->includes }}</textarea>
         </div>
         <div style="margin-bottom: 1rem;">
             <label>Status</label>

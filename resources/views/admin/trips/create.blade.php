@@ -26,8 +26,22 @@
             <input type="text" name="destination" class="form-control" style="width:100%; padding:0.5rem; margin-top:0.5rem;" required>
         </div>
         <div style="margin-bottom: 1rem;">
-            <label>Harga</label>
+            <label>Harga (Normal)</label>
             <input type="number" name="price" class="form-control" style="width:100%; padding:0.5rem; margin-top:0.5rem;" required>
+        </div>
+        <div style="display: flex; gap: 1rem; margin-bottom: 1rem;">
+            <div style="flex: 1;">
+                <label>Harga Weekend</label>
+                <input type="number" name="price_weekend" class="form-control" style="width:100%; padding:0.5rem; margin-top:0.5rem;" placeholder="Optional">
+            </div>
+            <div style="flex: 1;">
+                <label>Harga Weekday</label>
+                <input type="number" name="price_weekday" class="form-control" style="width:100%; padding:0.5rem; margin-top:0.5rem;" placeholder="Optional">
+            </div>
+        </div>
+        <div style="margin-bottom: 1rem;">
+            <label>Fasilitas (Pisahkan dengan koma)</label>
+            <textarea name="includes" class="form-control" style="width:100%; padding:0.5rem; margin-top:0.5rem; height: 80px;" placeholder="Contoh: Makan Siang, Tiket Masuk, Guide"></textarea>
         </div>
         <div style="margin-bottom: 1rem;">
             <label>Status</label>
