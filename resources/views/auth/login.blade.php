@@ -186,9 +186,11 @@
             border-bottom: 1px solid rgba(255, 255, 255, 0.3);
         }
 
-        /* Right Section: Image/Gray */
+        /* Added a stunning hero image for adventure feel */
         .visual-section {
-            background-color: var(--bg-gray);
+            background-image: url('/images/login-hero.png');
+            background-size: cover;
+            background-position: center;
             position: relative;
             overflow: hidden;
             display: flex;
@@ -196,12 +198,11 @@
             justify-content: center;
         }
 
-        /* Added a subtle overlay or image to make it look premium though the request has gray */
         .visual-section::after {
             content: '';
             position: absolute;
             inset: 0;
-            background: linear-gradient(135deg, rgba(10, 64, 68, 0.05) 0%, rgba(255, 126, 26, 0.05) 100%);
+            background: linear-gradient(135deg, rgba(10, 64, 68, 0.4) 0%, rgba(255, 126, 26, 0.2) 100%);
         }
 
         .back-to-home {
