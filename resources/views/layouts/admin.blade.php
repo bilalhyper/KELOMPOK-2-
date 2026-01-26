@@ -330,6 +330,7 @@
     </aside>
 
     <main class="main-content">
+        @if(!isset($hideTopBar))
         <header class="top-bar">
             <div class="page-title">
                 <h2>@yield('page_title')</h2>
@@ -338,6 +339,7 @@
                 <!-- Profile placeholder or search -->
             </div>
         </header>
+        @endif
 
         <div class="canvas-area">
             @yield('admin_content')

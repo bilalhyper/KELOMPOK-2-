@@ -20,10 +20,36 @@
                 <a href="/products" class="welcome-booking-btn">BOOKING SEKARANG</a>
             </div>
             <div class="welcome-image-box reveal reveal-delay-2">
-                <div class="image-placeholder-inner"></div>
+                <div class="image-placeholder-inner" style="background-image: url('/images/about-image.png'); background-size: cover; background-position: center;"></div>
             </div>
         </div>
-    </section><main id="homepage-main">
+    </section>
+
+    <!-- Video Highlight Section -->
+    <section class="highlight-section reveal">
+        <div class="highlight-container">
+            <h2 class="highlight-title">Video Highlight</h2>
+            <div class="highlight-grid">
+                <div class="highlight-item large reveal reveal-delay-1">
+                    <img src="{{ asset('images/highlights/large.png') }}" alt="Highlight Large">
+                    <div class="highlight-overlay">
+                        <h3>Paket Trip ke coban Talon</h3>
+                        <div class="highlight-underline"></div>
+                    </div>
+                </div>
+                <div class="highlight-side-grid">
+                    <div class="highlight-item small reveal reveal-delay-2">
+                        <img src="{{ asset('images/highlights/small1.png') }}" alt="Highlight Small 1">
+                    </div>
+                    <div class="highlight-item small reveal reveal-delay-3">
+                        <img src="{{ asset('images/highlights/small2.png') }}" alt="Highlight Small 2">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <main id="homepage-main">
         <!-- Trail Section -->
         <div class="section-container reveal" id="products-section">
             <h2 class="section-title">TRAIL</h2>
@@ -31,7 +57,34 @@
                 <button class="nav-arrow left" onclick="sideScroll('trail-grid', 'left')"><i data-lucide="chevron-left"></i></button>
                 <button class="nav-arrow right" onclick="sideScroll('trail-grid', 'right')"><i data-lucide="chevron-right"></i></button>
                 <div class="product-grid" id="trail-grid">
-                    <!-- Injected by JS -->
+                    @foreach($trailUnits as $unit)
+                        <div class="product-card animate-fade" onclick="window.location='/product/{{ $unit->id }}'">
+                            <div class="product-image">
+                                <img src="{{ $unit->image_path ? asset('storage/' . $unit->image_path) : 'https://images.unsplash.com/photo-1525160354320-d8e92641c563?q=80&w=1000&auto=format&fit=crop' }}" alt="{{ $unit->name }}">
+                            </div>
+                            <div class="product-info">
+                                <h3 class="product-name">{{ $unit->name }}</h3>
+                                <div class="price-row">
+                                    <div class="product-price">Rp{{ number_format($unit->price, 0, ',', '.') }}</div>
+                                    <div class="product-badge">{{ $unit->status === 'Tersedia' ? '0' : $unit->status }} Terjual</div>
+                                </div>
+                            </div>
+                        </div>
+                    @endforeach
+                    @foreach($hardcodedTrail as $product)
+                        <div class="product-card animate-fade" onclick="window.location='/product/{{ $product['id'] }}'">
+                            <div class="product-image">
+                                <img src="{{ $product['image'] }}" alt="{{ $product['name'] }}">
+                            </div>
+                            <div class="product-info">
+                                <h3>{{ $product['name'] }}</h3>
+                                <div class="price-row">
+                                    <div class="product-price">Rp{{ number_format($product['price'], 0, ',', '.') }}</div>
+                                    <div class="product-badge">{{ $product['sold'] }} Terjual</div>
+                                </div>
+                            </div>
+                        </div>
+                    @endforeach
                 </div>
             </div>
         </div>
@@ -43,7 +96,34 @@
                 <button class="nav-arrow left" onclick="sideScroll('jeep-grid', 'left')"><i data-lucide="chevron-left"></i></button>
                 <button class="nav-arrow right" onclick="sideScroll('jeep-grid', 'right')"><i data-lucide="chevron-right"></i></button>
                 <div class="product-grid" id="jeep-grid">
-                    <!-- Injected by JS -->
+                    @foreach($jeepUnits as $unit)
+                        <div class="product-card animate-fade" onclick="window.location='/product/{{ $unit->id }}'">
+                            <div class="product-image">
+                                <img src="{{ $unit->image_path ? asset('storage/' . $unit->image_path) : 'https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?q=80&w=1000&auto=format&fit=crop' }}" alt="{{ $unit->name }}">
+                            </div>
+                            <div class="product-info">
+                                <h3 class="product-name">{{ $unit->name }}</h3>
+                                <div class="price-row">
+                                    <div class="product-price">Rp{{ number_format($unit->price, 0, ',', '.') }}</div>
+                                    <div class="product-badge">{{ $unit->status === 'Tersedia' ? '0' : $unit->status }} Terjual</div>
+                                </div>
+                            </div>
+                        </div>
+                    @endforeach
+                    @foreach($hardcodedJeep as $product)
+                        <div class="product-card animate-fade" onclick="window.location='/product/{{ $product['id'] }}'">
+                            <div class="product-image">
+                                <img src="{{ $product['image'] }}" alt="{{ $product['name'] }}">
+                            </div>
+                            <div class="product-info">
+                                <h3>{{ $product['name'] }}</h3>
+                                <div class="price-row">
+                                    <div class="product-price">Rp{{ number_format($product['price'], 0, ',', '.') }}</div>
+                                    <div class="product-badge">{{ $product['sold'] }} Terjual</div>
+                                </div>
+                            </div>
+                        </div>
+                    @endforeach
                 </div>
             </div>
         </div>
@@ -53,7 +133,17 @@
             <div class="section-container">
                 <h2 class="section-title">PAKET TRIP</h2>
                 <div class="trip-list" id="trip-list">
-                    <!-- Injected by JS -->
+                    @foreach($hardcodedTrip as $product)
+                        <div class="trip-card animate-fade" onclick="window.location='/product/{{ $product['id'] }}'">
+                            <div class="trip-info">
+                                <h3>{{ $product['name'] }}</h3>
+                                <button class="trip-btn">Pesan Sekarang</button>
+                            </div>
+                            <div class="trip-image">
+                                <img src="{{ $product['image'] }}" alt="{{ $product['name'] }}">
+                            </div>
+                        </div>
+                    @endforeach
                 </div>
             </div>
         </div>
@@ -80,8 +170,8 @@
 
         .hero-box {
             width: 100%;
-            height: 400px;
-            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://images.unsplash.com/photo-1533560205cf0-0e786b402927?q=80&w=1600&auto=format&fit=crop');
+            height: calc(100vh - 80px); /* Subtracting navbar height if necessary, or just 100vh */
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('/images/hero-bg.jpg');
             background-size: cover;
             background-position: center;
             display: flex;
@@ -110,7 +200,7 @@
 
         /* Welcome Section */
         .welcome-section {
-            background-color: var(--dark-teal);
+            background-color: #141414;
             padding: 5rem 10%;
             color: white;
             margin: 0 !important;
@@ -190,8 +280,9 @@
         }
 
         /* Main Content */
-        main {
+        main#homepage-main {
             padding: 0 !important;
+            background-color: #141414 !important;
         }
 
         .section-container {
@@ -201,7 +292,7 @@
         .section-title {
             font-size: 2.5rem;
             font-weight: 800;
-            color: var(--section-title-color);
+            color: #ffffff;
             margin-bottom: 2rem;
             letter-spacing: 1px;
         }
@@ -233,12 +324,17 @@
 
         .product-card {
             background: white;
-            width: 280px;
-            min-width: 280px;
-            max-width: 280px;
+            width: 320px;
+            min-width: 320px;
+            max-width: 320px;
             flex-shrink: 0;
             cursor: pointer;
             transition: var(--transition);
+            border-radius: 4px;
+            padding: 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
         }
 
         .product-card:hover {
@@ -247,10 +343,9 @@
 
         .product-image {
             width: 100%;
-            height: 320px;
-            background: #e0e0e0; /* Gray placeholder background */
+            aspect-ratio: 4/5;
+            background: #e0e0e0;
             border-radius: 4px;
-            margin-bottom: 1rem;
             overflow: hidden;
             position: relative;
         }
@@ -263,29 +358,35 @@
             display: block;
         }
 
+        .product-info {
+            text-align: center;
+        }
+
         .product-info h3 {
-            font-size: 1rem;
+            font-size: 1.2rem;
             font-weight: 600;
-            margin-bottom: 0.25rem;
-            color: var(--text);
+            margin-bottom: 0.8rem;
+            color: #333;
+            text-transform: none;
         }
 
         .price-row {
             display: flex;
             justify-content: space-between;
             align-items: center;
+            padding: 0 0.5rem;
         }
 
         .product-price {
-            font-weight: 700;
+            font-weight: 600;
             font-size: 1.1rem;
-            color: var(--text);
+            color: #1a1a1a;
         }
 
         .product-badge {
-            font-size: 0.75rem;
-            color: var(--text-muted);
-            font-weight: 500;
+            font-size: 0.85rem;
+            color: #666;
+            font-weight: 400;
         }
 
         .nav-arrow {
@@ -315,7 +416,7 @@
 
         /* Trip Section */
         .trip-section {
-            background-color: #ffffff;
+            background-color: #141414;
             padding: 4rem 0;
             margin-top: 2rem;
         }
@@ -417,6 +518,103 @@
                 font-size: 2rem;
             }
         }
+
+        /* Highlight Section */
+        .highlight-section {
+            background-color: #0e0e0e;
+            padding: 5rem 10%;
+            color: white;
+        }
+
+        .highlight-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .highlight-title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 3rem;
+            color: #ffffff;
+            letter-spacing: -1px;
+        }
+
+        .highlight-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 1.5rem;
+            height: 600px;
+        }
+
+        .highlight-side-grid {
+            display: grid;
+            grid-template-rows: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .highlight-item {
+            position: relative;
+            border-radius: 4px;
+            overflow: hidden;
+            background-color: #1a1a1a;
+            cursor: pointer;
+        }
+
+        .highlight-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s cubic-bezier(0.165, 0.84, 0.44, 1);
+            filter: brightness(0.8);
+        }
+
+        .highlight-item:hover img {
+            transform: scale(1.05);
+            filter: brightness(0.9);
+        }
+
+        .highlight-overlay {
+            position: absolute;
+            bottom: 40px;
+            left: 40px;
+            right: 40px;
+            z-index: 2;
+        }
+
+        .highlight-overlay h3 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: white;
+            margin: 0;
+            line-height: 1.2;
+        }
+
+        .highlight-underline {
+            height: 4px;
+            background-color: white;
+            width: 80%;
+            margin-top: 15px;
+            opacity: 0.8;
+        }
+
+        @media (max-width: 992px) {
+            .highlight-grid {
+                grid-template-columns: 1fr;
+                height: auto;
+            }
+            .highlight-item.large {
+                height: 400px;
+            }
+            .highlight-side-grid {
+                height: 400px;
+            }
+            .highlight-title {
+                font-size: 2.5rem;
+            }
+            .highlight-overlay h3 {
+                font-size: 1.8rem;
+            }
+        }
     </style>
 @endsection
 
@@ -459,8 +657,10 @@
                     </div>
                     <div class="product-info">
                         <h3 class="product-name">${unit.name}</h3>
-                        <div class="product-price">Rp${parseInt(unit.price).toLocaleString('id-ID')}</div>
-                        <div class="product-badge">${unit.status}</div>
+                        <div class="price-row">
+                            <div class="product-price">Rp${parseInt(unit.price).toLocaleString('id-ID')}</div>
+                            <div class="product-badge">${unit.status === 'Tersedia' ? '0' : unit.status} Terjual</div>
+                        </div>
                     </div>
                 </div>
             `;
@@ -476,7 +676,7 @@
                         <h3>${product.name}</h3>
                         <div class="price-row">
                             <div class="product-price">Rp${product.price.toLocaleString('id-ID')}</div>
-                            <div class="product-badge">${product.sold}</div>
+                            <div class="product-badge">${product.sold || '0'} Terjual</div>
                         </div>
                     </div>
                 </div>
@@ -508,7 +708,7 @@
         };
 
         document.addEventListener('DOMContentLoaded', () => {
-            renderContent();
+            lucide.createIcons();
         });
     </script>
 @endsection
