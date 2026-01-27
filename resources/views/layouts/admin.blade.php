@@ -4,391 +4,392 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>@yield('title') - Admin Trans19 Adventure</title>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@200;300;400;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Custom Styles for SB Admin Look -->
     <style>
         :root {
-            --primary-teal: #063d41;
-            --primary-orange: #f57c00;
-            --sidebar-bg: #063d41;
-            --sidebar-hover: rgba(255, 255, 255, 0.1);
-            --content-bg: #f8fafc;
-            --text-main: #1e293b;
-            --text-muted: #64748b;
-            --sidebar-width: 280px;
-            --radius-md: 12px;
-            --radius-lg: 16px;
-            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
-            --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1);
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Plus Jakarta Sans', sans-serif;
+            --primary: #4e73df;
+            --secondary: #858796;
+            --success: #1cc88a;
+            --info: #36b9cc;
+            --warning: #f6c23e;
+            --danger: #e74a3b;
+            --light: #f8f9fc;
+            --dark: #5a5c69;
+            --sidebar-bg: #4e73df;
+            --sidebar-color: #fff;
         }
 
         body {
-            display: flex;
-            height: 100vh;
-            overflow: hidden;
-            background-color: var(--content-bg);
-            color: var(--text-main);
+            font-family: 'Nunito', sans-serif;
+            background-color: var(--light);
+            overflow-x: hidden;
         }
 
-        /* Sidebar Styles */
+        #wrapper {
+            display: flex;
+            width: 100%;
+            align-items: stretch;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
         .sidebar {
-            width: var(--sidebar-width);
+            width: 14rem;
             background-color: var(--sidebar-bg);
-            color: white;
+            background-image: linear-gradient(180deg, #4e73df 10%, #224abe 100%);
+            min-height: 100vh;
             display: flex;
             flex-direction: column;
-            flex-shrink: 0;
-            z-index: 100;
-            box-shadow: 4px 0 24px rgba(0,0,0,0.05);
+            padding-left: 0;
+            margin-bottom: 0;
+            list-style: none;
+            transition: all 0.3s;
         }
 
-        .sidebar-header {
-            padding: 2.5rem 1.5rem;
-            display: flex;
-            align-items: center;
-            gap: 12px;
+        .sidebar.toggled {
+            width: 6.5rem;
         }
 
-        .logo-mark {
-            width: 40px;
-            height: 40px;
-            background: linear-gradient(135deg, var(--primary-orange), #ff9800);
-            border-radius: 10px;
+        .sidebar .sidebar-brand {
+            height: 4.375rem;
+            text-decoration: none;
+            font-size: 1rem;
+            font-weight: 800;
+            padding: 1.5rem 1rem;
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: .05rem;
+            z-index: 1;
+            color: #fff;
             display: flex;
             align-items: center;
             justify-content: center;
-            box-shadow: 0 4px 12px rgba(245, 124, 0, 0.3);
         }
 
-        .sidebar-brand {
-            font-size: 1.5rem;
-            font-weight: 800;
-            letter-spacing: -0.5px;
+        .sidebar .sidebar-brand .sidebar-brand-icon {
+            font-size: 2rem;
+            margin-right: 0.5rem;
         }
 
-        .nav-list {
-            list-style: none;
-            padding: 1rem;
-            flex-grow: 1;
-        }
-
-        .nav-item {
-            margin-bottom: 0.5rem;
-        }
-
-        .nav-link {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            padding: 0.85rem 1rem;
-            text-decoration: none;
-            color: rgba(255,255,255,0.7);
-            font-size: 0.95rem;
-            font-weight: 600;
-            border-radius: var(--radius-md);
-            transition: all 0.2s ease;
-        }
-
-        .nav-link:hover {
-            background-color: var(--sidebar-hover);
-            color: white;
-        }
-
-        .nav-item.active .nav-link {
-            background-color: var(--primary-orange);
-            color: white;
-            box-shadow: 0 4px 12px rgba(245, 124, 0, 0.2);
-        }
-
-        .nav-link i {
-            width: 20px;
-            height: 20px;
-        }
-
-        .logout-section {
-            padding: 1.5rem;
-            border-top: 1px solid rgba(255,255,255,0.05);
-        }
-
-        .logout-link {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            padding: 0.85rem 1rem;
-            text-decoration: none;
-            color: #ef4444;
-            font-weight: 600;
-            border-radius: var(--radius-md);
-            transition: all 0.2s ease;
-        }
-
-        .logout-link:hover {
-            background: rgba(239, 68, 68, 0.1);
-        }
-
-        /* Main Content */
-        .main-container {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            overflow-y: auto;
+        .sidebar .nav-item {
             position: relative;
         }
 
-        .top-navbar {
-            background: white;
-            padding: 1.25rem 2.5rem;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            border-bottom: 1px solid #e2e8f0;
-            position: sticky;
-            top: 0;
-            z-index: 50;
-        }
-
-        .page-info h1 {
-            font-size: 1.5rem;
-            font-weight: 800;
-            color: var(--text-main);
-            letter-spacing: -0.5px;
-        }
-
-        .admin-profile {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-
-        .avatar {
-            width: 40px;
-            height: 40px;
-            background: #e2e8f0;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--primary-teal);
-            font-weight: 700;
-        }
-
-        .canvas {
-            padding: 2.5rem;
-        }
-
-        /* Forms */
-        .form-group {
-            margin-bottom: 1.5rem;
-        }
-
-        .form-label {
+        .sidebar .nav-item .nav-link {
             display: block;
-            font-size: 0.9rem;
-            font-weight: 700;
-            color: var(--text-main);
-            margin-bottom: 0.5rem;
-        }
-
-        .form-control {
             width: 100%;
-            padding: 0.75rem 1rem;
-            border-radius: 10px;
-            border: 1px solid #e2e8f0;
-            font-size: 0.95rem;
-            transition: all 0.2s ease;
-            outline: none;
-            background: #ffffff;
+            text-align: left;
+            padding: 1rem;
+            color: rgba(255,255,255,.8);
+            text-decoration: none;
         }
 
-        .form-control:focus {
-            border-color: var(--primary-orange);
-            box-shadow: 0 0 0 4px rgba(245, 124, 0, 0.1);
+        .sidebar .nav-item .nav-link:hover {
+            color: #fff;
         }
 
-        .form-select {
-            appearance: none;
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='currentColor'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
-            background-repeat: no-repeat;
-            background-position: right 1rem center;
-            background-size: 1.25rem;
+        .sidebar .nav-item .nav-link i {
+            font-size: 0.85rem;
+            margin-right: 0.25rem;
+            vertical-align: text-bottom;
+            width: 20px;
+            display: inline-block;
+            text-align: center;
         }
 
-        .btn-secondary { background: #f1f5f9; color: var(--text-main); }
-        .btn-secondary:hover { background: #e2e8f0; }
+        .sidebar .nav-item .nav-link span {
+            font-size: 0.85rem;
+            display: inline;
+        }
 
-        /* Alerts */
-        .alert-container {
+        .sidebar .nav-item.active .nav-link {
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .sidebar-divider {
+            margin: 0 1rem 1rem;
+            border-top: 1px solid rgba(255,255,255,.15);
+        }
+
+        /* Content Wrapper */
+        #content-wrapper {
+            background-color: var(--light);
+            width: 100%;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+
+        #content {
+            flex: 1 0 auto;
+        }
+
+        /* Topbar */
+        .topbar {
+            height: 4.375rem;
             margin-bottom: 1.5rem;
-        }
-
-        .alert {
-            padding: 1rem 1.5rem;
-            border-radius: var(--radius-md);
-            font-weight: 600;
-            font-size: 0.95rem;
+            box-shadow: 0 .15rem 1.75rem 0 rgba(58,59,69,.15)!important;
+            background-color: #fff;
             display: flex;
             align-items: center;
-            gap: 12px;
-            animation: slideDown 0.3s ease-out;
+            padding: 0 1.5rem;
         }
 
-        @keyframes slideDown {
-            from { transform: translateY(-10px); opacity: 0; }
-            to { transform: translateY(0); opacity: 1; }
-        }
-
-        .alert-success { background: #dcfce7; color: #166534; border-left: 4px solid #22c55e; }
-        .alert-error { background: #fee2e2; color: #991b1b; border-left: 4px solid #ef4444; }
-
-        /* Shared Components */
-        .card {
-            background: white;
-            border-radius: var(--radius-lg);
-            border: 1px solid #e2e8f0;
-            box-shadow: var(--shadow-sm);
-            overflow: hidden;
-        }
-
-        .btn {
-            display: inline-flex;
+        .topbar .nav-link {
+            color: #d1d3e2;
+            height: 4.375rem;
+            display: flex;
             align-items: center;
-            gap: 8px;
-            padding: 0.6rem 1.25rem;
-            border-radius: 10px;
-            font-weight: 700;
-            font-size: 0.9rem;
-            text-decoration: none;
-            transition: all 0.2s ease;
+            padding: 0 0.75rem;
+        }
+
+        .topbar .nav-link:hover {
+            color: #858796;
+        }
+
+        .img-profile {
+            height: 2rem;
+            width: 2rem;
+            border-radius: 999px;
+        }
+
+        /* Footer */
+        .sticky-footer {
+            padding: 2rem 0;
+            flex-shrink: 0;
+            background-color: #fff;
+        }
+
+        .copyright {
+            line-height: 1;
+            font-size: .8rem;
+        }
+
+        /* Utilities */
+        .card {
             border: none;
-            cursor: pointer;
+            border-radius: 0.35rem;
+            box-shadow: 0 .15rem 1.75rem 0 rgba(58,59,69,.15)!important;
+        }
+        
+        .card-header {
+            background-color: #f8f9fc;
+            border-bottom: 1px solid #e3e6f0;
         }
 
-        .btn-primary { background: var(--primary-orange); color: white; }
-        .btn-primary:hover { filter: brightness(1.1); transform: translateY(-1px); }
+        .text-gray-800 { color: #5a5c69!important; }
+        .text-gray-300 { color: #dddfeb!important; }
+        .border-left-primary { border-left: .25rem solid #4e73df!important; }
+        .border-left-success { border-left: .25rem solid #1cc88a!important; }
+        .border-left-info { border-left: .25rem solid #36b9cc!important; }
+        .border-left-warning { border-left: .25rem solid #f6c23e!important; }
+        
+        .text-primary { color: #4e73df!important; }
+        .text-success { color: #1cc88a!important; }
+        .text-info { color: #36b9cc!important; }
+        .text-warning { color: #f6c23e!important; }
 
-        .status-badge {
-            padding: 0.35rem 0.75rem;
-            border-radius: 99px;
-            font-size: 0.75rem;
-            font-weight: 800;
-            text-transform: uppercase;
-        }
-
-        .status-active { background: #dcfce7; color: #166534; }
-        .status-rented { background: #fef9c3; color: #854d0e; }
-        .status-inactive { background: #fee2e2; color: #991b1b; }
-
-        @media (max-width: 1024px) {
-            .sidebar { width: 100px; }
-            .sidebar-brand, .nav-link span, .logout-link span { display: none; }
-            .sidebar-header { justify-content: center; }
-            .nav-list { padding: 0.5rem; }
-            .nav-link { justify-content: center; padding: 1rem; }
+        @media (min-width: 768px) {
+            .sidebar.toggled .nav-item .nav-link span {
+                display: none;
+            }
+            .sidebar.toggled .sidebar-brand-text {
+                display: none;
+            }
         }
     </style>
     @yield('styles')
 </head>
-<body>
-    <aside class="sidebar">
-        <div class="sidebar-header">
-            <div class="logo-mark">
-                <i data-lucide="zap" style="color: white; width: 20px; height: 20px;"></i>
-            </div>
-            <span class="sidebar-brand">Trans19</span>
-        </div>
+<body id="page-top">
 
-        <nav class="nav-list">
-            <div class="nav-item {{ request()->is('admin/dashboard') ? 'active' : '' }}">
-                <a href="/admin/dashboard" class="nav-link">
+    <!-- Page Wrapper -->
+    <div id="wrapper">
+
+        <!-- Sidebar -->
+        <ul class="sidebar navbar-nav" id="accordionSidebar">
+
+            <!-- Sidebar - Brand -->
+            <a class="sidebar-brand d-flex align-items-center justify-content-center" href="/admin/dashboard">
+                <div class="sidebar-brand-icon">
+                    <i data-lucide="zap"></i>
+                </div>
+                <div class="sidebar-brand-text mx-3">Admin Panel</div>
+            </a>
+
+            <!-- Divider -->
+            <hr class="sidebar-divider my-0">
+
+            <!-- Nav Item - Dashboard -->
+            <li class="nav-item {{ request()->is('admin/dashboard') ? 'active' : '' }}">
+                <a class="nav-link" href="/admin/dashboard">
                     <i data-lucide="layout-grid"></i>
                     <span>Dashboard</span>
                 </a>
+            </li>
+
+            <!-- Divider -->
+            <hr class="sidebar-divider">
+
+            <!-- Heading -->
+            <div class="sidebar-heading text-white-50 px-3 py-2 small">
+                Pengelolaan
             </div>
-            <div class="nav-item {{ request()->is('admin/units*') ? 'active' : '' }}">
-                <a href="/admin/units" class="nav-link">
+
+            <!-- Nav Item - Unit Rental -->
+            <li class="nav-item {{ request()->is('admin/units*') ? 'active' : '' }}">
+                <a class="nav-link" href="/admin/units">
                     <i data-lucide="bike"></i>
                     <span>Unit Rental</span>
                 </a>
-            </div>
-            <div class="nav-item {{ request()->is('admin/trips*') ? 'active' : '' }}">
-                <a href="/admin/trips" class="nav-link">
+            </li>
+
+            <!-- Nav Item - Trip Wisata -->
+            <li class="nav-item {{ request()->is('admin/trips*') ? 'active' : '' }}">
+                <a class="nav-link" href="/admin/trips">
                     <i data-lucide="map-pinned"></i>
                     <span>Trip Wisata</span>
                 </a>
-            </div>
-            <div class="nav-item {{ request()->is('admin/orders*') ? 'active' : '' }}">
-                <a href="/admin/orders" class="nav-link">
+            </li>
+
+            <!-- Nav Item - Pemesanan -->
+            <li class="nav-item {{ request()->is('admin/orders*') ? 'active' : '' }}">
+                <a class="nav-link" href="/admin/orders">
                     <i data-lucide="shopping-bag"></i>
                     <span>Pemesanan</span>
                 </a>
-            </div>
-            <div class="nav-item {{ request()->is('admin/reports*') ? 'active' : '' }}">
-                <a href="/admin/reports" class="nav-link">
+            </li>
+
+            <!-- Nav Item - Laporan -->
+            <li class="nav-item {{ request()->is('admin/reports*') ? 'active' : '' }}">
+                <a class="nav-link" href="/admin/reports">
                     <i data-lucide="bar-chart-3"></i>
                     <span>Laporan</span>
                 </a>
-            </div>
-        </nav>
+            </li>
 
-        <div class="logout-section">
-            <form action="{{ route('logout') }}" method="POST" id="logout-form">
-                @csrf
-                <a href="#" onclick="event.preventDefault(); document.getElementById('logout-form').submit();" class="logout-link">
-                    <i data-lucide="log-out"></i>
-                    <span>Keluar Sesi</span>
-                </a>
-            </form>
-        </div>
-    </aside>
+            <!-- Divider -->
+            <hr class="sidebar-divider d-none d-md-block">
 
-    <main class="main-container">
-        @if(!isset($hideTopBar))
-        <header class="top-navbar">
-            <div class="page-info">
-                <h1>@yield('page_title', 'Admin Panel')</h1>
-            </div>
-            <div class="admin-profile">
-                <div class="admin-info">
-                    <div style="font-weight: 700; font-size: 0.9rem;">Administrator</div>
+        </ul>
+        <!-- End of Sidebar -->
+
+        <!-- Content Wrapper -->
+        <div id="content-wrapper" class="d-flex flex-column">
+
+            <!-- Main Content -->
+            <div id="content">
+
+                <!-- Topbar -->
+                <nav class="navbar navbar-expand navbar-light topbar static-top shadow">
+
+                    <!-- Sidebar Toggle (Topbar) -->
+                    <button id="sidebarToggleTop" class="btn btn-link d-md-none rounded-circle mr-3">
+                        <i data-lucide="menu" class="text-dark"></i>
+                    </button>
+
+                    <!-- Topbar Navbar -->
+                    <ul class="navbar-nav ms-auto">
+
+                        <div class="topbar-divider d-none d-sm-block"></div>
+
+                        <!-- Nav Item - User Information -->
+                        <li class="nav-item dropdown no-arrow">
+                            <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button"
+                                data-bs-toggle="dropdown" aria-expanded="false">
+                                <span class="mr-2 d-none d-lg-inline text-gray-600 small me-2">Administrator</span>
+                                <img class="img-profile rounded-circle"
+                                    src="https://ui-avatars.com/api/?name=Admin&background=4e73df&color=fff">
+                            </a>
+                            <!-- Dropdown - User Information -->
+                            <div class="dropdown-menu dropdown-menu-end shadow animated--grow-in"
+                                aria-labelledby="userDropdown">
+                                <form action="{{ route('logout') }}" method="POST">
+                                    @csrf
+                                    <button type="submit" class="dropdown-item">
+                                        <i data-lucide="log-out" class="me-2 text-gray-400" style="width: 16px;"></i>
+                                        Logout
+                                    </button>
+                                </form>
+                            </div>
+                        </li>
+
+                    </ul>
+
+                </nav>
+                <!-- End of Topbar -->
+
+                <!-- Begin Page Content -->
+                <div class="container-fluid">
+                    
+                    @if(session('success'))
+                        <div class="alert alert-success alert-dismissible fade show" role="alert">
+                            {{ session('success') }}
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                    @endif
+
+                    @if(session('error'))
+                        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                            {{ session('error') }}
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                    @endif
+
+                    @yield('admin_content')
+
                 </div>
-                <div class="avatar">A</div>
-            </div>
-        </header>
-        @endif
+                <!-- /.container-fluid -->
 
-        <div class="canvas">
-            @if(session('success'))
-                <div class="alert-container">
-                    <div class="alert alert-success">
-                        <i data-lucide="check-circle-2"></i>
-                        {{ session('success') }}
+            </div>
+            <!-- End of Main Content -->
+
+            <!-- Footer -->
+            <footer class="sticky-footer bg-white">
+                <div class="container my-auto">
+                    <div class="copyright text-center my-auto">
+                        <span>Copyright &copy; Trans19 Adventure 2026</span>
                     </div>
                 </div>
-            @endif
+            </footer>
+            <!-- End of Footer -->
 
-            @if(session('error'))
-                <div class="alert-container">
-                    <div class="alert alert-error">
-                        <i data-lucide="alert-circle"></i>
-                        {{ session('error') }}
-                    </div>
-                </div>
-            @endif
-
-            @yield('admin_content')
         </div>
-    </main>
+        <!-- End of Content Wrapper -->
+
+    </div>
+    <!-- End of Page Wrapper -->
+
+    <!-- Bootstrap core JavaScript-->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 
     <script>
+        // Initialize Lucide Icons
         lucide.createIcons();
+
+        // Sidebar Toggle
+        const sidebar = document.querySelector('.sidebar');
+        const sidebarToggleTop = document.getElementById('sidebarToggleTop');
+        
+        if(sidebarToggleTop) {
+            sidebarToggleTop.addEventListener('click', () => {
+                sidebar.classList.toggle('toggled');
+            });
+        }
     </script>
+    
     @yield('scripts')
+
 </body>
 </html>

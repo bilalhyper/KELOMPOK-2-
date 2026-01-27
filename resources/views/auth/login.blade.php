@@ -188,13 +188,21 @@
 
         /* Added a stunning hero image for adventure feel */
         .visual-section {
-            background-image: url('/images/login-hero.png');
-            background-size: cover;
-            background-position: center;
-            background-repeat: no-repeat;
             position: relative;
             overflow: hidden;
             height: 100%;
+            width: 100%;
+            background-color: #f0f0f0;
+        }
+
+        .visual-section img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            z-index: 0;
         }
 
         .visual-section::after {
@@ -202,6 +210,8 @@
             position: absolute;
             inset: 0;
             background: linear-gradient(135deg, rgba(10, 64, 68, 0.4) 0%, rgba(255, 126, 26, 0.1) 100%);
+            pointer-events: none;
+            z-index: 1;
         }
 
         .back-to-home {
@@ -298,11 +308,11 @@
 
         <!-- Visual Section -->
         <div class="visual-section">
+            <img src="/images/login-hero.png" alt="Adventure Background">
             <a href="/" class="back-to-home">
                 <i data-lucide="home" style="width: 18px;"></i>
                 Beranda
             </a>
-            <!-- Right side is gray as per the image -->
         </div>
     </div>
 

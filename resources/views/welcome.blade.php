@@ -299,29 +299,37 @@
         }
 
         .product-card {
-            background: white;
-            width: 320px;
-            min-width: 320px;
-            max-width: 320px;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            width: 300px;
+            min-width: 300px;
+            max-width: 300px;
             flex-shrink: 0;
             cursor: pointer;
-            transition: var(--transition);
-            border-radius: 4px;
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+            border-radius: 16px;
             padding: 1rem;
             display: flex;
             flex-direction: column;
             gap: 1rem;
+            position: relative;
+            overflow: hidden;
         }
 
         .product-card:hover {
-            transform: translateY(-5px);
+            transform: translateY(-10px);
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(255, 255, 255, 0.2);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
         }
 
         .product-image {
             width: 100%;
-            aspect-ratio: 4/5;
-            background: #e0e0e0;
-            border-radius: 4px;
+            aspect-ratio: 1/1;
+            background: #1a1a1a;
+            border-radius: 12px;
             overflow: hidden;
             position: relative;
         }
@@ -332,37 +340,52 @@
             object-fit: cover;
             object-position: center;
             display: block;
+            transition: transform 0.6s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        .product-card:hover .product-image img {
+            transform: scale(1.1);
         }
 
         .product-info {
-            text-align: center;
+            text-align: left;
+            padding: 0.5rem;
         }
 
-        .product-info h3 {
-            font-size: 1.2rem;
-            font-weight: 600;
-            margin-bottom: 0.8rem;
-            color: #333;
+        .product-name {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: #ffffff;
             text-transform: none;
+            line-height: 1.2;
+            display: -webkit-box;
+            -webkit-line-clamp: 1;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
         }
 
         .price-row {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 0 0.5rem;
+            margin-top: 0.5rem;
         }
 
         .product-price {
-            font-weight: 600;
-            font-size: 1.1rem;
-            color: #1a1a1a;
+            font-weight: 800;
+            font-size: 1.2rem;
+            color: var(--booking-orange);
         }
 
         .product-badge {
-            font-size: 0.85rem;
-            color: #666;
-            font-weight: 400;
+            font-size: 0.75rem;
+            color: rgba(255, 255, 255, 0.6);
+            font-weight: 500;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 4px 10px;
+            border-radius: 100px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
         }
 
         .nav-arrow {
@@ -649,9 +672,9 @@
                         <img src="${product.image}" alt="${product.name}">
                     </div>
                     <div class="product-info">
-                        <h3>${product.name}</h3>
+                        <h3 class="product-name">${product.name}</h3>
                         <div class="price-row">
-                            <div class="product-price">Rp${product.price.toLocaleString('id-ID')}</div>
+                            <div class="product-price">Rp${product.price ? product.price.toLocaleString('id-ID') : '0'}</div>
                             <div class="product-badge">${product.sold || '0'} Terjual</div>
                         </div>
                     </div>

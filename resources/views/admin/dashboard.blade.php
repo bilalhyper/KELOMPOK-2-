@@ -1,284 +1,341 @@
 @extends('layouts.admin')
 
 @section('title', 'Dashboard')
-@section('page_title', 'Ringkasan Bisnis')
+
+@section('admin_content')
+
+    <!-- Page Heading -->
+    <div class="d-sm-flex align-items-center justify-content-between mb-4">
+        <h1 class="h3 mb-0 text-gray-800">Dashboard</h1>
+        <a href="#" class="d-none d-sm-inline-block btn btn-sm btn-primary shadow-sm">
+            <i data-lucide="download" class="me-1" style="width: 14px; display: inline-block;"></i> Generate Report
+        </a>
+    </div>
+
+    <!-- Content Row -->
+    <div class="row">
+
+        <!-- Earnings (Monthly) Card Example -->
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-left-primary shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">
+                                Total Trail</div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800">{{ $stats['total_trail'] }}</div>
+                        </div>
+                        <div class="col-auto">
+                            <i data-lucide="bike" class="text-gray-300" style="width: 2rem; height: 2rem;"></i>
+                        </div>
+                    </div>
+                    <div class="mt-2 text-xs text-muted">
+                        <span class="text-warning font-weight-bold">{{ $stats['rented_trail'] }}</span> unit sedang disewa
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Earnings (Annual) Card Example -->
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-left-success shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-success text-uppercase mb-1">
+                                Total Jeep</div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800">{{ $stats['total_jeep'] }}</div>
+                        </div>
+                        <div class="col-auto">
+                            <i data-lucide="car" class="text-gray-300" style="width: 2rem; height: 2rem;"></i>
+                        </div>
+                    </div>
+                    <div class="mt-2 text-xs text-muted">
+                        <span class="text-warning font-weight-bold">{{ $stats['rented_jeep'] }}</span> unit sedang disewa
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Trips Card Example -->
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-left-info shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-info text-uppercase mb-1">Trip Wisata
+                            </div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800">{{ $stats['total_trip'] }}</div>
+                        </div>
+                        <div class="col-auto">
+                            <i data-lucide="map" class="text-gray-300" style="width: 2rem; height: 2rem;"></i>
+                        </div>
+                    </div>
+                    <div class="mt-2 text-xs text-muted">Destinasi Seru</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pending Requests Card Example -->
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-left-warning shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-warning text-uppercase mb-1">
+                                Pending Orders</div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800">18</div>
+                        </div>
+                        <div class="col-auto">
+                            <i data-lucide="shopping-bag" class="text-gray-300" style="width: 2rem; height: 2rem;"></i>
+                        </div>
+                    </div>
+                    <div class="mt-2 text-xs text-muted">Menunggu Konfirmasi</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Content Row -->
+    <div class="row">
+        <div class="col-xl-12 col-lg-12">
+            <div class="card shadow mb-4">
+                <div class="card-header py-3">
+                    <h6 class="m-0 font-weight-bold text-primary">Bar Chart Example</h6>
+                </div>
+                <div class="card-body">
+                    <div class="chart-bar" style="position: relative; height:40vh; width:80vw">
+                        <canvas id="myBarChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Content Row -->
+    <div class="row">
+
+        <!-- Area Chart -->
+        <div class="col-xl-8 col-lg-7">
+            <div class="card shadow mb-4">
+                <!-- Card Header - Dropdown -->
+                <div
+                    class="card-header py-3 d-flex flex-row align-items-center justify-content-between">
+                    <h6 class="m-0 font-weight-bold text-primary">Unit Terbaru</h6>
+                    <div class="dropdown no-arrow">
+                        <a href="/admin/units" class="btn btn-sm btn-primary shadow-sm" style="font-size: 0.8rem;">Lihat Semua</a>
+                    </div>
+                </div>
+                <!-- Card Body -->
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-bordered w-100">
+                            <thead>
+                                <tr>
+                                    <th>Unit</th>
+                                    <th>Kategori</th>
+                                    <th>Harga</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @forelse($recentUnits as $unit)
+                                <tr>
+                                    <td>
+                                        <div class="d-flex align-items-center gap-2">
+                                            <img src="{{ $unit->image_path ? asset('storage/' . $unit->image_path) : 'https://images.unsplash.com/photo-1525160354320-d8e92641c563?q=80&w=100' }}" style="width: 40px; height: 40px; object-fit: cover; border-radius: 6px;">
+                                            <span class="fw-bold text-dark">{{ $unit->name }}</span>
+                                        </div>
+                                    </td>
+                                    <td><span class="badge bg-secondary">{{ $unit->category }}</span></td>
+                                    <td class="fw-bold">Rp{{ number_format($unit->price, 0, ',', '.') }}</td>
+                                    <td>
+                                        @php 
+                                            $badgeClass = $unit->status === 'Tersedia' ? 'bg-success' : ($unit->status === 'Disewa' ? 'bg-warning' : 'bg-danger');
+                                        @endphp
+                                        <span class="badge {{ $badgeClass }}">{{ $unit->status }}</span>
+                                    </td>
+                                </tr>
+                                @empty
+                                <tr><td colspan="4" class="text-center p-4">Belum ada data unit.</td></tr>
+                                @endforelse
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pie Chart -->
+        <div class="col-xl-4 col-lg-5">
+            <div class="card shadow mb-4">
+                <!-- Card Header - Dropdown -->
+                <div
+                    class="card-header py-3 d-flex flex-row align-items-center justify-content-between">
+                    <h6 class="m-0 font-weight-bold text-primary">Trip Terbaru</h6>
+                    <div class="dropdown no-arrow">
+                        <a href="/admin/trips" class="btn btn-sm btn-primary shadow-sm" style="font-size: 0.8rem;">Lihat Semua</a>
+                    </div>
+                </div>
+                <!-- Card Body -->
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-bordered mb-0">
+                            <thead>
+                                <tr>
+                                    <th>Destinasi</th>
+                                    <th>Harga</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @forelse($recentTrips as $trip)
+                                <tr>
+                                    <td>
+                                        <div class="d-flex align-items-center gap-2">
+                                            <img src="{{ $trip->banner_path ? asset('storage/' . $trip->banner_path) : 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?q=80&w=100' }}" style="width: 40px; height: 40px; object-fit: cover; border-radius: 6px;">
+                                            <div class="d-flex flex-column">
+                                                <span class="fw-bold text-dark" style="font-size: 0.9rem;">{{ $trip->name }}</span>
+                                                <small class="text-muted">{{ $trip->destination }}</small>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="fw-bold">Rp{{ number_format($trip->price, 0, ',', '.') }}</td>
+                                </tr>
+                                @empty
+                                <tr><td colspan="2" class="text-center p-4">Belum ada data trip.</td></tr>
+                                @endforelse
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+@endsection
+
+@section('scripts')
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    // Set new default font family and font color to mimic Bootstrap's default styling
+    Chart.defaults.font.family = 'Nunito, -apple-system,system-ui,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif';
+    Chart.defaults.color = '#858796';
+
+    function number_format(number, decimals, dec_point, thousands_sep) {
+        // *     example: number_format(1234.56, 2, ',', ' ');
+        // *     return: '1 234,56'
+        number = (number + '').replace(',', '').replace(' ', '');
+        var n = !isFinite(+number) ? 0 : +number,
+            prec = !isFinite(+decimals) ? 0 : Math.abs(decimals),
+            sep = (typeof thousands_sep === 'undefined') ? ',' : thousands_sep,
+            dec = (typeof dec_point === 'undefined') ? '.' : dec_point,
+            s = '',
+            toFixedFix = function(n, prec) {
+                var k = Math.pow(10, prec);
+                return '' + Math.round(n * k) / k;
+            };
+        s = (prec ? toFixedFix(n, prec) : '' + Math.round(n)).split('.');
+        if (s[0].length > 3) {
+            s[0] = s[0].replace(/\B(?=(?:\d{3})+(?!\d))/g, sep);
+        }
+        if ((s[1] || '').length < prec) {
+            s[1] = s[1] || '';
+            s[1] += new Array(prec - s[1].length + 1).join('0');
+        }
+        return s.join(dec);
+    }
+
+    // Bar Chart Example
+    var ctx = document.getElementById("myBarChart");
+    var myBarChart = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: ["January", "February", "March", "April", "May", "June"],
+          datasets: [{
+            label: "Revenue",
+            backgroundColor: "#4e73df",
+            hoverBackgroundColor: "#2e59d9",
+            borderColor: "#4e73df",
+            data: [4215, 5312, 6251, 7841, 9821, 14984],
+          }],
+        },
+        options: {
+          maintainAspectRatio: false,
+          layout: {
+            padding: {
+              left: 10,
+              right: 25,
+              top: 25,
+              bottom: 0
+            }
+          },
+          scales: {
+            x: {
+              grid: {
+                display: false,
+                drawBorder: false
+              },
+              ticks: {
+                maxTicksLimit: 6
+              },
+              maxBarThickness: 25,
+            },
+            y: {
+              ticks: {
+                min: 0,
+                max: 15000,
+                maxTicksLimit: 5,
+                padding: 10,
+                // Include a dollar sign in the ticks
+                callback: function(value, index, values) {
+                  return '$' + number_format(value);
+                }
+              },
+              grid: {
+                color: "rgb(234, 236, 244)",
+                zeroLineColor: "rgb(234, 236, 244)",
+                drawBorder: false,
+                borderDash: [2],
+                zeroLineBorderDash: [2]
+              }
+            },
+          },
+          plugins: {
+              legend: {
+                  display: false
+              },
+              tooltip: {
+                titleMarginBottom: 10,
+                titleColor: '#6e707e',
+                titleFont: {
+                  size: 14,
+                },
+                backgroundColor: "rgb(255, 255, 255)",
+                bodyColor: "#858796",
+                borderColor: '#dddfeb',
+                borderWidth: 1,
+                padding: 15,
+                displayColors: false,
+                caretPadding: 10,
+                callbacks: {
+                  label: function(tooltipItem, chart) {
+                    var datasetLabel = tooltipItem.dataset.label || '';
+                    return datasetLabel + ': $' + number_format(tooltipItem.raw);
+                  }
+                }
+              },
+          }
+        }
+    });
+</script>
+@endsection
 
 @section('styles')
 <style>
-    .stats-layout {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-        gap: 1.5rem;
-        margin-bottom: 2.5rem;
-    }
-
-    .stat-card {
-        padding: 1.5rem;
-        background: white;
-        border-radius: var(--radius-lg);
-        border: 1px solid #e2e8f0;
-        display: flex;
-        flex-direction: column;
-        gap: 1rem;
-        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    }
-
-    .stat-card:hover {
-        transform: translateY(-4px);
-        box-shadow: 0 12px 20px -8px rgba(0,0,0,0.1);
-        border-color: var(--primary-orange);
-    }
-
-    .stat-header {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-    }
-
-    .stat-icon-wrapper {
-        width: 48px;
-        height: 48px;
-        border-radius: 12px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-    }
-
-    .stat-label {
-        color: var(--text-muted);
-        font-size: 0.9rem;
-        font-weight: 600;
-        text-transform: uppercase;
-        letter-spacing: 0.5px;
-    }
-
-    .stat-value {
-        font-size: 1.85rem;
-        font-weight: 800;
-        color: var(--text-main);
-    }
-
-    .stat-meta {
-        font-size: 0.85rem;
-        padding-top: 0.75rem;
-        border-top: 1px solid #f1f5f9;
-        display: flex;
-        align-items: center;
-        gap: 6px;
-    }
-
-    /* Grid for tables */
-    .dashboard-grid {
-        display: grid;
-        grid-template-columns: 1.5fr 1fr;
-        gap: 2rem;
-    }
-
-    .data-table-container {
-        background: white;
-        border-radius: var(--radius-lg);
-        border: 1px solid #e2e8f0;
-        padding: 1.5rem;
-    }
-
-    .table-header {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        margin-bottom: 1.5rem;
-    }
-
-    .table-title {
-        font-size: 1.15rem;
-        font-weight: 700;
-        display: flex;
-        align-items: center;
-        gap: 8px;
-    }
-
-    .mini-table {
-        width: 100%;
-        border-collapse: collapse;
-    }
-
-    .mini-table th {
-        text-align: left;
-        font-size: 0.8rem;
-        text-transform: uppercase;
-        color: var(--text-muted);
-        letter-spacing: 0.5px;
-        padding: 0.75rem 1rem;
-        border-bottom: 1px solid #f1f5f9;
-    }
-
-    .mini-table td {
-        padding: 1rem;
-        font-size: 0.95rem;
-        border-bottom: 1px solid #f1f5f9;
-        vertical-align: middle;
-    }
-
-    .mini-table tr:last-child td {
-        border-bottom: none;
-    }
-
-    .item-preview {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-    }
-
-    .item-img {
-        width: 40px;
-        height: 40px;
-        border-radius: 8px;
-        object-fit: cover;
-        background: #f1f5f9;
-    }
-
-    .category-tag {
-        font-size: 0.7rem;
-        padding: 2px 8px;
-        border-radius: 4px;
-        background: #f1f5f9;
-        font-weight: 700;
-        text-transform: uppercase;
-    }
-
-    @media (max-width: 1280px) {
-        .dashboard-grid { grid-template-columns: 1fr; }
-    }
+    /* Additional tweak for font-weight classes that might be missing in default bootstrap 5 if not using SCSS but using CDN */
+    .font-weight-bold { font-weight: 700 !important; }
+    .text-xs { font-size: .7rem; }
+    .no-gutters { margin-right: 0; margin-left: 0; }
+    .no-gutters > .col, .no-gutters > [class*="col-"] { padding-right: 0; padding-left: 0; }
 </style>
-@endsection
-
-@section('admin_content')
-    <div class="stats-layout">
-        <div class="stat-card">
-            <div class="stat-header">
-                <div class="stat-icon-wrapper" style="background: rgba(6, 61, 65, 0.1); color: #063d41;">
-                    <i data-lucide="bike"></i>
-                </div>
-                <div class="stat-label">Total Trail</div>
-            </div>
-            <div class="stat-value">{{ $stats['total_trail'] }}</div>
-            <div class="stat-meta">
-                <span style="color: #f59e0b; font-weight: 700;">{{ $stats['rented_trail'] }}</span> unit sedang disewa
-            </div>
-        </div>
-
-        <div class="stat-card">
-            <div class="stat-header">
-                <div class="stat-icon-wrapper" style="background: rgba(245, 124, 0, 0.1); color: #f57c00;">
-                    <i data-lucide="car"></i>
-                </div>
-                <div class="stat-label">Total Jeep</div>
-            </div>
-            <div class="stat-value">{{ $stats['total_jeep'] }}</div>
-            <div class="stat-meta">
-                <span style="color: #f59e0b; font-weight: 700;">{{ $stats['rented_jeep'] }}</span> unit sedang disewa
-            </div>
-        </div>
-
-        <div class="stat-card">
-            <div class="stat-header">
-                <div class="stat-icon-wrapper" style="background: rgba(99, 102, 241, 0.1); color: #6366f1;">
-                    <i data-lucide="map"></i>
-                </div>
-                <div class="stat-label">Trip Wisata</div>
-            </div>
-            <div class="stat-value">{{ $stats['total_trip'] }}</div>
-            <div class="stat-meta">
-                Berbagai destinasi seru
-            </div>
-        </div>
-
-        <div class="stat-card">
-            <div class="stat-header">
-                <div class="stat-icon-wrapper" style="background: rgba(34, 197, 94, 0.1); color: #22c55e;">
-                    <i data-lucide="trending-up"></i>
-                </div>
-                <div class="stat-label">Pemesanan</div>
-            </div>
-            <div class="stat-value">Coming Soon</div>
-            <div class="stat-meta">
-                Fitur riwayat pesanan
-            </div>
-        </div>
-    </div>
-
-    <div class="dashboard-grid">
-        <!-- Newest Units -->
-        <div class="data-table-container">
-            <div class="table-header">
-                <h3 class="table-title"><i data-lucide="clock-3" style="width: 20px;"></i> Unit Terbaru</h3>
-                <a href="/admin/units" class="btn" style="color: var(--primary-orange); font-size: 0.85rem;">Lihat Semua</a>
-            </div>
-            <table class="mini-table">
-                <thead>
-                    <tr>
-                        <th>Unit</th>
-                        <th>Kategori</th>
-                        <th>Harga</th>
-                        <th>Status</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    @forelse($recentUnits as $unit)
-                    <tr>
-                        <td>
-                            <div class="item-preview">
-                                <img src="{{ $unit->image_path ? asset('storage/' . $unit->image_path) : 'https://images.unsplash.com/photo-1525160354320-d8e92641c563?q=80&w=100' }}" class="item-img">
-                                <span style="font-weight: 600;">{{ $unit->name }}</span>
-                            </div>
-                        </td>
-                        <td><span class="category-tag">{{ $unit->category }}</span></td>
-                        <td style="font-weight: 700;">Rp{{ number_format($unit->price, 0, ',', '.') }}</td>
-                        <td>
-                            @php 
-                                $statusClass = $unit->status === 'Tersedia' ? 'status-active' : ($unit->status === 'Disewa' ? 'status-rented' : 'status-inactive');
-                            @endphp
-                            <span class="status-badge {{ $statusClass }}">{{ $unit->status }}</span>
-                        </td>
-                    </tr>
-                    @empty
-                    <tr><td colspan="4" style="text-align: center; color: var(--text-muted); padding: 2rem;">Belum ada data unit.</td></tr>
-                    @endforelse
-                </tbody>
-            </table>
-        </div>
-
-        <!-- Newest Trips -->
-        <div class="data-table-container">
-            <div class="table-header">
-                <h3 class="table-title"><i data-lucide="compass" style="width: 20px;"></i> Trip Terbaru</h3>
-                <a href="/admin/trips" class="btn" style="color: var(--primary-orange); font-size: 0.85rem;">Lihat Semua</a>
-            </div>
-            <table class="mini-table">
-                <thead>
-                    <tr>
-                        <th>Destinasi</th>
-                        <th>Harga</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    @forelse($recentTrips as $trip)
-                    <tr>
-                        <td>
-                            <div class="item-preview">
-                                <img src="{{ $trip->banner_path ? asset('storage/' . $trip->banner_path) : 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?q=80&w=100' }}" class="item-img">
-                                <div style="display: flex; flex-direction: column;">
-                                    <span style="font-weight: 600;">{{ $trip->name }}</span>
-                                    <span style="font-size: 0.75rem; color: var(--text-muted);">{{ $trip->destination }}</span>
-                                </div>
-                            </div>
-                        </td>
-                        <td style="font-weight: 700;">Rp{{ number_format($trip->price, 0, ',', '.') }}</td>
-                    </tr>
-                    @empty
-                    <tr><td colspan="2" style="text-align: center; color: var(--text-muted); padding: 2rem;">Belum ada data trip.</td></tr>
-                    @endforelse
-                </tbody>
-            </table>
-        </div>
-    </div>
 @endsection
