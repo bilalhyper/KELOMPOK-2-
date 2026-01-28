@@ -10,8 +10,7 @@
                     <img src="{{ asset('images/logo.png') }}" alt="Trans19 Adventure Logo">
                 </div>
                 <p class="hero-description">
-                    Jelajahi keindahan alam dengan pengalaman berkendara yang tak terlupakan. <br>
-                    Sewa motor trail dan jeep untuk petualangan Anda di Bromo dan destinasi lainnya.
+                    Jelajahi keindahan alam dengan pengalaman berkendara yang tak terlupakan. Sewa motor trail dan jeep untuk petualangan Anda di Bromo dan destinasi lainnya. <br>
                 </p>
                 <div class="hero-actions">
                     <a href="#products-section" class="btn-mulai">Mulai Petualangan</a>
@@ -44,23 +43,26 @@
                         <img src="{{ asset('images/trail-unit.jpg') }}" alt="Rental Trail & Jeep">
                     </div>
                     <div class="feature-content">
-                        <h3>Rental Trail <br>& Jeep</h3>
+                        <h3>Rental Trail & Jeep</h3>
+                        <p>Motor trail & Jeep berkualitas dengan kondisi terbaik untuk petualangan Anda</p>
                     </div>
                 </div>
                 <div class="feature-card reveal reveal-delay-2">
                     <div class="feature-image">
-                        <img src="{{ asset('images/jeep-unit.jpg') }}" alt="Guide Trail & Driver Jeep">
+                        <img src="{{ asset('images/jeep-unit.jpg') }}" alt="Guide & Driver Jeep">
                     </div>
                     <div class="feature-content">
-                        <h3>Guide Trail <br>& Driver Jeep</h3>
+                        <h3>Guide & Driver Jeep</h3>
+                        <p>Dipandu oleh guide lokal dan driver jeep berpengalaman</p>
                     </div>
                 </div>
                 <div class="feature-card reveal reveal-delay-3">
                     <div class="feature-image">
-                        <img src="{{ asset('images/highlights/large.png') }}" alt="4 X 4 Offroad">
+                        <img src="{{ asset('images/highlights/large.png') }}" alt="4x4 Offroad">
                     </div>
                     <div class="feature-content">
-                        <h3>4 X 4 <br>Offroad</h3>
+                        <h3>4x4 Offroad</h3>
+                        <p>Jelajahi medan ekstrem dengan panduan profesional</p>
                     </div>
                 </div>
                 <div class="feature-card reveal reveal-delay-4">
@@ -68,7 +70,8 @@
                         <img src="{{ asset('images/paket-trip.jpg') }}" alt="Paket Trip">
                     </div>
                     <div class="feature-content">
-                        <h3>Paket <br>Trip</h3>
+                        <h3>Paket Trip</h3>
+                        <p>Nikmati keindahan alam dengan paket trip yang aman dan nyaman</p>
                     </div>
                 </div>
             </div>
@@ -116,20 +119,24 @@
                 <button class="nav-arrow right" onclick="sideScroll('trail-grid', 'right')"><i data-lucide="chevron-right"></i></button>
                 <div class="product-grid" id="trail-grid">
                     @foreach($trailUnits as $unit)
-                        <div class="product-card animate-fade" onclick="window.location='/product/{{ $unit->id }}'">
-                            <div class="product-image">
-                                <img src="{{ $unit->image_path ? asset('storage/' . $unit->image_path) : 'https://images.unsplash.com/photo-1525160354320-d8e92641c563?q=80&w=1000&auto=format&fit=crop' }}" alt="{{ $unit->name }}">
+                        <div class="product-new-card animate-fade" onclick="window.location='/product/{{ $unit->id }}'">
+                            <div class="product-new-image">
+                                <img src="{{ $unit->image_path ? asset('storage/' . $unit->image_path) : asset('images/trail-unit.jpg') }}" alt="{{ $unit->name }}">
                             </div>
-                            <div class="product-info">
-                                <h3 class="product-name">{{ $unit->name }}</h3>
-                                <div class="price-row">
-                                    <div class="product-price">Rp{{ number_format($unit->price, 0, ',', '.') }}</div>
-                                    <div class="product-badge">{{ $unit->status === 'Tersedia' ? '0' : $unit->status }} Terjual</div>
+                            <div class="product-new-content">
+                                <h3 class="product-new-title">{{ $unit->name }}</h3>
+                                <ul class="product-new-features">
+                                    <li><i data-lucide="check"></i><span>Kondisi Unit Sehat</span></li>
+                                    <li><i data-lucide="check"></i><span>Gear Lengkap (Helm/Glove)</span></li>
+                                    <li><i data-lucide="check"></i><span>Free BBM & Guide Jalur</span></li>
+                                </ul>
+                                <div class="product-new-footer">
+                                    <div class="product-new-price">Rp{{ number_format($unit->price, 0, ',', '.') }}</div>
+                                    <button class="product-new-btn">Pesan</button>
                                 </div>
                             </div>
                         </div>
                     @endforeach
-
                 </div>
             </div>
         </div>
@@ -142,47 +149,51 @@
                 <button class="nav-arrow right" onclick="sideScroll('jeep-grid', 'right')"><i data-lucide="chevron-right"></i></button>
                 <div class="product-grid" id="jeep-grid">
                     @foreach($jeepUnits as $unit)
-                        <div class="product-card animate-fade" onclick="window.location='/product/{{ $unit->id }}'">
-                            <div class="product-image">
-                                <img src="{{ $unit->image_path ? asset('storage/' . $unit->image_path) : 'https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?q=80&w=1000&auto=format&fit=crop' }}" alt="{{ $unit->name }}">
+                        <div class="product-new-card animate-fade" onclick="window.location='/product/{{ $unit->id }}'">
+                            <div class="product-new-image">
+                                <img src="{{ $unit->image_path ? asset('storage/' . $unit->image_path) : asset('images/jeep-unit.jpg') }}" alt="{{ $unit->name }}">
                             </div>
-                            <div class="product-info">
-                                <h3 class="product-name">{{ $unit->name }}</h3>
-                                <div class="price-row">
-                                    <div class="product-price">Rp{{ number_format($unit->price, 0, ',', '.') }}</div>
-                                    <div class="product-badge">{{ $unit->status === 'Tersedia' ? '0' : $unit->status }} Terjual</div>
+                            <div class="product-new-content">
+                                <h3 class="product-new-title">{{ $unit->name }}</h3>
+                                <ul class="product-new-features">
+                                    <li><i data-lucide="check"></i><span>Kapasitas 6 Orang</span></li>
+                                    <li><i data-lucide="check"></i><span>Include Driver</span></li>
+                                    <li><i data-lucide="check"></i><span>Jemput Malkot</span></li>
+                                </ul>
+                                <div class="product-new-footer">
+                                    <div class="product-new-price">Rp{{ number_format($unit->price, 0, ',', '.') }}</div>
+                                    <button class="product-new-btn">Pesan</button>
                                 </div>
                             </div>
                         </div>
                     @endforeach
-
                 </div>
             </div>
         </div>
 
         <!-- Paket Trip Section -->
         <div class="section-container reveal" id="paket-trip-section">
-            <h2 class="section-title centered">Pilihan Paket Trip <span style="color: var(--booking-orange)">Wisata</span></h2>
+            <h2 class="section-title centered trip-title-gradient">Pilihan Paket Trip Wisata</h2>
             <div class="product-container">
                 <button class="nav-arrow left" onclick="sideScroll('trip-grid', 'left')"><i data-lucide="chevron-left"></i></button>
                 <button class="nav-arrow right" onclick="sideScroll('trip-grid', 'right')"><i data-lucide="chevron-right"></i></button>
                 <div class="product-grid" id="trip-grid">
                     @foreach($tripPackages as $trip)
-                        <div class="trip-new-card animate-fade" onclick="window.location='/product/{{ $trip->id }}?type=trip'">
-                            <div class="trip-new-image">
+                        <div class="product-new-card animate-fade" onclick="window.location='/product/{{ $trip->id }}?type=trip'">
+                            <div class="product-new-image">
                                 <img src="{{ $trip->banner_path ? asset('storage/' . $trip->banner_path) : asset('images/paket-trip.jpg') }}" alt="{{ $trip->name }}">
                             </div>
-                            <div class="trip-new-content">
-                                <h3 class="trip-new-title">{{ $trip->name }}</h3>
-                                <p class="trip-new-subtitle">{{ $trip->highlight ?? 'Highlight Trip Wisata' }}</p>
-                                <div class="trip-new-location">
-                                    <i data-lucide="map-pin"></i>
-                                    <span>{{ $trip->destination ?? 'Malang, Jawa Timur' }}</span>
+                            <div class="product-new-content">
+                                <h3 class="product-new-title">{{ $trip->name }}</h3>
+                                <p class="product-new-subtitle" style="color: #ffffff; font-weight: 600; margin-bottom: 0.8rem;">{{ $trip->highlight ?? 'Highlight Trip Wisata' }}</p>
+                                <div class="product-new-location-box" style="display: flex; gap: 10px; margin-bottom: 1rem; align-items: flex-start;">
+                                    <i data-lucide="map-pin" style="width: 18px; height: 18px; color: white; flex-shrink: 0; margin-top: 2px;"></i>
+                                    <span style="font-size: 0.8rem; color: #ffffff; line-height: 1.4;">{{ $trip->destination ?? 'Malang, Jawa Timur' }}</span>
                                 </div>
-                                <p class="trip-new-desc">{{ Str::limit($trip->description ?? 'Nikmati keindahan alam dengan paket trip eksklusif kami.', 80) }}</p>
-                                <div class="trip-new-footer">
-                                    <div class="trip-new-price">Rp{{ number_format($trip->price, 0, ',', '.') }}</div>
-                                    <button class="trip-new-btn">Pesan</button>
+                                <p class="product-new-desc" style="color: #ffffff; font-size: 0.8rem; line-height: 1.5; opacity: 0.8; margin-bottom: 1rem;">{{ Str::limit($trip->description ?? 'Nikmati keindahan alam dengan paket trip eksklusif kami.', 120) }}</p>
+                                <div class="product-new-footer">
+                                    <div class="product-new-price">Rp{{ number_format($trip->price, 0, ',', '.') }}</div>
+                                    <button class="product-new-btn">Pesan</button>
                                 </div>
                             </div>
                         </div>
@@ -373,11 +384,13 @@
         }
 
         .feature-content {
-            padding: 2.5rem 1.5rem;
+            padding: 2rem 1.5rem;
             flex-grow: 1;
             display: flex;
-            align-items: center;
-            justify-content: center;
+            flex-direction: column;
+            align-items: flex-start;
+            text-align: left;
+            gap: 0.8rem;
         }
 
         .feature-content h3 {
@@ -385,7 +398,14 @@
             font-weight: 700;
             margin: 0;
             color: white;
-            line-height: 1.3;
+            line-height: 1.2;
+        }
+
+        .feature-content p {
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.6);
+            line-height: 1.5;
+            margin: 0;
         }
 
         @media (max-width: 1200px) {
@@ -497,6 +517,16 @@
         .section-title.centered {
             text-align: center;
             margin-bottom: 3rem;
+        }
+
+        .trip-title-gradient {
+            font-family: 'Poppins', sans-serif !important;
+            background: linear-gradient(to right, #F0E7FD, #F1780F);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            color: transparent;
+            font-weight: 800;
         }
 
         /* Product Grid Slider */
@@ -611,31 +641,34 @@
 
         .nav-arrow {
             position: absolute;
-            top: 40%;
+            top: 45%;
             transform: translateY(-50%);
-            width: 40px;
-            height: 40px;
-            background: rgba(0,0,0,0.5);
+            width: 50px;
+            height: 50px;
+            background: rgba(80, 80, 80, 0.8);
             color: white;
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
             cursor: pointer;
-            z-index: 10;
-            border: none;
+            z-index: 50;
+            border: 2px solid rgba(255,255,255,0.1);
             transition: var(--transition);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
         }
 
         .nav-arrow:hover {
-            background: rgba(0,0,0,0.8);
+            background: rgba(120, 120, 120, 1);
+            transform: translateY(-50%) scale(1.1);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
         }
 
-        .nav-arrow.left { left: 10px; }
-        .nav-arrow.right { right: 10px; }
+        .nav-arrow.left { left: -25px; }
+        .nav-arrow.right { right: -25px; }
 
-        /* New Trip Card Styles */
-        .trip-new-card {
+        /* Universal Modern Card Styles */
+        .product-new-card {
             background: #1e1e1e;
             width: 380px;
             min-width: 380px;
@@ -649,31 +682,31 @@
             margin-bottom: 1rem;
         }
 
-        .trip-new-card:hover {
+        .product-new-card:hover {
             transform: translateY(-8px);
             background: #252525;
             box-shadow: 0 20px 40px rgba(0,0,0,0.6);
             border-color: rgba(255, 255, 255, 0.1);
         }
 
-        .trip-new-image {
+        .product-new-image {
             width: 100%;
             aspect-ratio: 16/10;
             overflow: hidden;
         }
 
-        .trip-new-image img {
+        .product-new-image img {
             width: 100%;
             height: 100%;
             object-fit: cover;
             transition: transform 0.5s ease;
         }
 
-        .trip-new-card:hover .trip-new-image img {
+        .product-new-card:hover .product-new-image img {
             transform: scale(1.05);
         }
 
-        .trip-new-content {
+        .product-new-content {
             padding: 1.5rem;
             display: flex;
             flex-direction: column;
@@ -681,7 +714,7 @@
             flex: 1;
         }
 
-        .trip-new-title {
+        .product-new-title {
             color: white;
             font-size: 1.6rem;
             font-weight: 700;
@@ -689,56 +722,60 @@
             letter-spacing: -0.5px;
         }
 
-        .trip-new-subtitle {
+        .product-new-subtitle {
             color: rgba(255, 255, 255, 0.8);
             font-size: 0.95rem;
             font-weight: 600;
             margin: 0;
         }
 
-        .trip-new-location {
+        .product-new-features {
+            list-style: none;
+            padding: 0;
+            margin: 0.5rem 0 1rem 0;
             display: flex;
-            align-items: flex-start;
-            gap: 8px;
-            color: rgba(255, 255, 255, 0.6);
-            font-size: 0.85rem;
-            margin-top: 0.4rem;
+            flex-direction: column;
+            gap: 0.5rem;
         }
 
-        .trip-new-location i {
+        .product-new-features li {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #ffffff;
+            font-size: 0.85rem;
+        }
+
+        .product-new-desc {
+            color: #ffffff;
+            font-size: 0.85rem;
+            line-height: 1.5;
+            margin: 0;
+        }
+
+        .product-new-features li i {
             width: 14px;
             height: 14px;
-            margin-top: 2px;
             color: white;
             flex-shrink: 0;
         }
 
-        .trip-new-desc {
-            color: rgba(255, 255, 255, 0.5);
-            font-size: 0.8rem;
-            line-height: 1.5;
-            margin-top: 0.5rem;
-            display: -webkit-box;
-            -webkit-line-clamp: 2;
-            -webkit-box-orient: vertical;
-            overflow: hidden;
-        }
-
-        .trip-new-footer {
+        .product-new-footer {
             margin-top: auto;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding-top: 1.5rem;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
         }
 
-        .trip-new-price {
+        .product-new-price {
             color: white;
             font-size: 1.5rem;
             font-weight: 700;
         }
 
-        .trip-new-btn {
+        .product-new-btn {
             background: var(--booking-orange);
             color: white;
             border: none;
@@ -750,17 +787,17 @@
             transition: var(--transition);
         }
 
-        .trip-new-btn:hover {
+        .product-new-btn:hover {
             filter: brightness(1.1);
             transform: scale(1.05);
         }
 
         @media (max-width: 768px) {
-            .trip-new-card {
+            .product-new-card {
                 width: 300px;
                 min-width: 300px;
             }
-            .trip-new-title {
+            .product-new-title {
                 font-size: 1.3rem;
             }
         }
@@ -908,18 +945,29 @@
         function renderUnitCard(unit) {
             const imageUrl = unit.image_path 
                 ? `{{ asset('storage') }}/${unit.image_path}` 
-                : `{{ asset('images/trail-unit.jpg') }}`;
+                : (unit.category === 'Jeep' ? `{{ asset('images/jeep-unit.jpg') }}` : `{{ asset('images/trail-unit.jpg') }}`);
             
+            const features = unit.category === 'Jeep' 
+                ? `<li><i data-lucide="check"></i><span>Kapasitas 6 Orang</span></li>
+                   <li><i data-lucide="check"></i><span>Include Driver</span></li>
+                   <li><i data-lucide="check"></i><span>Jemput Malkot</span></li>`
+                : `<li><i data-lucide="check"></i><span>Kondisi Unit Sehat</span></li>
+                   <li><i data-lucide="check"></i><span>Gear Lengkap (Helm/Glove)</span></li>
+                   <li><i data-lucide="check"></i><span>Free BBM & Guide Jalur</span></li>`;
+
             return `
-                <div class="product-card animate-fade" onclick="window.location='/product/${unit.id}'">
-                    <div class="product-image">
+                <div class="product-new-card animate-fade" onclick="window.location='/product/${unit.id}'">
+                    <div class="product-new-image">
                         <img src="${imageUrl}" alt="${unit.name}">
                     </div>
-                    <div class="product-info">
-                        <h3 class="product-name">${unit.name}</h3>
-                        <div class="price-row">
-                            <div class="product-price">Rp${parseInt(unit.price).toLocaleString('id-ID')}</div>
-                            <div class="product-badge">${unit.status === 'Tersedia' ? '0' : unit.status} Terjual</div>
+                    <div class="product-new-content">
+                        <h3 class="product-new-title">${unit.name}</h3>
+                        <ul class="product-new-features">
+                            ${features}
+                        </ul>
+                        <div class="product-new-footer">
+                            <div class="product-new-price">Rp${parseInt(unit.price).toLocaleString('id-ID')}</div>
+                            <button class="product-new-btn">Pesan</button>
                         </div>
                     </div>
                 </div>
@@ -928,15 +976,20 @@
 
         function renderProductCard(product) {
             return `
-                <div class="product-card animate-fade" onclick="window.location='/product/${product.id}'">
-                    <div class="product-image">
+                <div class="product-new-card animate-fade" onclick="window.location='/product/${product.id}'">
+                    <div class="product-new-image">
                         <img src="${product.image}" alt="${product.name}">
                     </div>
-                    <div class="product-info">
-                        <h3 class="product-name">${product.name}</h3>
-                        <div class="price-row">
-                            <div class="product-price">Rp${product.price ? product.price.toLocaleString('id-ID') : '0'}</div>
-                            <div class="product-badge">${product.sold || '0'} Terjual</div>
+                    <div class="product-new-content">
+                        <h3 class="product-new-title">${product.name}</h3>
+                        <ul class="product-new-features">
+                            <li><i data-lucide="check"></i><span>Premium Quality Service</span></li>
+                            <li><i data-lucide="check"></i><span>Best Experience Guaranteed</span></li>
+                            <li><i data-lucide="check"></i><span>Verified Adventure Unit</span></li>
+                        </ul>
+                        <div class="product-new-footer">
+                            <div class="product-new-price">Rp${product.price ? product.price.toLocaleString('id-ID') : '0'}</div>
+                            <button class="product-new-btn">Pesan</button>
                         </div>
                     </div>
                 </div>
@@ -945,21 +998,23 @@
 
         function renderTripCard(product) {
             return `
-                <div class="trip-new-card animate-fade" onclick="window.location='/product/${product.id}?type=trip'">
-                    <div class="trip-new-image">
+                <div class="product-new-card animate-fade" onclick="window.location='/product/${product.id}?type=trip'">
+                    <div class="product-new-image">
                         <img src="${product.image}" alt="${product.name}">
                     </div>
-                    <div class="trip-new-content">
-                        <h3 class="trip-new-title">${product.name}</h3>
-                        <p class="trip-new-subtitle">Highlight Trip Wisata</p>
-                        <div class="trip-new-location">
-                            <i data-lucide="map-pin"></i>
-                            <span>Malang, Jawa Timur</span>
+                    <div class="product-new-content">
+                        <h3 class="product-new-title">${product.name}</h3>
+                        <p class="product-new-subtitle" style="color: #ffffff; font-weight: 600; margin-bottom: 0.8rem;">${product.highlight || 'Highlight Trip Wisata'}</p>
+                        <div style="display: flex; gap: 10px; margin-bottom: 1rem; align-items: flex-start;">
+                            <i data-lucide="map-pin" style="width: 18px; height: 18px; color: white; flex-shrink: 0; margin-top: 2px;"></i>
+                            <span style="font-size: 0.8rem; color: #ffffff; line-height: 1.4;">${product.destination || 'Malang, Jawa Timur'}</span>
                         </div>
-                        <p class="trip-new-desc">Nikmati keindahan alam dengan paket trip eksklusif kami.</p>
-                        <div class="trip-new-footer">
-                            <div class="trip-new-price">Rp${product.price ? product.price.toLocaleString('id-ID') : '0'}</div>
-                            <button class="trip-new-btn">Pesan</button>
+                        <p style="color: #ffffff; font-size: 0.8rem; line-height: 1.5; opacity: 0.8; margin-bottom: 1rem;">
+                            ${product.description ? (product.description.length > 120 ? product.description.substring(0, 120) + '...' : product.description) : 'Nikmati keindahan alam dengan paket trip eksklusif kami.'}
+                        </p>
+                        <div class="product-new-footer">
+                            <div class="product-new-price">Rp${product.price ? product.price.toLocaleString('id-ID') : '0'}</div>
+                            <button class="product-new-btn">Pesan</button>
                         </div>
                     </div>
                 </div>
