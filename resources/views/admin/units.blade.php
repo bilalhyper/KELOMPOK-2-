@@ -87,7 +87,7 @@
                 @forelse($units as $unit)
                 <tr>
                     <td style="text-align: center;">
-                        <img src="{{ $unit->image_path ? asset('storage/' . $unit->image_path) : 'https://images.unsplash.com/photo-1525160354320-d8e92641c563?q=80&w=100' }}" class="unit-img-thumb">
+                        <img src="{{ $unit->image_path ? asset('storage/' . $unit->image_path) : asset('images/trail-unit.jpg') }}" class="unit-img-thumb">
                     </td>
                     <td>
                         <div style="font-weight: 700;">{{ $unit->name }}</div>

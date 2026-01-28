@@ -143,7 +143,7 @@
                                 <tr>
                                     <td>
                                         <div class="d-flex align-items-center gap-2">
-                                            <img src="{{ $unit->image_path ? asset('storage/' . $unit->image_path) : 'https://images.unsplash.com/photo-1525160354320-d8e92641c563?q=80&w=100' }}" style="width: 40px; height: 40px; object-fit: cover; border-radius: 6px;">
+                                            <img src="{{ $unit->image_path ? asset('storage/' . $unit->image_path) : asset('images/trail-unit.jpg') }}" style="width: 40px; height: 40px; object-fit: cover; border-radius: 6px;">
                                             <span class="fw-bold text-dark">{{ $unit->name }}</span>
                                         </div>
                                     </td>
@@ -192,7 +192,7 @@
                                 <tr>
                                     <td>
                                         <div class="d-flex align-items-center gap-2">
-                                            <img src="{{ $trip->banner_path ? asset('storage/' . $trip->banner_path) : 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?q=80&w=100' }}" style="width: 40px; height: 40px; object-fit: cover; border-radius: 6px;">
+                                            <img src="{{ $trip->banner_path ? asset('storage/' . $trip->banner_path) : asset('images/paket-trip.jpg') }}" style="width: 40px; height: 40px; object-fit: cover; border-radius: 6px;">
                                             <div class="d-flex flex-column">
                                                 <span class="fw-bold text-dark" style="font-size: 0.9rem;">{{ $trip->name }}</span>
                                                 <small class="text-muted">{{ $trip->destination }}</small>
