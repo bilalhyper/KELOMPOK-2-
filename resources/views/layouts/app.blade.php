@@ -71,7 +71,7 @@
         nav {
             position: sticky;
             top: 0;
-            z-index: 100;
+            z-index: 9999;
             background: #0e0e11;
             padding: 1rem 3%; /* Reduced padding to move logo/profile to 'corners' */
             display: flex;
@@ -673,9 +673,9 @@
 
         <div class="nav-center">
             <a href="/" class="nav-link {{ Request::is('/') ? 'active' : '' }}">Home</a>
-            <a href="/#products-section" class="nav-link">Unit Rental</a>
-            <a href="/#paket-trip-section" class="nav-link">Paket Trip</a>
-            <a href="/history" class="nav-link {{ Request::is('history') ? 'active' : '' }}">Riwayat</a>
+            <a href="/#products-section" class="nav-link {{ Request::is('category/trail') || Request::is('category/jeep') ? 'active' : '' }}">Unit Rental</a>
+            <a href="/#paket-trip-section" class="nav-link {{ Request::is('category/paket-trip') ? 'active' : '' }}">Paket Trip</a>
+            <a href="/history" class="nav-link {{ Request::is('history') ? 'active' : '' }}">Booking</a>
         </div>
         
         <div class="nav-right">
