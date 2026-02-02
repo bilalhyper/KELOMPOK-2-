@@ -12,15 +12,15 @@
     <main class="trip-main-content">
         <div class="container">
             <div class="trip-filter-bar reveal">
-                <button class="filter-btn active">Semua Destinasi</button>
-                <button class="filter-btn">Bromo</button>
-                <button class="filter-btn">Ijen</button>
-                <button class="filter-btn">Malang</button>
+                <button class="filter-btn active" data-filter="all">Semua Destinasi</button>
+                <button class="filter-btn" data-filter="bromo">Bromo</button>
+                <button class="filter-btn" data-filter="ijen">Ijen</button>
+                <button class="filter-btn" data-filter="malang">Malang</button>
             </div>
 
-            <div class="trip-grid">
+            <div class="trip-grid" id="trip-grid">
                 @foreach($tripPackages as $trip)
-                    <div class="kaldera-card reveal">
+                    <div class="kaldera-card reveal trip-card" data-destination="{{ strtolower($trip->destination) }}">
                         <!-- Top Section: Price & Image -->
                         <div class="card-top">
                             <div class="price-side" style="background: var(--kaldera-red);">
@@ -46,22 +46,31 @@
                             <div class="specs-side">
                                 <h3 class="specs-title">DETAIL PAKET {{ strtoupper($trip->name) }}</h3>
                                 <div class="specs-list">
-                                    <div class="spec-item">
-                                        <span class="spec-label">Destinasi</span>
-                                        <span class="spec-value">{{ $trip->destination ?? 'Jawa Timur' }}</span>
-                                    </div>
-                                    <div class="spec-item">
-                                        <span class="spec-label">Durasi</span>
-                                        <span class="spec-value">Full Day / Camping</span>
-                                    </div>
-                                    <div class="spec-item">
-                                        <span class="spec-label">Fasilitas</span>
-                                        <span class="spec-value">Jeep, Makan, Tiket</span>
-                                    </div>
-                                    <div class="spec-item">
-                                        <span class="spec-label">Titik Kumpul</span>
-                                        <span class="spec-value">Malang / Batu</span>
-                                    </div>
+                                    @if($trip->specifications && is_array($trip->specifications))
+                                        @foreach($trip->specifications as $label => $value)
+                                            <div class="spec-item">
+                                                <span class="spec-label">{{ $label }}</span>
+                                                <span class="spec-value">{{ $value }}</span>
+                                            </div>
+                                        @endforeach
+                                    @else
+                                        <div class="spec-item">
+                                            <span class="spec-label">Destinasi</span>
+                                            <span class="spec-value">{{ $trip->destination ?? 'Gunung Bromo' }}</span>
+                                        </div>
+                                        <div class="spec-item">
+                                            <span class="spec-label">Durasi</span>
+                                            <span class="spec-value">Full Day / Camping</span>
+                                        </div>
+                                        <div class="spec-item">
+                                            <span class="spec-label">Fasilitas</span>
+                                            <span class="spec-value">{{ is_array($trip->includes) ? implode(', ', array_slice($trip->includes, 0, 3)) : 'Jeep, Makan, Tiket' }}</span>
+                                        </div>
+                                        <div class="spec-item">
+                                            <span class="spec-label">Titik Kumpul</span>
+                                            <span class="spec-value">Malang / Batu</span>
+                                        </div>
+                                    @endif
                                 </div>
                             </div>
                             <div class="desc-side">
@@ -377,4 +386,43 @@
             .image-side { height: 300px; }
         }
     </style>
+@section('scripts')
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            const tripCards = document.querySelectorAll('.trip-card');
+
+            filterButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    // Update active class
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    button.classList.add('active');
+
+                    const filterValue = button.getAttribute('data-filter').toLowerCase();
+
+                    tripCards.forEach(card => {
+                        const destination = card.getAttribute('data-destination') || '';
+                        const destinationLower = destination.toLowerCase();
+                        
+                        // Check if the destination contains the filter value
+                        if (filterValue === 'all' || destinationLower.includes(filterValue)) {
+                            card.style.display = 'flex';
+                            setTimeout(() => {
+                                card.style.opacity = '1';
+                                card.style.transform = 'translateY(0)';
+                            }, 10);
+                        } else {
+                            card.style.opacity = '0';
+                            card.style.transform = 'translateY(20px)';
+                            setTimeout(() => {
+                                card.style.display = 'none';
+                            }, 300);
+                        }
+                    });
+                });
+            });
+        });
+    </script>
+@endsection
+
 @endsection

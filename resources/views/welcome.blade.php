@@ -86,39 +86,53 @@
                 <button class="nav-arrow left" onclick="sideScroll('highlight-grid', 'left')"><i data-lucide="chevron-left"></i></button>
                 <button class="nav-arrow right" onclick="sideScroll('highlight-grid', 'right')"><i data-lucide="chevron-right"></i></button>
                 <div class="product-grid" id="highlight-grid">
-                    <div class="video-card reveal reveal-delay-1">
-                        <div class="video-thumbnail">
-                            <img src="{{ asset('images/highlights/small1.png') }}" alt="Video 1">
-                            <div class="play-button">
-                                <i data-lucide="play" fill="currentColor"></i>
+                    @forelse($highlightVideos as $video)
+                        <div class="video-card reveal reveal-delay-{{ $loop->iteration }}">
+                            <div class="video-thumbnail">
+                                <img src="{{ $video->thumbnail_path ? asset('storage/' . $video->thumbnail_path) : asset('images/highlights/large.png') }}" alt="{{ $video->title }}">
+                                <div class="play-button" onclick="window.open('{{ $video->video_url }}', '_blank')">
+                                    <i data-lucide="play" fill="currentColor"></i>
+                                </div>
+                            </div>
+                            <div class="video-info">
+                                <h3>{{ $video->title }}</h3>
                             </div>
                         </div>
-                        <div class="video-info">
-                            <h3>Paket Trip ke Coban Talun</h3>
-                        </div>
-                    </div>
-                    <div class="video-card reveal reveal-delay-2">
-                        <div class="video-thumbnail">
-                            <img src="{{ asset('images/highlights/small2.png') }}" alt="Video 2">
-                            <div class="play-button">
-                                <i data-lucide="play" fill="currentColor"></i>
+                    @empty
+                        <div class="video-card reveal reveal-delay-1">
+                            <div class="video-thumbnail">
+                                <img src="{{ asset('images/highlights/small1.png') }}" alt="Video 1">
+                                <div class="play-button">
+                                    <i data-lucide="play" fill="currentColor"></i>
+                                </div>
+                            </div>
+                            <div class="video-info">
+                                <h3>Paket Trip ke Coban Talun</h3>
                             </div>
                         </div>
-                        <div class="video-info">
-                            <h3>Jeep Offroad Experience</h3>
-                        </div>
-                    </div>
-                    <div class="video-card reveal reveal-delay-3">
-                        <div class="video-thumbnail">
-                            <img src="{{ asset('images/highlights/large.png') }}" alt="Video 3">
-                            <div class="play-button">
-                                <i data-lucide="play" fill="currentColor"></i>
+                        <div class="video-card reveal reveal-delay-2">
+                            <div class="video-thumbnail">
+                                <img src="{{ asset('images/highlights/small2.png') }}" alt="Video 2">
+                                <div class="play-button">
+                                    <i data-lucide="play" fill="currentColor"></i>
+                                </div>
+                            </div>
+                            <div class="video-info">
+                                <h3>Jeep Offroad Experience</h3>
                             </div>
                         </div>
-                        <div class="video-info">
-                            <h3>Paket Trip ke Coban Talun</h3>
+                        <div class="video-card reveal reveal-delay-3">
+                            <div class="video-thumbnail">
+                                <img src="{{ asset('images/highlights/large.png') }}" alt="Video 3">
+                                <div class="play-button">
+                                    <i data-lucide="play" fill="currentColor"></i>
+                                </div>
+                            </div>
+                            <div class="video-info">
+                                <h3>Paket Trip ke Coban Talun</h3>
+                            </div>
                         </div>
-                    </div>
+                    @endforelse
                 </div>
             </div>
         </div>

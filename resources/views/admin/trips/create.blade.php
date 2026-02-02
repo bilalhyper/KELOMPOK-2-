@@ -62,6 +62,14 @@
             </div>
 
             <div class="form-group">
+                <label class="form-label">Detail Paket (Format: Nama Detail : Nilai, per baris)</label>
+                <textarea name="specifications" class="form-control" rows="4" placeholder="Destinasi : BROMO&#10;Durasi : Full Day / Camping&#10;Fasilitas : Jeep, Makan, Tiket&#10;Titik Kumpul : Malang / Batu"></textarea>
+                <p style="font-size: 0.75rem; color: var(--text-muted); margin-top: 6px;">
+                    Gunakan format <code style="color: var(--primary);">Label : Nilai</code> per baris untuk bagian Detail Paket di halaman Trip.
+                </p>
+            </div>
+
+            <div class="form-group">
                 <label class="form-label">Fasilitas (Includes)</label>
                 <textarea name="includes" class="form-control" style="height: 100px; resize: vertical;" placeholder="Pisahkan dengan koma. Contoh: Makan Siang, Tiket Terusan, Guide Lokal, Air Mineral"></textarea>
                 <p style="font-size: 0.75rem; color: var(--text-muted); margin-top: 6px;">

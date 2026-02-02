@@ -303,6 +303,14 @@
                 </a>
             </li>
 
+            <!-- Nav Item - Video Adventure -->
+            <li class="nav-item {{ request()->is('admin/videos*') ? 'active' : '' }}">
+                <a class="nav-link" href="/admin/videos">
+                    <i data-lucide="video"></i>
+                    <span>Video Adventure</span>
+                </a>
+            </li>
+
             <!-- Nav Item - Pemesanan -->
             <li class="nav-item {{ request()->is('admin/orders*') ? 'active' : '' }}">
                 <a class="nav-link" href="/admin/orders">

@@ -17,10 +17,12 @@ class Unit extends Model
         'description',
         'features',
         'routes',
+        'specifications',
     ];
 
     protected $casts = [
         'features' => 'array',
         'routes' => 'array',
+        'specifications' => 'array',
     ];
 }

@@ -37,6 +37,7 @@ Route::middleware(['auth', 'admin'])->group(function () {
     Route::get('/admin/dashboard', [AdminController::class, 'index']);
     Route::resource('admin/units', UnitController::class)->names('admin.units');
     Route::resource('admin/trips', TripController::class)->names('admin.trips');
+    Route::resource('admin/videos', \App\Http\Controllers\Admin\VideoController::class)->names('admin.videos');
     Route::get('/admin/orders', [AdminController::class, 'orders']);
     Route::get('/admin/reports', [AdminController::class, 'reports']);
 });

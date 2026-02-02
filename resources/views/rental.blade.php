@@ -43,26 +43,35 @@
                     <div class="specs-side">
                         <h3 class="specs-title">SPESIFIKASI {{ strtoupper($unit->name) }}</h3>
                         <div class="specs-list">
-                            <div class="spec-item">
-                                <span class="spec-label">Ukuran Ban</span>
-                                <span class="spec-value">18" - 21"</span>
-                            </div>
-                            <div class="spec-item">
-                                <span class="spec-label">Volume Silinder</span>
-                                <span class="spec-value">150cc</span>
-                            </div>
-                            <div class="spec-item">
-                                <span class="spec-label">Suspensi Depan</span>
-                                <span class="spec-value">Upside Down</span>
-                            </div>
-                            <div class="spec-item">
-                                <span class="spec-label">Suspensi Belakang</span>
-                                <span class="spec-value">Unitrack</span>
-                            </div>
-                            <div class="spec-item">
-                                <span class="spec-label">Panjang x Lebar x Tinggi</span>
-                                <span class="spec-value">2005 x 765 x 1080</span>
-                            </div>
+                            @if($unit->specifications && is_array($unit->specifications))
+                                @foreach($unit->specifications as $label => $value)
+                                    <div class="spec-item">
+                                        <span class="spec-label">{{ $label }}</span>
+                                        <span class="spec-value">{{ $value }}</span>
+                                    </div>
+                                @endforeach
+                            @else
+                                <div class="spec-item">
+                                    <span class="spec-label">Ukuran Ban</span>
+                                    <span class="spec-value">18" - 21"</span>
+                                </div>
+                                <div class="spec-item">
+                                    <span class="spec-label">Volume Silinder</span>
+                                    <span class="spec-value">150cc</span>
+                                </div>
+                                <div class="spec-item">
+                                    <span class="spec-label">Suspensi Depan</span>
+                                    <span class="spec-value">Upside Down</span>
+                                </div>
+                                <div class="spec-item">
+                                    <span class="spec-label">Suspensi Belakang</span>
+                                    <span class="spec-value">Unitrack</span>
+                                </div>
+                                <div class="spec-item">
+                                    <span class="spec-label">Panjang x Lebar x Tinggi</span>
+                                    <span class="spec-value">2005 x 765 x 1080</span>
+                                </div>
+                            @endif
                         </div>
                     </div>
                     <div class="desc-side">
@@ -115,22 +124,31 @@
                     <div class="specs-side">
                         <h3 class="specs-title">SPESIFIKASI {{ strtoupper($unit->name) }}</h3>
                         <div class="specs-list">
-                            <div class="spec-item">
-                                <span class="spec-label">Kapasitas Mesin</span>
-                                <span class="spec-value">4.0L / 2.5L</span>
-                            </div>
-                            <div class="spec-item">
-                                <span class="spec-label">Sistem Penggerak</span>
-                                <span class="spec-value">4x4 High/Low Range</span>
-                            </div>
-                            <div class="spec-item">
-                                <span class="spec-label">Kapasitas Penumpang</span>
-                                <span class="spec-value">4 - 6 Orang</span>
-                            </div>
-                            <div class="spec-item">
-                                <span class="spec-label">Ground Clearance</span>
-                                <span class="spec-value">Tinggi (Ready Offroad)</span>
-                            </div>
+                            @if($unit->specifications && is_array($unit->specifications))
+                                @foreach($unit->specifications as $label => $value)
+                                    <div class="spec-item">
+                                        <span class="spec-label">{{ $label }}</span>
+                                        <span class="spec-value">{{ $value }}</span>
+                                    </div>
+                                @endforeach
+                            @else
+                                <div class="spec-item">
+                                    <span class="spec-label">Kapasitas Mesin</span>
+                                    <span class="spec-value">4.0L / 2.5L</span>
+                                </div>
+                                <div class="spec-item">
+                                    <span class="spec-label">Sistem Penggerak</span>
+                                    <span class="spec-value">4x4 High/Low Range</span>
+                                </div>
+                                <div class="spec-item">
+                                    <span class="spec-label">Kapasitas Penumpang</span>
+                                    <span class="spec-value">4 - 6 Orang</span>
+                                </div>
+                                <div class="spec-item">
+                                    <span class="spec-label">Ground Clearance</span>
+                                    <span class="spec-value">Tinggi (Ready Offroad)</span>
+                                </div>
+                            @endif
                         </div>
                     </div>
                     <div class="desc-side">

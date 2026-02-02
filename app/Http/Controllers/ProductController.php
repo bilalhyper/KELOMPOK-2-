@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\Unit;
 use App\Models\Trip;
+use App\Models\Video;
 
 
 class ProductController extends Controller
@@ -47,12 +48,16 @@ class ProductController extends Controller
         // Fetch trips from database
         $dbTrips = Trip::where('status', 'Aktif')->get();
 
+        // Fetch highlight videos
+        $highlightVideos = Video::where('is_highlight', true)->orderBy('order')->get();
+
         // Pass everything to the view
         return view('welcome', [
             'products' => $allHardcoded,
             'trailUnits' => $dbTrail,
             'jeepUnits' => $dbJeep,
-            'tripPackages' => $dbTrips
+            'tripPackages' => $dbTrips,
+            'highlightVideos' => $highlightVideos
         ]);
     }
 
@@ -77,7 +82,10 @@ class ProductController extends Controller
 
     public function videos()
     {
-        return view('videos');
+        $featuredVideo = Video::where('is_featured', true)->first();
+        $videos = Video::where('is_featured', false)->orderBy('order')->get();
+        
+        return view('videos', compact('featuredVideo', 'videos'));
     }
 
     public function category($slug)

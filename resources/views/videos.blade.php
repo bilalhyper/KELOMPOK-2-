@@ -22,33 +22,58 @@
             <!-- Featured Video -->
             <div class="featured-video-container reveal">
                 <div class="video-wrapper-premium">
-                    <img src="{{ asset('images/highlights/large.png') }}" alt="Featured Video" class="video-poster">
-                    <button class="play-btn-large">
-                        <i data-lucide="play" fill="white"></i>
-                    </button>
-                    <div class="video-caption">
-                        <span class="v-tag">EXCLUSIVE</span>
-                        <h2>Bromo Midnight Expedition 2024</h2>
-                        <p>Penjelajahan ekstrem menembus kabut Bromo di tengah malam.</p>
-                    </div>
+                    @if($featuredVideo)
+                        <img src="{{ $featuredVideo->thumbnail_path ? asset('storage/' . $featuredVideo->thumbnail_path) : asset('images/highlights/large.png') }}" alt="{{ $featuredVideo->title }}" class="video-poster">
+                        <button class="play-btn-large" onclick="window.open('{{ $featuredVideo->video_url }}', '_blank')">
+                            <i data-lucide="play" fill="white"></i>
+                        </button>
+                        <div class="video-caption">
+                            <span class="v-tag">EXCLUSIVE</span>
+                            <h2>{{ $featuredVideo->title }}</h2>
+                            <p>{{ $featuredVideo->description }}</p>
+                        </div>
+                    @else
+                        <img src="{{ asset('images/highlights/large.png') }}" alt="Featured Video" class="video-poster">
+                        <button class="play-btn-large">
+                            <i data-lucide="play" fill="white"></i>
+                        </button>
+                        <div class="video-caption">
+                            <span class="v-tag">EXCLUSIVE</span>
+                            <h2>Bromo Midnight Expedition 2024</h2>
+                            <p>Penjelajahan ekstrem menembus kabut Bromo di tengah malam.</p>
+                        </div>
+                    @endif
                 </div>
             </div>
 
             <!-- Video Playlist -->
             <div class="video-grid-premium">
-                @for($i = 1; $i <= 6; $i++)
-                <div class="video-card-premium reveal">
-                    <div class="v-thumb">
-                        <img src="{{ asset('images/highlights/card-' . ($i > 3 ? 1 : $i) . '.png') }}" alt="Video Thumbnail">
-                        <div class="v-duration">03:45</div>
-                        <button class="v-play-small"><i data-lucide="play" fill="white"></i></button>
+                @forelse($videos as $vid)
+                    <div class="video-card-premium reveal" onclick="window.open('{{ $vid->video_url }}', '_blank')">
+                        <div class="v-thumb">
+                            <img src="{{ $vid->thumbnail_path ? asset('storage/' . $vid->thumbnail_path) : asset('images/highlights/card-1.png') }}" alt="{{ $vid->title }}">
+                            <button class="v-play-small"><i data-lucide="play" fill="white"></i></button>
+                        </div>
+                        <div class="v-info">
+                            <h3>{{ $vid->title }}</h3>
+                            <p>{{ $vid->description ?: 'Koleksi Petualangan' }}</p>
+                        </div>
                     </div>
-                    <div class="v-info">
-                        <h3>{{ ($i % 2 == 0) ? 'Tumpak Sewu Waterfall Jump' : 'Kawah Ijen Blue Fire Hunt' }}</h3>
-                        <p>Koleksi Petualangan #{{ $i }}</p>
+                @empty
+                    @for($i = 1; $i <= 6; $i++)
+                    <div class="video-card-premium reveal">
+                        <div class="v-thumb">
+                            <img src="{{ asset('images/highlights/card-' . ($i > 3 ? 1 : $i) . '.png') }}" alt="Video Thumbnail">
+                            <div class="v-duration">03:45</div>
+                            <button class="v-play-small"><i data-lucide="play" fill="white"></i></button>
+                        </div>
+                        <div class="v-info">
+                            <h3>{{ ($i % 2 == 0) ? 'Tumpak Sewu Waterfall Jump' : 'Kawah Ijen Blue Fire Hunt' }}</h3>
+                            <p>Koleksi Petualangan #{{ $i }}</p>
+                        </div>
                     </div>
-                </div>
-                @endfor
+                    @endfor
+                @endforelse
             </div>
         </div>
     </main>

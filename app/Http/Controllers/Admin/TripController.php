@@ -32,6 +32,7 @@ class TripController extends Controller
             'includes' => 'nullable|string',
             'description' => 'nullable|string',
             'routes' => 'nullable|string',
+            'specifications' => 'nullable|string',
         ]);
 
         if ($request->hasFile('banner')) {
@@ -45,6 +46,18 @@ class TripController extends Controller
 
         if (isset($validated['routes']) && is_string($validated['routes'])) {
             $validated['routes'] = array_map('trim', explode(',', $validated['routes']));
+        }
+
+        if (isset($validated['specifications']) && is_string($validated['specifications'])) {
+            $lines = array_map('trim', explode("\n", str_replace("\r", "", $validated['specifications'])));
+            $specs = [];
+            foreach ($lines as $line) {
+                if (strpos($line, ':') !== false) {
+                    [$label, $value] = array_map('trim', explode(':', $line, 2));
+                    $specs[$label] = $value;
+                }
+            }
+            $validated['specifications'] = $specs;
         }
 
         Trip::create($validated);
@@ -70,6 +83,7 @@ class TripController extends Controller
             'includes' => 'nullable|string',
             'description' => 'nullable|string',
             'routes' => 'nullable|string',
+            'specifications' => 'nullable|string',
         ]);
 
         if ($request->hasFile('banner')) {
@@ -82,6 +96,18 @@ class TripController extends Controller
 
         if (isset($validated['routes']) && is_string($validated['routes'])) {
             $validated['routes'] = array_map('trim', explode(',', $validated['routes']));
+        }
+
+        if (isset($validated['specifications']) && is_string($validated['specifications'])) {
+            $lines = array_map('trim', explode("\n", str_replace("\r", "", $validated['specifications'])));
+            $specs = [];
+            foreach ($lines as $line) {
+                if (strpos($line, ':') !== false) {
+                    [$label, $value] = array_map('trim', explode(':', $line, 2));
+                    $specs[$label] = $value;
+                }
+            }
+            $validated['specifications'] = $specs;
         }
 
         $trip->update($validated);

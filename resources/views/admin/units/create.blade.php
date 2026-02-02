@@ -68,6 +68,14 @@
                 <textarea name="routes" class="form-control" rows="2" placeholder="Rute Gunung Bromo, Rute Coban Pelangi, ..."></textarea>
             </div>
 
+            <div class="form-group">
+                <label class="form-label">Spesifikasi Unit (Format: Nama Spek : Nilai, per baris)</label>
+                <textarea name="specifications" class="form-control" rows="4" placeholder="Ukuran Ban : 18 - 21&#10;Volume Silinder : 150cc&#10;Suspensi Depan : Upside Down"></textarea>
+                <p style="font-size: 0.75rem; color: var(--text-muted); margin-top: 6px;">
+                    Contoh: Ukuran Ban : 18 - 21. Gunakan baris baru untuk spek lainnya.
+                </p>
+            </div>
+
             <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; padding: 1.5rem; background: #f8fafc; border-radius: var(--radius-md); margin-bottom: 2rem;">
                 <div class="form-group" style="margin-bottom: 0;">
                     <label class="form-label">Harga Dasar</label>
