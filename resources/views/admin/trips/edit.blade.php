@@ -53,6 +53,16 @@
             </div>
 
             <div class="form-group">
+                <label class="form-label">Deskripsi Trip</label>
+                <textarea name="description" class="form-control" rows="4" placeholder="Rasakan sensasi petualangan...">{{ $trip->description }}</textarea>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Rute Guide (Pisahkan dengan koma)</label>
+                <textarea name="routes" class="form-control" rows="2" placeholder="Rute Gunung Bromo, Rute Coban Pelangi, ...">{{ is_array($trip->routes) ? implode(', ', $trip->routes) : $trip->routes }}</textarea>
+            </div>
+
+            <div class="form-group">
                 <label class="form-label">Fasilitas (Includes)</label>
                 <textarea name="includes" class="form-control" style="height: 100px; resize: vertical;">{{ is_array($trip->includes) ? implode(', ', $trip->includes) : $trip->includes }}</textarea>
                 <p style="font-size: 0.75rem; color: var(--text-muted); margin-top: 6px;">

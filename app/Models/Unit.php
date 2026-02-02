@@ -14,5 +14,13 @@ class Unit extends Model
         'price_weekday',
         'price_weekend',
         'status',
+        'description',
+        'features',
+        'routes',
+    ];
+
+    protected $casts = [
+        'features' => 'array',
+        'routes' => 'array',
     ];
 }

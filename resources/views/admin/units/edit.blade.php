@@ -64,6 +64,21 @@
                 </div>
             </div>
 
+            <div class="form-group">
+                <label class="form-label">Deskripsi Unit</label>
+                <textarea name="description" class="form-control" rows="4" placeholder="Jelajahi jalur adrenalin...">{{ $unit->description }}</textarea>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Fitur / Layanan (Pisahkan dengan koma)</label>
+                <textarea name="features" class="form-control" rows="2" placeholder="Transmisi Manual, Include Helm, ...">{{ is_array($unit->features) ? implode(', ', $unit->features) : $unit->features }}</textarea>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Rute Guide (Pisahkan dengan koma)</label>
+                <textarea name="routes" class="form-control" rows="2" placeholder="Rute Gunung Bromo, Rute Coban Pelangi, ...">{{ is_array($unit->routes) ? implode(', ', $unit->routes) : $unit->routes }}</textarea>
+            </div>
+
             <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; padding: 1.5rem; background: #f8fafc; border-radius: var(--radius-md); margin-bottom: 2rem;">
                 <div class="form-group" style="margin-bottom: 0;">
                     <label class="form-label">Harga Dasar</label>

@@ -313,6 +313,9 @@
                         </td>
                         <td>
                             <div class="action-buttons justify-content-center">
+                                <a href="/product/{{ $trip->id }}?type=trip" target="_blank" class="action-btn btn-view-lite" title="Lihat Trip" style="background: #EBFBEE; color: #40C057;">
+                                    <i data-lucide="external-link" style="width: 16px;"></i>
+                                </a>
                                 <a href="{{ route('admin.trips.edit', $trip) }}" class="action-btn btn-edit-lite" title="Edit Trip">
                                     <i data-lucide="pencil" style="width: 16px;"></i>
                                 </a>

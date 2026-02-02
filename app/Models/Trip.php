@@ -16,9 +16,12 @@ class Trip extends Model
         'includes',
         'status',
         'banner_path',
+        'description',
+        'routes',
     ];
 
     protected $casts = [
         'includes' => 'array',
+        'routes' => 'array',
     ];
 }

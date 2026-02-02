@@ -3,519 +3,587 @@
 @section('title', $product['name'])
 
 @section('content')
-    @if($product['category'] === 'paket-trip')
-        <!-- Special Layout for Paket Trip -->
-        <main class="trip-detail-container">
-            <!-- Top Banner section -->
-            <section class="trip-viewer">
-                <button class="banner-nav left"><i data-lucide="chevron-left"></i></button>
-                <div class="trip-banner-img">
-                    <img src="{{ $product['image'] }}" alt="{{ $product['name'] }}" class="zoom-animated-img">
-                    <div class="banner-overlay">
-                        <h2 class="banner-product-name">{{ $product['name'] }}</h2>
-                    </div>
-                </div>
-                <button class="banner-nav right"><i data-lucide="chevron-right"></i></button>
-            </section>
+<div class="product-page-dark">
+    <!-- Breadcrumb section -->
+    <nav class="breadcrumb-nav">
+        <a href="/" class="home-link">Home</a>
+        <i data-lucide="chevron-right"></i>
+        <a href="/#products-section">{{ $product['category'] === 'paket-trip' ? 'Paket Trip' : 'Unit Rental' }}</a>
+        <i data-lucide="chevron-right"></i>
+        <span class="current-page">{{ $product['name'] }}</span>
+    </nav>
 
-            <!-- Bottom Content: Dual Panels -->
-            <section class="trip-panels">
-                <!-- Left Panel: Pricing -->
-                <div class="trip-card-purple">
-                    <div class="price-group active" onclick="selectTripPrice('weekend')">
-                        <h4 class="day-type-title">Weekend</h4>
-                        <div class="price-pill-trip">
-                            Rp{{ number_format($product['price_weekend'], 0, ',', '.') }}
-                            <i data-lucide="check-circle-2" class="select-check"></i>
-                        </div>
-                    </div>
-                    <div class="price-group" onclick="selectTripPrice('weekday')">
-                        <h4 class="day-type-title">Weekday</h4>
-                        <div class="price-pill-trip">
-                            Rp{{ number_format($product['price_weekday'] ?? $product['price'], 0, ',', '.') }}
-                            <i data-lucide="check-circle-2" class="select-check"></i>
-                        </div>
-                    </div>
-                    <button class="trip-action-booking" onclick="handleTripBooking()">Pesan Sekarang</button>
-                </div>
-
-                <!-- Right Panel: Includes -->
-                <div class="trip-card-pink">
-                    <ul class="includes-list">
-                        @foreach($product['includes'] ?? [] as $include)
-                        <li>
-                            <div class="check-icon-box">
-                                <i data-lucide="check"></i>
-                            </div>
-                            <span>Include {{ $include }}</span>
-                        </li>
-                        @endforeach
-                    </ul>
-                </div>
-            </section>
-        </main>
-    @else
-        <!-- Original Layout for Trail & Jeep -->
-        <main class="detail-wrapper">
-            <div class="product-view">
-                <button class="img-arrow left"><i data-lucide="chevron-left"></i></button>
-                <div class="product-img-box">
-                    <img src="{{ $product['image'] }}" alt="{{ $product['name'] }}">
-                </div>
-                <button class="img-arrow right"><i data-lucide="chevron-right"></i></button>
+    <!-- Main Product Detail -->
+    <main class="product-detail-layout">
+        <!-- Left Banner -->
+        <div class="product-gallery">
+            <div class="image-main-wrapper">
+                <img src="{{ $product['image'] }}" alt="{{ $product['name'] }}" class="product-main-img">
             </div>
+        </div>
 
-            <div class="product-info-panel">
-                <h1 class="product-name">{{ $product['name'] }}</h1>
-                
-                <div class="price-section selectable-price active" id="sec-weekend" onclick="selectBasicPrice('weekend')">
-                    <span class="day-label">Weekend</span>
-                    <div class="price-row-boxed">
-                        <span class="price-value">Rp{{ number_format($product['price_weekend'] ?? 250000, 0, ',', '.') }}</span>
-                        <div class="select-indicator">
-                            <i data-lucide="check"></i>
+        <!-- Right Info -->
+        <div class="product-selection">
+            <h1 class="product-title-big">{{ $product['name'] }}</h1>
+            <p class="product-short-desc">
+                {{ $product['description'] ?? 'Jelajahi jalur adrenalin Malang & Bromo dengan moto trail Anda. Unit terbaik yang siap menemani Anda berpetualang melintasi medan ekstrim.' }}
+            </p>
+
+            <div class="booking-options">
+                <div class="price-box active" onclick="selectBookingType('weekend')">
+                    <div class="price-row">
+                        <div class="price-info">
+                            <label>Weekend</label>
+                            <span class="price-text">Rp{{ number_format($product['price_weekend'], 0, ',', '.') }}</span>
+                        </div>
+                        <div class="qty-control" onclick="event.stopPropagation()">
+                            <button onclick="changeQty(-1)">-</button>
+                            <span id="qty-val">1</span>
+                            <button onclick="changeQty(1)">+</button>
                         </div>
                     </div>
                 </div>
 
-                <div class="price-section selectable-price" id="sec-weekday" onclick="selectBasicPrice('weekday')">
-                    <span class="day-label">Weekday</span>
-                    <div class="price-row-boxed">
-                        <span class="price-value">Rp{{ number_format($product['price_weekday'] ?? 225000, 0, ',', '.') }}</span>
-                        <div class="select-indicator">
-                            <i data-lucide="check"></i>
+                <div class="price-box" onclick="selectBookingType('weekday')">
+                    <div class="price-row">
+                        <div class="price-info">
+                            <label>Weekday</label>
+                            <span class="price-text">Rp{{ number_format($product['price_weekday'] ?? $product['price'], 0, ',', '.') }}</span>
+                        </div>
+                        <div class="qty-control" onclick="event.stopPropagation()">
+                            <button onclick="changeQty(-1, 'weekday')">-</button>
+                            <span id="qty-val-weekday">1</span>
+                            <button onclick="changeQty(1, 'weekday')">+</button>
                         </div>
                     </div>
                 </div>
 
-                <div class="booking-action">
-                    <button class="buy-now-btn" onclick="handleBasicBooking()">Beli Sekarang</button>
+                <button class="btn-buy-now" onclick="handleBooking()">Beli Sekarang</button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Info Section with Tabs -->
+    <section class="info-tabs-section">
+        <div class="tabs-header">
+            <button class="tab-btn active" onclick="openTab(event, 'info-unit')">
+                {{ $product['category'] === 'paket-trip' ? 'Info Trip' : 'Info Unit' }}
+            </button>
+            <button class="tab-btn" onclick="openTab(event, 'deskripsi')">Deskripsi</button>
+            <button class="tab-btn" onclick="openTab(event, 'rute')">Rute Guide</button>
+        </div>
+        <div class="tabs-content">
+            <div id="info-unit" class="tab-pane active">
+                <h3 class="tab-title">{{ $product['category'] === 'paket-trip' ? 'Info Trip' : 'Info Unit' }}</h3>
+                <ul class="features-list">
+                    @foreach($product['features'] ?? [] as $feature)
+                    <li>
+                        <i data-lucide="check" class="check-icon"></i>
+                        <span>{{ $feature }}</span>
+                    </li>
+                    @endforeach
+                </ul>
+            </div>
+            <div id="deskripsi" class="tab-pane">
+                <h3 class="tab-title">Deskripsi</h3>
+                <div class="description-text">
+                    @foreach(explode("\n\n", $product['description']) as $paragraph)
+                        <p>{{ $paragraph }}</p>
+                    @endforeach
                 </div>
             </div>
-        </main>
-    @endif
+            <div id="rute" class="tab-pane">
+                <h3 class="tab-title">Rute Guide</h3>
+                <p class="guide-intro">Kami menyediakan berbagai pilihan rute Guide yang menarik:</p>
+                <ul class="features-list">
+                    @foreach($product['routes'] ?? [] as $route)
+                    <li>
+                        <i data-lucide="check" class="check-icon"></i>
+                        <span>{{ $route }}</span>
+                    </li>
+                    @endforeach
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Related Products -->
+    <section class="related-section">
+        <div class="related-header">
+            <h2>Unit <span class="highlight">Lainnya</span></h2>
+            <p>Pilihan motor trail lainnya untuk petualangan Anda</p>
+        </div>
+
+        <div class="related-slider">
+            <button class="slider-arrow prev"><i data-lucide="chevron-left"></i></button>
+            <div class="related-grid" id="relatedGrid">
+                @foreach($otherProducts as $other)
+                <div class="related-card">
+                    <div class="card-img">
+                        <img src="{{ $other['image'] }}" alt="{{ $other['name'] }}">
+                    </div>
+                    <div class="card-body">
+                        <h3>{{ $other['name'] }}</h3>
+                        <p class="card-price">Rp{{ number_format($other['price'], 0, ',', '.') }}</p>
+                        <a href="/product/{{ $other['id'] }}{{ $product['category'] === 'paket-trip' ? '?type=trip' : '' }}" class="btn-detail">Unit Detail</a>
+                    </div>
+                </div>
+                @endforeach
+            </div>
+            <button class="slider-arrow next"><i data-lucide="chevron-right"></i></button>
+        </div>
+    </section>
+</div>
 @endsection
 
 @section('styles')
-    <style>
-        /* Trip Detail Styles */
-        .trip-detail-container {
-            padding: 0;
-            background: white;
+<style>
+    /* Base Overrides for Dark Mode Page */
+    :root {
+        --dark-bg: #0a0a0c;
+        --card-bg: #141416;
+        --accent-orange: #f57c00;
+        --text-gray: #a0a0a0;
+    }
+
+    /* Override main padding/bg from app.blade.php */
+    main {
+        background: transparent !important;
+        padding: 0 !important;
+    }
+
+    .product-page-dark {
+        background-color: var(--dark-bg);
+        color: white;
+        min-height: 100vh;
+        padding: 4rem 5% 4rem 5%;
+    }
+
+    /* Breadcrumb */
+    .breadcrumb-nav {
+        display: flex;
+        gap: 1rem;
+        align-items: center;
+        font-size: 1rem;
+        margin-bottom: 3rem;
+        padding: 1rem 0;
+        justify-content: flex-start;
+        position: relative;
+        z-index: 10;
+        background: transparent !important;
+        box-shadow: none !important;
+        top: auto !important;
+    }
+
+    .breadcrumb-nav a {
+        color: var(--accent-orange);
+        text-decoration: none;
+        font-weight: 500;
+    }
+
+    .breadcrumb-nav a.home-link {
+        color: white;
+    }
+
+    .breadcrumb-nav i {
+        width: 16px;
+        height: 16px;
+        color: #666;
+    }
+
+    .breadcrumb-nav .current-page {
+        color: var(--accent-orange);
+        font-weight: 500;
+    }
+
+    /* Layout */
+    .product-detail-layout {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 4rem;
+        margin-bottom: 4rem;
+    }
+
+    .product-gallery .image-main-wrapper {
+        width: 100%;
+        border-radius: 20px;
+        overflow: hidden;
+        aspect-ratio: 1/1;
+    }
+
+    .product-main-img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .product-title-big {
+        font-size: 3.5rem;
+        font-weight: 800;
+        line-height: 1.1;
+        margin-bottom: 1.5rem;
+        text-transform: uppercase;
+        color: white;
+    }
+
+    .product-short-desc {
+        color: var(--text-gray);
+        font-size: 1rem;
+        line-height: 1.6;
+        margin-bottom: 3rem;
+    }
+
+    /* Booking Boxes */
+    .booking-options {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+        background: #111113;
+        padding: 2.5rem;
+        border-radius: 24px;
+        max-width: 500px;
+    }
+
+    .price-box {
+        background: #eef2f3;
+        border-radius: 12px;
+        padding: 0.8rem 1.5rem;
+        cursor: pointer;
+        transition: 0.3s;
+        border: 2px solid transparent;
+        color: #333;
+    }
+
+    .price-box.active {
+        border-color: var(--accent-orange);
+    }
+
+    .price-info {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .price-box label {
+        font-size: 1rem;
+        font-weight: 600;
+        margin-bottom: 0rem;
+        display: block;
+        color: #4a5568;
+    }
+
+    .price-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 2rem;
+    }
+
+    .price-text {
+        font-size: 2rem;
+        font-weight: 700;
+        color: #0A424D;
+    }
+
+    .qty-control {
+        display: flex;
+        align-items: center;
+        gap: 1.2rem;
+        background: #cbd5e0;
+        padding: 0.5rem 1.2rem;
+        border-radius: 12px;
+        color: #1a1a1a;
+        font-weight: 700;
+        min-width: 120px;
+        justify-content: space-between;
+    }
+
+    .qty-control button {
+        background: none;
+        border: none;
+        font-size: 1.2rem;
+        font-weight: bold;
+        cursor: pointer;
+        color: #1a1a1a;
+    }
+
+    .btn-buy-now {
+        background: linear-gradient(to right, #f57c00, #ff9800);
+        color: white;
+        border: none;
+        padding: 1.2rem;
+        border-radius: 12px;
+        font-size: 1.1rem;
+        font-weight: 700;
+        cursor: pointer;
+        margin-top: 1rem;
+        transition: 0.3s;
+    }
+
+    .btn-buy-now:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 20px rgba(245, 124, 0, 0.3);
+    }
+
+    /* Tabs Section */
+    .info-tabs-section {
+        background: #111113;
+        border-radius: 20px;
+        padding: 4rem;
+        margin-bottom: 6rem;
+    }
+
+    .tabs-header {
+        display: flex;
+        gap: 2.5rem;
+        border-bottom: 1px solid #333;
+        margin-bottom: 3.5rem;
+    }
+
+    .tab-btn {
+        background: none;
+        border: none;
+        color: var(--text-gray);
+        font-size: 1.1rem;
+        font-weight: 600;
+        padding: 0.8rem 0;
+        cursor: pointer;
+        position: relative;
+        transition: 0.3s;
+    }
+
+    .tab-btn.active {
+        color: var(--accent-orange);
+    }
+
+    .tab-btn.active::after {
+        content: '';
+        position: absolute;
+        bottom: -1px;
+        left: 0;
+        width: 100%;
+        height: 2px;
+        background: var(--accent-orange);
+    }
+
+    .tab-pane {
+        display: none;
+        animation: fadeIn 0.4s ease;
+    }
+
+    .tab-pane.active {
+        display: block;
+    }
+
+    .tab-title {
+        font-size: 2.5rem;
+        font-weight: 800;
+        color: var(--accent-orange);
+        margin-bottom: 2.5rem;
+    }
+
+    .features-list {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 1.8rem;
+    }
+
+    .features-list li {
+        display: flex;
+        align-items: center;
+        gap: 1.2rem;
+        font-size: 1.15rem;
+        color: #efefef;
+    }
+
+    .check-icon {
+        width: 18px;
+        height: 18px;
+        color: white;
+        stroke-width: 2.5;
+    }
+
+    .description-text p {
+        font-size: 1.1rem;
+        line-height: 1.8;
+        color: #efefef;
+        margin-bottom: 2rem;
+    }
+
+    .guide-intro {
+        font-size: 1.15rem;
+        margin-bottom: 2rem;
+        color: #efefef;
+    }
+
+    /* Related Section */
+    .related-header {
+        text-align: center;
+        margin-bottom: 4rem;
+    }
+
+    .related-header h2 {
+        font-size: 3rem;
+        font-weight: 800;
+    }
+
+    .related-header .highlight {
+        color: var(--accent-orange);
+    }
+
+    .related-slider {
+        position: relative;
+        display: flex;
+        align-items: center;
+    }
+
+    .related-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 2rem;
+        width: 100%;
+    }
+
+    .related-card {
+        background: #18181b;
+        border-radius: 20px;
+        overflow: hidden;
+        transition: 0.3s;
+    }
+
+    .related-card:hover {
+        transform: translateY(-10px);
+    }
+
+    .related-card .card-img {
+        height: 250px;
+    }
+
+    .related-card .card-img img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .related-card .card-body {
+        padding: 1.5rem;
+    }
+
+    .related-card h3 {
+        font-size: 1.2rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .card-price {
+        font-size: 1.3rem;
+        font-weight: 700;
+        margin-bottom: 1.5rem;
+    }
+
+    .btn-detail {
+        display: block;
+        background: var(--accent-orange);
+        color: white;
+        text-align: center;
+        padding: 0.8rem;
+        border-radius: 10px;
+        text-decoration: none;
+        font-weight: 600;
+    }
+
+    .slider-arrow {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        background: rgba(255,255,255,0.1);
+        border: none;
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        z-index: 10;
+        transition: 0.3s;
+    }
+
+    .slider-arrow:hover {
+        background: rgba(255,255,255,0.2);
+    }
+
+    .slider-arrow.prev { left: -70px; }
+    .slider-arrow.next { right: -70px; }
+
+    /* Mobile Responsive */
+    @media (max-width: 992px) {
+        .product-detail-layout {
+            grid-template-columns: 1fr;
         }
-
-        .trip-viewer {
-            position: relative;
-            width: 100%;
-            height: 450px;
-            background-color: #f0f0f0;
-            margin-bottom: 2rem;
-            display: flex;
-            align-items: center;
-            justify-content: center;
+        .product-title-big {
+            font-size: 2.5rem;
         }
-
-        .trip-banner-img {
-            width: 100%;
-            height: 100%;
-            overflow: hidden;
-            position: relative;
+        .related-grid {
+            grid-template-columns: repeat(2, 1fr);
         }
-
-        .zoom-animated-img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            animation: zoomInOut 20s infinite alternate linear;
-        }
-
-        @keyframes zoomInOut {
-            0% { transform: scale(1); }
-            100% { transform: scale(1.2); }
-        }
-
-        .banner-overlay {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0,0,0,0.3);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            pointer-events: none;
-        }
-
-        .banner-product-name {
-            color: white;
-            font-size: 5rem;
-            font-weight: 900;
-            text-transform: uppercase;
-            letter-spacing: 5px;
-            text-shadow: 0 10px 30px rgba(0,0,0,0.5);
-            text-align: center;
-            padding: 0 10%;
-            animation: fadeInText 2s ease-out;
-        }
-
-        @keyframes fadeInText {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        .banner-nav {
-            position: absolute;
-            top: 50%;
-            transform: translateY(-50%);
-            width: 54px;
-            height: 54px;
-            background: rgba(0,0,0,0.5);
-            color: white;
-            border: none;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            z-index: 10;
-        }
-
-        .banner-nav.left { left: 30px; }
-        .banner-nav.right { right: 30px; }
-
-        .trip-panels {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 2rem;
-            padding: 2rem 10% 6rem 10%;
-        }
-
-        /* Purple Card Left */
-        .trip-card-purple {
-            background-color: #EDEDED;
-            border-radius: 24px;
-            padding: 3rem;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 2rem;
-        }
-
-        .price-group {
-            width: 100%;
-            text-align: center;
-            cursor: pointer;
-            transition: var(--transition);
-            border-radius: 12px;
-            padding: 10px;
-        }
-
-        .price-pill-trip {
-            background-color: #ffffff;
-            padding: 1rem 2rem;
-            border-radius: 12px;
-            font-size: 2rem;
-            font-weight: 700;
-            color: #0A424D;
-            width: 100%;
-            position: relative;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 1rem;
-        }
-
-        .select-check {
-            width: 24px;
-            height: 24px;
+        .slider-arrow {
             display: none;
         }
+    }
 
-        .price-group.active .price-pill-trip {
-            background-color: #0A424D;
-            color: white;
-            box-shadow: 0 10px 20px rgba(10, 66, 77, 0.2);
+    @media (max-width: 600px) {
+        .related-grid {
+            grid-template-columns: 1fr;
         }
-
-        .price-group.active .select-check {
-            display: block;
+        .features-list {
+            grid-template-columns: 1fr;
         }
-
-        .trip-action-booking {
-            background-color: #0A424D;
-            color: white;
-            border: none;
-            padding: 1rem 3rem;
-            border-radius: 12px;
-            font-weight: 700;
-            font-size: 1.1rem;
-            margin-top: 1rem;
-            width: 100%;
-            cursor: pointer;
-            transition: var(--transition);
+        .tabs-header {
+            gap: 1rem;
+            overflow-x: auto;
         }
-
-        .trip-action-booking:hover {
-            opacity: 0.9;
-            transform: translateY(-2px);
-        }
-
-        /* Pink Card Right */
-        .trip-card-pink {
-            background-color: #0A424D;
-            border-radius: 24px;
-            padding: 3rem;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-        }
-
-        .includes-list {
-            list-style: none;
-            display: flex;
-            flex-direction: column;
-            gap: 1.5rem;
-        }
-
-        .includes-list li {
-            display: flex;
-            align-items: center;
-            gap: 1.5rem;
-            color: white;
-            font-weight: 600;
-            font-size: 1.1rem;
-        }
-
-        .check-icon-box {
-            width: 32px;
-            height: 32px;
-            background-color: white;
-            color: #0A424D;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .check-icon-box i {
-            width: 18px;
-            height: 18px;
-        }
-
-
-        /* Trail/Jeep Selectable Styles */
-        .selectable-price {
-            cursor: pointer;
-            transition: var(--transition);
-        }
-
-        .select-indicator {
-            width: 32px;
-            height: 32px;
-            border: 2px solid #e0d7ff;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            transition: var(--transition);
-        }
-
-        .selectable-price.active .price-row-boxed {
-            background-color: #e0d7ff;
-            border: 2px solid #5840d4;
-        }
-
-        .selectable-price.active .select-indicator {
-            background-color: #5840d4;
-            border-color: #5840d4;
-        }
-
-        .detail-wrapper {
-            display: grid;
-            grid-template-columns: 1.2fr 1fr;
-            gap: 5rem;
-            padding: 4rem 8%;
-            background: white;
-            align-items: flex-start;
-        }
-
-        /* Product View Left */
-        .product-view {
-            position: relative;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .product-img-box {
-            width: 100%;
-            aspect-ratio: 4/5;
-            background: #e0e0e0;
-            border-radius: 20px;
-            overflow: hidden;
-        }
-
-        .product-img-box img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        .img-arrow {
-            position: absolute;
-            top: 50%;
-            transform: translateY(-50%);
-            width: 44px;
-            height: 44px;
-            background: rgba(0,0,0,0.4);
-            color: white;
-            border: none;
-            border-radius: 50%;
-            cursor: pointer;
-            z-index: 10;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .img-arrow.left { left: -22px; }
-        .img-arrow.right { right: -22px; }
-
-        /* Product Info Right */
-        .product-info-panel {
-            padding-top: 1rem;
-        }
-
-        .product-name {
-            font-size: 2.5rem;
-            font-weight: 800;
-            color: #2c3e50;
-            margin-bottom: 3rem;
-            text-transform: uppercase;
-        }
-
-        .price-section {
-            margin-bottom: 2rem;
-        }
-
-        .day-label {
-            display: block;
-            font-size: 1.1rem;
-            color: #7f8c8d;
-            margin-bottom: 0.75rem;
-        }
-
-        .price-row-boxed {
-            background-color: #f8f7ff;
-            padding: 1rem 1.5rem;
-            border-radius: 99px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            width: 100%;
-        }
-
-        .price-value {
-            font-size: 1.8rem;
-            font-weight: 700;
-            color: #8e8cf7;
-        }
-
-        .qty-pill {
-            display: flex;
-            align-items: center;
-            gap: 1.2rem;
-            background: #fce4ec;
-            padding: 0.4rem 1.2rem;
-            border-radius: 99px;
-            color: #ad1457;
-            font-weight: 700;
-            font-size: 1rem;
-        }
-
-        .qty-pill button {
-            background: none;
-            border: none;
-            color: inherit;
-            font-weight: 900;
-            font-size: 1.2rem;
-            cursor: pointer;
-            padding: 0 0.5rem;
-        }
-
-        .booking-action {
-            margin-top: 4rem;
-        }
-
-        .buy-now-btn {
-            background-color: #0A424D;
-            color: white;
-            border: none;
-            padding: 1rem 3rem;
-            border-radius: 99px;
-            font-weight: 700;
-            font-size: 1.1rem;
-            cursor: pointer;
-            transition: var(--transition);
-        }
-
-        .buy-now-btn:hover {
-            filter: brightness(1.2);
-            transform: translateY(-2px);
-        }
-
-        @media (max-width: 992px) {
-            .detail-wrapper {
-                grid-template-columns: 1fr;
-                gap: 3rem;
-                padding: 2rem 5%;
-            }
-            .img-arrow {
-                width: 36px;
-                height: 36px;
-            }
-            .img-arrow.left { left: 10px; }
-            .img-arrow.right { right: 10px; }
-            .product-name { font-size: 2rem; }
-        }
-    </style>
+    }
+</style>
 @endsection
 
 @section('scripts')
-    <script>
-        let selectedDay = 'weekend'; // Global selection state
+<script>
+    let currentQty = 1;
+    let selectedType = 'weekend';
 
-        // For Paket Trip
-        function selectTripPrice(day) {
-            selectedDay = day;
-            document.querySelectorAll('.price-group').forEach(el => el.classList.remove('active'));
-            event.currentTarget.classList.add('active');
-            lucide.createIcons();
+    function changeQty(amt) {
+        currentQty = Math.max(1, currentQty + amt);
+        document.getElementById('qty-val').innerText = currentQty;
+        document.getElementById('qty-val-weekday').innerText = currentQty;
+    }
+
+    function selectBookingType(type) {
+        selectedType = type;
+        document.querySelectorAll('.price-box').forEach(el => el.classList.remove('active'));
+        event.currentTarget.classList.add('active');
+    }
+
+    function openTab(evt, tabName) {
+        const tabPanes = document.getElementsByClassName("tab-pane");
+        for (let i = 0; i < tabPanes.length; i++) {
+            tabPanes[i].classList.remove("active");
         }
-
-        function handleTripBooking() {
-            const product = @json($product);
-            window.location.href = `/checkout/${product.id}?type=${selectedDay}`;
+        const tabBtns = document.getElementsByClassName("tab-btn");
+        for (let i = 0; i < tabBtns.length; i++) {
+            tabBtns[i].classList.remove("active");
         }
+        document.getElementById(tabName).classList.add("active");
+        evt.currentTarget.classList.add("active");
+    }
 
-        // For Trail/Jeep
-        function selectBasicPrice(day) {
-            selectedDay = day;
-            document.querySelectorAll('.selectable-price').forEach(el => el.classList.remove('active'));
-            document.getElementById(`sec-${day}`).classList.add('active');
-            lucide.createIcons();
-        }
+    function handleBooking() {
+        const product = @json($product);
+        window.location.href = `/checkout/${product.id}?type=${selectedType}&qty=${currentQty}`;
+    }
 
-        function handleBasicBooking() {
-            const product = @json($product);
-            window.location.href = `/checkout/${product.id}?type=${selectedDay}`;
-        }
-
-        document.addEventListener('DOMContentLoaded', () => {
-            lucide.createIcons();
-        });
-    </script>
+    document.addEventListener('DOMContentLoaded', () => {
+        lucide.createIcons();
+    });
+</script>
 @endsection
-

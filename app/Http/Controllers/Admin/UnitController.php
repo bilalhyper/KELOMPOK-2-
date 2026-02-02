@@ -29,10 +29,20 @@ class UnitController extends Controller
             'price_weekday' => 'nullable|numeric',
             'price_weekend' => 'nullable|numeric',
             'status' => 'required',
+            'description' => 'nullable|string',
+            'features' => 'nullable|string',
+            'routes' => 'nullable|string',
         ]);
 
         if ($request->hasFile('image')) {
             $validated['image_path'] = $request->file('image')->store('units', 'public');
+        }
+
+        if (isset($validated['features']) && is_string($validated['features'])) {
+            $validated['features'] = array_map('trim', explode(',', $validated['features']));
+        }
+        if (isset($validated['routes']) && is_string($validated['routes'])) {
+            $validated['routes'] = array_map('trim', explode(',', $validated['routes']));
         }
 
         Unit::create($validated);
@@ -55,10 +65,20 @@ class UnitController extends Controller
             'price_weekday' => 'nullable|numeric',
             'price_weekend' => 'nullable|numeric',
             'status' => 'required',
+            'description' => 'nullable|string',
+            'features' => 'nullable|string',
+            'routes' => 'nullable|string',
         ]);
 
         if ($request->hasFile('image')) {
             $validated['image_path'] = $request->file('image')->store('units', 'public');
+        }
+
+        if (isset($validated['features']) && is_string($validated['features'])) {
+            $validated['features'] = array_map('trim', explode(',', $validated['features']));
+        }
+        if (isset($validated['routes']) && is_string($validated['routes'])) {
+            $validated['routes'] = array_map('trim', explode(',', $validated['routes']));
         }
 
         $unit->update($validated);
