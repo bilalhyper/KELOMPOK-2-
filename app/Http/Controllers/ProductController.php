@@ -62,6 +62,24 @@ class ProductController extends Controller
         return view('products', compact('products'));
     }
 
+    public function unitRental()
+    {
+        $trailUnits = Unit::where('category', 'Trail')->orWhere('category', 'trail')->get();
+        $jeepUnits = Unit::where('category', 'Jeep')->orWhere('category', 'jeep')->get();
+        return view('rental', compact('trailUnits', 'jeepUnits'));
+    }
+
+    public function paketTrip()
+    {
+        $tripPackages = Trip::where('status', 'Aktif')->get();
+        return view('packages', compact('tripPackages'));
+    }
+
+    public function videos()
+    {
+        return view('videos');
+    }
+
     public function category($slug)
     {
         $allProducts = $this->getProducts();

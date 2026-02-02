@@ -11,6 +11,9 @@ use App\Http\Controllers\Admin\TripController;
 Route::get('/', [ProductController::class, 'index']);
 Route::get('/products', [ProductController::class, 'products']);
 Route::get('/product/{id}', [ProductController::class, 'show']);
+Route::get('/unit-rental', [ProductController::class, 'unitRental']);
+Route::get('/paket-trip', [ProductController::class, 'paketTrip']);
+Route::get('/videos', [ProductController::class, 'videos']);
 Route::get('/checkout/{id}', [ProductController::class, 'checkout']);
 Route::get('/category/{slug}', [ProductController::class, 'category']);
 Route::get('/contact', function() {

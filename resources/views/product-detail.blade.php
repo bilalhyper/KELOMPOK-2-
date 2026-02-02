@@ -115,7 +115,7 @@
         </div>
 
         <div class="related-slider">
-            <button class="slider-arrow prev"><i data-lucide="chevron-left"></i></button>
+            <button class="slider-arrow prev" onclick="sideScrollRelated('prev')"><i data-lucide="chevron-left"></i></button>
             <div class="related-grid" id="relatedGrid">
                 @foreach($otherProducts as $other)
                 <div class="related-card">
@@ -130,7 +130,7 @@
                 </div>
                 @endforeach
             </div>
-            <button class="slider-arrow next"><i data-lucide="chevron-right"></i></button>
+            <button class="slider-arrow next" onclick="sideScrollRelated('next')"><i data-lucide="chevron-right"></i></button>
         </div>
     </section>
 </div>
@@ -438,10 +438,18 @@
     }
 
     .related-grid {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
+        display: flex;
         gap: 2rem;
         width: 100%;
+        overflow-x: auto;
+        scroll-behavior: smooth;
+        padding: 1rem 0 2rem 0;
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+    }
+
+    .related-grid::-webkit-scrollbar {
+        display: none;
     }
 
     .related-card {
@@ -449,6 +457,8 @@
         border-radius: 20px;
         overflow: hidden;
         transition: 0.3s;
+        flex: 0 0 350px; /* Fixed width for slider consistency */
+        min-width: 350px;
     }
 
     .related-card:hover {
@@ -580,6 +590,16 @@
     function handleBooking() {
         const product = @json($product);
         window.location.href = `/checkout/${product.id}?type=${selectedType}&qty=${currentQty}`;
+    }
+
+    function sideScrollRelated(direction) {
+        const grid = document.getElementById('relatedGrid');
+        const scrollAmount = 350 + 32; // card width + gap
+        if (direction === 'prev') {
+            grid.scrollBy({ left: -scrollAmount, behavior: 'smooth' });
+        } else {
+            grid.scrollBy({ left: scrollAmount, behavior: 'smooth' });
+        }
     }
 
     document.addEventListener('DOMContentLoaded', () => {

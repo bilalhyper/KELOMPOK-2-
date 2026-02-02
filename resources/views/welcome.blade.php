@@ -81,28 +81,42 @@
     <!-- Video Highlight Section -->
     <section class="highlight-section reveal">
         <div class="highlight-container">
-            <h2 class="highlight-title" style="text-align: center;">Video Highlight</h2>
-            <div class="highlight-grid">
-                <div class="highlight-item large reveal reveal-delay-1">
-                    <img src="{{ asset('images/highlights/large.png') }}" alt="Highlight Large">
-                    <div class="highlight-overlay">
-                        <h3>Paket Trip ke coban Talon</h3>
-                        <div class="highlight-underline"></div>
-                    </div>
-                </div>
-                <div class="highlight-side-grid">
-                    <div class="highlight-item small reveal reveal-delay-2">
-                        <img src="{{ asset('images/highlights/small1.png') }}" alt="Highlight Small 1">
-                        <div class="highlight-overlay small">
-                            <h3 class="small-title">Paket Trip ke coban Talon</h3>
-                            <div class="highlight-underline"></div>
+            <h2 class="section-title centered">Video Highlight</h2>
+            <div class="product-container" id="highlight-slider-container">
+                <button class="nav-arrow left" onclick="sideScroll('highlight-grid', 'left')"><i data-lucide="chevron-left"></i></button>
+                <button class="nav-arrow right" onclick="sideScroll('highlight-grid', 'right')"><i data-lucide="chevron-right"></i></button>
+                <div class="product-grid" id="highlight-grid">
+                    <div class="video-card reveal reveal-delay-1">
+                        <div class="video-thumbnail">
+                            <img src="{{ asset('images/highlights/small1.png') }}" alt="Video 1">
+                            <div class="play-button">
+                                <i data-lucide="play" fill="currentColor"></i>
+                            </div>
+                        </div>
+                        <div class="video-info">
+                            <h3>Paket Trip ke Coban Talun</h3>
                         </div>
                     </div>
-                    <div class="highlight-item small reveal reveal-delay-3">
-                        <img src="{{ asset('images/highlights/small2.png') }}" alt="Highlight Small 2">
-                        <div class="highlight-overlay small">
-                            <h3 class="small-title">Paket Trip ke coban Talon</h3>
-                            <div class="highlight-underline"></div>
+                    <div class="video-card reveal reveal-delay-2">
+                        <div class="video-thumbnail">
+                            <img src="{{ asset('images/highlights/small2.png') }}" alt="Video 2">
+                            <div class="play-button">
+                                <i data-lucide="play" fill="currentColor"></i>
+                            </div>
+                        </div>
+                        <div class="video-info">
+                            <h3>Jeep Offroad Experience</h3>
+                        </div>
+                    </div>
+                    <div class="video-card reveal reveal-delay-3">
+                        <div class="video-thumbnail">
+                            <img src="{{ asset('images/highlights/large.png') }}" alt="Video 3">
+                            <div class="play-button">
+                                <i data-lucide="play" fill="currentColor"></i>
+                            </div>
+                        </div>
+                        <div class="video-info">
+                            <h3>Paket Trip ke Coban Talun</h3>
                         </div>
                     </div>
                 </div>
@@ -816,8 +830,8 @@
 
         /* Highlight Section */
         .highlight-section {
-            background-color: #0e0e0e;
-            padding: 5rem 10%;
+            background-color: #000000;
+            padding: 5rem 10% 2rem 10%;
             color: white;
         }
 
@@ -826,102 +840,109 @@
             margin: 0 auto;
         }
 
-        .highlight-title {
-            font-size: 3.5rem;
-            font-weight: 800;
-            margin-bottom: 3rem;
-            color: #ffffff;
-            letter-spacing: -1px;
-        }
-
-        .highlight-grid {
-            display: grid;
-            grid-template-columns: 2.15fr 1fr;
-            gap: 2rem;
-            height: 650px;
-        }
-
-        .highlight-side-grid {
-            display: grid;
-            grid-template-rows: 1fr 1fr;
-            gap: 2rem;
-        }
-
-        .highlight-item {
-            position: relative;
-            border-radius: 4px;
+        .video-card {
+            background: #2A2A2A;
+            width: 450px;
+            min-width: 450px;
+            border-radius: 20px;
             overflow: hidden;
-            background-color: #1a1a1a;
-            cursor: pointer;
+            flex-shrink: 0;
+            transition: var(--transition);
+            border: 1px solid rgba(255, 255, 255, 0.05);
         }
 
-        .highlight-item img {
+        .video-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(255, 255, 255, 0.2);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .video-thumbnail {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16/10;
+            overflow: hidden;
+        }
+
+        .video-thumbnail img {
             width: 100%;
             height: 100%;
             object-fit: cover;
-            transition: transform 0.6s cubic-bezier(0.165, 0.84, 0.44, 1);
-            filter: brightness(0.8);
+            transition: transform 0.5s ease;
         }
 
-        .highlight-item:hover img {
+        .video-card:hover .video-thumbnail img {
             transform: scale(1.05);
-            filter: brightness(0.9);
         }
 
-        .highlight-overlay {
+        .play-button {
             position: absolute;
-            bottom: 40px;
-            left: 40px;
-            right: 40px;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 80px;
+            height: 80px;
+            background: rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(5px);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: black;
+            transition: all 0.3s ease;
             z-index: 2;
         }
 
-        .highlight-overlay h3 {
-            font-size: 2.8rem;
-            font-weight: 800;
-            color: white;
-            margin: 0;
-            line-height: 1;
-            letter-spacing: -0.5px;
+        .video-card:hover .play-button {
+            background: rgba(255, 255, 255, 0.8);
+            transform: translate(-50%, -50%) scale(1.1);
         }
 
-        .highlight-overlay.small {
-            bottom: 25px;
-            left: 25px;
-            right: 25px;
+        .play-button i {
+            width: 32px;
+            height: 32px;
+            margin-left: 5px;
         }
 
-        .highlight-overlay h3.small-title {
-            font-size: 0.9rem;
+        .video-info {
+            padding: 2rem 1.5rem;
+            background: #2A2A2A;
+        }
+
+        .video-info h3 {
+            font-size: 1.25rem;
             font-weight: 700;
-            letter-spacing: 0;
+            margin: 0;
+            color: white;
+            letter-spacing: 0.5px;
         }
 
-        .highlight-underline {
-            height: 3px;
-            background-color: white;
-            width: 100%;
-            max-width: fit-content;
-            margin-top: 10px;
-            opacity: 1;
+        @media (max-width: 768px) {
+            .video-card {
+                width: 320px;
+                min-width: 320px;
+            }
+            .video-info h3 {
+                font-size: 1.1rem;
+            }
+            .play-button {
+                width: 60px;
+                height: 60px;
+            }
+            .play-button i {
+                width: 24px;
+                height: 24px;
+            }
+        }
+        #highlight-grid {
+            padding-left: 4rem; /* Geser sedikit slider ke kanan agar ada offset */
+            padding-right: 4rem;
         }
 
-        @media (max-width: 992px) {
-            .highlight-grid {
-                grid-template-columns: 1fr;
-                height: auto;
-            }
-            .highlight-item.large {
-                height: 400px;
-            }
-            .highlight-side-grid {
-                height: 400px;
-            }
-            .highlight-title {
-                font-size: 2.5rem;
-            }
-            .highlight-overlay h3 {
-                font-size: 1.8rem;
+        @media (max-width: 768px) {
+            #highlight-grid {
+                padding-left: 1.5rem;
+                padding-right: 1.5rem;
             }
         }
     </style>

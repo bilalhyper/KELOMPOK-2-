@@ -122,6 +122,7 @@
             font-size: 1rem;
             padding: 4px 0;
             transition: var(--transition);
+            white-space: nowrap;
         }
 
         .nav-link:hover {
@@ -673,8 +674,9 @@
 
         <div class="nav-center">
             <a href="/" class="nav-link {{ Request::is('/') ? 'active' : '' }}">Home</a>
-            <a href="/#products-section" class="nav-link {{ Request::is('category/trail') || Request::is('category/jeep') ? 'active' : '' }}">Unit Rental</a>
-            <a href="/#paket-trip-section" class="nav-link {{ Request::is('category/paket-trip') ? 'active' : '' }}">Paket Trip</a>
+            <a href="/unit-rental" class="nav-link {{ Request::is('unit-rental') ? 'active' : '' }}">Unit Rental</a>
+            <a href="/paket-trip" class="nav-link {{ Request::is('paket-trip') ? 'active' : '' }}">Paket Trip</a>
+            <a href="/videos" class="nav-link {{ Request::is('videos') ? 'active' : '' }}">Video</a>
             <a href="/history" class="nav-link {{ Request::is('history') ? 'active' : '' }}">Booking</a>
         </div>
         
@@ -709,14 +711,17 @@
             </li>
             <li class="menu-item">
                 <div class="menu-link has-submenu" data-target="product-submenu">
-                    PRODUK
+                    PRODUK & TRIP
                     <i data-lucide="chevron-down"></i>
                 </div>
                 <ul class="submenu active" id="product-submenu">
-                    <li><a href="/category/trail" class="submenu-link bold">Trail</a></li>
-                    <li><a href="/category/jeep" class="submenu-link bold">Jeep</a></li>
-                    <li><a href="/category/paket-trip" class="submenu-link bold">Paket Trip</a></li>
+                    <li><a href="/unit-rental" class="submenu-link bold">Unit Rental</a></li>
+                    <li><a href="/paket-trip" class="submenu-link bold">Paket Trip</a></li>
+                    <li><a href="/videos" class="submenu-link bold">Video Adventure</a></li>
                 </ul>
+            </li>
+            <li class="menu-item">
+                <a href="/history" class="menu-link">RIWAYAT BOOKING</a>
             </li>
             <li class="menu-item">
                 <a href="/contact" class="menu-link">KONTAK</a>

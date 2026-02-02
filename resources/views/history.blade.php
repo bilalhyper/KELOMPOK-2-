@@ -6,459 +6,553 @@
     <div class="breadcrumbs">
         <a href="/">HOME</a>
         <i data-lucide="chevron-right"></i>
-        <span class="breadcrumb-current">RIWAYAT PEMESANAN</span>
+        <span class="breadcrumb-current">BOOKING HISTORY</span>
     </div>
 
     <main class="history-main">
-        <div class="booking-header-bar">
-            <div class="header-content-inner">
-                <div class="header-title-area">
-                    <i data-lucide="shopping-bag" class="header-icon"></i>
-                    <h1>Booking Saya</h1>
+        <div class="history-header">
+            <div class="header-glass">
+                <div class="header-left">
+                    <h1 class="header-title">Riwayat Booking</h1>
+                    <p class="header-subtitle">Pantau dan kelola jadwal petualanganmu di satu tempat.</p>
+                </div>
+                <div class="search-box-premium">
+                    <i data-lucide="search"></i>
+                    <input type="text" placeholder="Cari ID Pesanan atau Nama Unit..." id="historySearch">
                 </div>
             </div>
         </div>
 
-        <div class="search-container">
-            <i data-lucide="search" style="width: 18px; color: #999;"></i>
-            <input type="text" placeholder="Kamu bisa cari berdasarkan Nama Unit atau ID Pesanan">
-        </div>
-
-        <div class="order-list" id="orderList">
-            <!-- Order 1: Selesai (Trail) -->
-            <div class="order-card" data-status="selesai">
-                <div class="order-card-header">
-                    <div class="store-info">
-                        <span class="store-badge">TRAIL</span>
-                        <span class="store-name">Trans 19 Adventure</span>
-                        <button class="btn-chat"><i data-lucide="message-circle"></i> Chat</button>
+        <div class="order-list-container">
+            <!-- Order Card 1 (Active/Processing) -->
+            <div class="order-glass-card" data-status="processing">
+                <div class="card-glow"></div>
+                <div class="card-header">
+                    <div class="header-main-info">
+                        <div class="category-tag trail">TRAIL RENTAL</div>
+                        <span class="order-id">ID: #TR19-092501</span>
                     </div>
-                    <div class="order-status-container">
-                        <span class="order-status-text">Selesai</span>
+                    <div class="status-badge processing">
+                        <span class="dot pulse"></span>
+                        Sedang Diproses
                     </div>
                 </div>
-                <div class="order-card-body">
-                    <img src="https://images.unsplash.com/photo-1599819811279-d5ad9cccf838?q=80&w=200&auto=format&fit=crop" class="product-img" alt="Product">
-                    <div class="product-details">
-                        <div class="product-name">Trail Honda CRF 150 - Sewa 1 Hari</div>
-                        <div class="product-variant">Varian: Tanpa Driver | Tanggal: 09/09/2026</div>
-                        <div class="product-qty">x1</div>
-                        <div class="return-policy">Bebas Pengembalian 7 Hari</div>
+                <div class="card-content">
+                    <div class="item-visual">
+                        <img src="https://images.unsplash.com/photo-1599819811279-d5ad9cccf838?q=80&w=300&auto=format&fit=crop" alt="Honda CRF 150">
                     </div>
-                    <div class="product-price-info">
-                        <div class="item-price">Rp250.000</div>
-                    </div>
-                </div>
-                <div class="order-card-footer">
-                    <div class="total-section">
-                        <div class="total-row-main">
-                            <span class="total-label"><i data-lucide="shield-check" style="width: 14px; color: #ee4d2d;"></i> Total Pesanan:</span>
-                            <span class="total-amount">Rp250.000</span>
+                    <div class="item-text">
+                        <h3 class="unit-name">Trail Honda CRF 150 - Adventure Pack</h3>
+                        <div class="meta-info">
+                            <span class="meta-item"><i data-lucide="calendar"></i> 09 Sep 2026</span>
+                            <span class="meta-item"><i data-lucide="clock"></i> 1 Hari Sewa</span>
+                            <span class="meta-item"><i data-lucide="user"></i> Tanpa Driver</span>
                         </div>
                     </div>
-                    <div class="action-buttons">
-                        <div class="status-note">Pesanan telah dinilai</div>
-                        <button class="btn-primary-shopee">Beli Lagi</button>
-                        <button class="btn-outline">Tampilkan Rincian Penilaian</button>
+                    <div class="item-pricing">
+                        <span class="price-label">Total Pembayaran</span>
+                        <span class="price-value">Rp250.000</span>
+                    </div>
+                </div>
+                <div class="card-actions">
+                    <p class="footnote">Pesanan Anda sedang dalam verifikasi admin.</p>
+                    <div class="button-group">
+                        <button class="btn-secondary-glass"><i data-lucide="file-text"></i> Rincian</button>
+                        <button class="btn-primary-gradient">Hubungi Admin</button>
                     </div>
                 </div>
             </div>
 
-            <!-- Order 2: Sedang Proses (Jeep) -->
-            <div class="order-card" data-status="sedang-proses">
-                <div class="order-card-header">
-                    <div class="store-info">
-                        <span class="store-badge">JEEP</span>
-                        <span class="store-name">Trans 19 Adventure</span>
-                        <button class="btn-chat"><i data-lucide="message-circle"></i> Chat</button>
+            <!-- Order Card 2 (Completed) -->
+            <div class="order-glass-card" data-status="completed">
+                <div class="card-header">
+                    <div class="header-main-info">
+                        <div class="category-tag jeep">JEEP BROMO</div>
+                        <span class="order-id">ID: #TR19-083042</span>
                     </div>
-                    <div class="order-status-container">
-                        <span class="order-status-text">Sedang Diproses</span>
-                    </div>
-                </div>
-                <div class="order-card-body">
-                    <img src="https://images.unsplash.com/photo-1533560205cf0-0e786b402927?q=80&w=200&auto=format&fit=crop" class="product-img" alt="Product">
-                    <div class="product-details">
-                        <div class="product-name">Paket Jeep Bromo Sunrise - All-In Private</div>
-                        <div class="product-variant">Varian: 1 Unit Jeep | Tanggal: 10/09/2026</div>
-                        <div class="product-qty">x1</div>
-                    </div>
-                    <div class="product-price-info">
-                        <div class="item-price">Rp850.000</div>
+                    <div class="status-badge completed">
+                        <span class="dot"></span>
+                        Selesai
                     </div>
                 </div>
-                <div class="order-card-footer">
-                    <div class="total-section">
-                        <div class="total-row-main">
-                            <span class="total-label">Total Pesanan:</span>
-                            <span class="total-amount">Rp850.000</span>
+                <div class="card-content">
+                    <div class="item-visual">
+                        <img src="https://images.unsplash.com/photo-1533560205cf0-0e786b402927?q=80&w=300&auto=format&fit=crop" alt="Jeep Bromo">
+                    </div>
+                    <div class="item-text">
+                        <h3 class="unit-name">Paket Jeep Bromo Sunrise - Private Tour</h3>
+                        <div class="meta-info">
+                            <span class="meta-item"><i data-lucide="calendar"></i> 30 Agt 2026</span>
+                            <span class="meta-item"><i data-lucide="map-pin"></i> Penjemputan Malkot</span>
                         </div>
                     </div>
-                    <div class="action-buttons">
-                        <button class="btn-primary-shopee">Hubungi Admin</button>
-                        <button class="btn-outline">Lihat Rincian Pesanan</button>
+                    <div class="item-pricing">
+                        <span class="price-label">Telah Dibayar</span>
+                        <span class="price-value">Rp850.000</span>
+                    </div>
+                </div>
+                <div class="card-actions">
+                    <p class="footnote">Terima kasih telah berpetualang bersama kami!</p>
+                    <div class="button-group">
+                        <button class="btn-secondary-glass">Beri Penilaian</button>
+                        <button class="btn-outline-white">Booking Lagi</button>
                     </div>
                 </div>
             </div>
 
-            <!-- Order 3: Belum Bayar (Trip) -->
-            <div class="order-card" data-status="belum-bayar">
-                <div class="order-card-header">
-                    <div class="store-info">
-                        <span class="store-badge">TRIP</span>
-                        <span class="store-name">Trans 19 Adventure</span>
-                        <button class="btn-chat"><i data-lucide="message-circle"></i> Chat</button>
+            <!-- Order Card 3 (Unpaid) -->
+            <div class="order-glass-card" data-status="unpaid">
+                <div class="card-header">
+                    <div class="header-main-info">
+                        <div class="category-tag trip">PAKET TRIP</div>
+                        <span class="order-id">ID: #TR19-091588</span>
                     </div>
-                    <div class="order-status-container">
-                        <span class="order-status-text">Belum Bayar</span>
-                    </div>
-                </div>
-                <div class="order-card-body">
-                    <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?q=80&w=200&auto=format&fit=crop" class="product-img" alt="Product">
-                    <div class="product-details">
-                        <div class="product-name">Trip Eksklusif Kawah Ijen - 2 Hari 1 Malam</div>
-                        <div class="product-variant">Varian: Paket Gold (Hotel Incl) | Peserta: 2 Orang</div>
-                        <div class="product-qty">x1</div>
-                    </div>
-                    <div class="product-price-info">
-                        <div class="item-price">Rp2.400.000</div>
+                    <div class="status-badge unpaid">
+                        <span class="dot pulse-red"></span>
+                        Menunggu Pembayaran
                     </div>
                 </div>
-                <div class="order-card-footer">
-                    <div class="total-section">
-                        <div class="total-row-main">
-                            <span class="total-label">Total Pesanan:</span>
-                            <span class="total-amount">Rp2.400.000</span>
+                <div class="card-content">
+                    <div class="item-visual">
+                        <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?q=80&w=300&auto=format&fit=crop" alt="Kawah Ijen">
+                    </div>
+                    <div class="item-text">
+                        <h3 class="unit-name">Eksplorasi Kawah Ijen - 2D1N Experience</h3>
+                        <div class="meta-info">
+                            <span class="meta-item"><i data-lucide="calendar"></i> 15 Sep 2026</span>
+                            <span class="meta-item"><i data-lucide="users"></i> 2 Peserta</span>
                         </div>
                     </div>
-                    <div class="action-buttons">
-                        <button class="btn-primary-shopee" style="background-color: #ee4d2d;">Bayar Sekarang</button>
-                        <button class="btn-outline">Ubah Metode Pembayaran</button>
-                        <button class="btn-outline">Batalkan Pesanan</button>
+                    <div class="item-pricing">
+                        <span class="price-label">Sisa Tagihan</span>
+                        <span class="price-value underline">Rp2.400.000</span>
                     </div>
                 </div>
-            </div>
-
-            <!-- Order 4: Dibatalkan (Trail) -->
-            <div class="order-card" data-status="dibatalkan">
-                <div class="order-card-header">
-                    <div class="store-info">
-                        <span class="store-badge" style="background-color: #999;">TRAIL</span>
-                        <span class="store-name">Trans 19 Adventure</span>
-                    </div>
-                    <div class="order-status-container">
-                        <span class="order-status-text" style="color: #999;">Dibatalkan</span>
-                    </div>
-                </div>
-                <div class="order-card-body" style="opacity: 0.7;">
-                    <img src="https://images.unsplash.com/photo-1444491741275-3747c53c99b4?q=80&w=200&auto=format&fit=crop" class="product-img" alt="Product">
-                    <div class="product-details">
-                        <div class="product-name">Trail Yamaha WR155 - Sewa 2 Hari</div>
-                        <div class="product-variant">Varian: Plus Helm & Goggle | Tanggal: 05/09/2026</div>
-                        <div class="product-qty">x1</div>
-                    </div>
-                    <div class="product-price-info">
-                        <div class="item-price" style="color: #999;">Rp600.000</div>
-                    </div>
-                </div>
-                <div class="order-card-footer">
-                    <div class="total-section">
-                        <div class="total-row-main">
-                            <span class="total-label">Total Pesanan:</span>
-                            <span class="total-amount" style="color: #999;">Rp600.000</span>
-                        </div>
-                    </div>
-                    <div class="action-buttons">
-                        <button class="btn-primary-shopee">Beli Lagi</button>
-                        <button class="btn-outline">Rincian Pembatalan</button>
+                <div class="card-actions warning">
+                    <p class="footnote warning-text"><i data-lucide="alert-circle" style="width:14px"></i> Selesaikan pembayaran sebelum hari H untuk mengamankan slot.</p>
+                    <div class="button-group">
+                        <button class="btn-danger-glass">Batalkan</button>
+                        <button class="btn-primary-gradient">Bayar Sekarang</button>
                     </div>
                 </div>
             </div>
         </div>
 
-        <!-- Empty State -->
-        <div id="emptyState" style="display: none; text-align: center; padding: 8rem 0; background: white;">
-            <img src="https://deo.shopeemobile.com/shopee/shopee-pcmall-live-sg/assets/5fafbb92339316b51437.png" alt="Empty" style="width: 100px; margin-bottom: 1rem;">
-            <p style="color: rgba(0,0,0,.8); font-size: 1.1rem;">Belum ada pesanan</p>
+        <!-- Empty State (Hidden) -->
+        <div class="empty-state-modern" style="display: none;">
+            <div class="empty-icon-box">
+                <i data-lucide="package-search"></i>
+            </div>
+            <h2>Belum ada riwayat booking</h2>
+            <p>Jelajahi unit kami dan mulai petualanganmu hari ini!</p>
+            <a href="/#products-section" class="btn-primary-gradient">Mulai Cari Unit</a>
         </div>
-
     </main>
 @endsection
 
 @section('styles')
     <style>
+        :root {
+            --glass-bg: rgba(255, 255, 255, 0.7);
+            --glass-border: rgba(255, 255, 255, 0.4);
+            --primary-gradient: linear-gradient(135deg, #FF8C00 0%, #F15A24 100%);
+            --dark-surface: #0e0e11;
+            --text-primary: #1a1a1a;
+            --text-secondary: #666;
+            --processing-color: #f1c40f;
+            --completed-color: #2ecc71;
+            --unpaid-color: #e74c3c;
+        }
+
         .history-main {
-            max-width: 1200px;
+            max-width: 1100px;
             margin: 0 auto;
-            padding-bottom: 5rem;
+            padding: 2rem 5% 6rem 5%;
         }
 
-        /* Booking Header Bar */
-        .booking-header-bar {
-            background: white;
-            margin-bottom: 2rem;
-            position: sticky;
-            top: 70px;
-            z-index: 40;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
-            border-radius: 8px;
-            overflow: hidden;
+        /* Header Styles */
+        .history-header {
+            margin-bottom: 3rem;
         }
 
-        .header-content-inner {
-            display: flex;
-            flex-direction: column;
-        }
-
-        .header-title-area {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            padding: 1.5rem 2rem;
-            background: #fbfbfb;
-            border-bottom: 1px solid #f0f0f0;
-        }
-
-        .header-title-area h1 {
-            font-size: 1.4rem;
-            font-weight: 800;
-            color: #1a1a1a;
-            margin: 0;
-        }
-
-        .header-icon {
-            width: 24px;
-            height: 24px;
-            color: #ee4d2d;
-        }
-
-        /* Search Bar */
-        .search-container {
-            background: #eaeaea;
-            padding: 0.7rem 1rem;
-            border-radius: 4px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            margin-bottom: 1.5rem;
-        }
-
-        .search-container input {
-            border: none;
-            background: transparent;
-            flex: 1;
-            outline: none;
-            font-size: 0.95rem;
-            color: #333;
-        }
-
-        /* Order List */
-        .order-list {
-            display: flex;
-            flex-direction: column;
-            gap: 1rem;
-        }
-
-        .order-card {
-            background: white;
-            border-radius: 2px;
-            box-shadow: 0 1px 1px 0 rgba(0,0,0,.05);
-            overflow: hidden;
-        }
-
-        .order-card-header {
-            padding: 0.8rem 1.5rem;
+        .header-glass {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 2.5rem;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            border-bottom: 1px solid rgba(0,0,0,.09);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.03);
         }
 
-        .store-info {
+        .header-title {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.5px;
+        }
+
+        .header-subtitle {
+            color: var(--text-secondary);
+            font-size: 1rem;
+        }
+
+        .search-box-premium {
+            background: white;
+            border: 1px solid #eee;
+            border-radius: 16px;
             display: flex;
             align-items: center;
-            gap: 10px;
-            font-weight: 500;
-            color: #1a1a1a;
+            padding: 0 1.2rem;
+            width: 350px;
+            height: 54px;
+            transition: all 0.3s ease;
         }
 
-        .store-badge {
-            background: #ee4d2d;
-            color: white;
-            font-size: 0.7rem;
-            padding: 1px 4px;
-            border-radius: 2px;
+        .search-box-premium:focus-within {
+            border-color: #FF8BA7;
+            box-shadow: 0 0 0 4px rgba(255, 139, 167, 0.1);
         }
 
-        .order-status-container {
-            display: flex;
-            align-items: center;
-            gap: 10px;
+        .search-box-premium i {
+            color: #999;
+            width: 20px;
+            margin-right: 12px;
         }
 
-        .order-status-text {
-            color: #ee4d2d;
-            font-size: 0.9rem;
-            text-transform: uppercase;
-            font-weight: 500;
-        }
-
-        .btn-chat {
-            display: flex;
-            align-items: center;
-            gap: 5px;
-            background: #ee4d2d;
-            color: white;
+        .search-box-premium input {
             border: none;
-            padding: 4px 10px;
-            border-radius: 2px;
-            font-size: 0.75rem;
-            cursor: pointer;
-            margin-left: 10px;
+            outline: none;
+            width: 100%;
+            font-size: 0.95rem;
+            color: var(--text-primary);
         }
 
-        .btn-chat i {
-            width: 14px;
-            height: 14px;
-        }
-
-        .order-card-body {
-            padding: 1rem 1.5rem;
+        /* Order Cards */
+        .order-list-container {
             display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .order-glass-card {
+            background: white;
+            border: 1px solid #f0f0f0;
+            border-radius: 24px;
+            overflow: hidden;
+            position: relative;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+        }
+
+        .order-glass-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.06);
+            border-color: #e0e0e0;
+        }
+
+        .card-header {
+            padding: 1.5rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #f5f5f5;
+        }
+
+        .header-main-info {
+            display: flex;
+            align-items: center;
             gap: 12px;
-            border-bottom: 1px solid rgba(0,0,0,.05);
-            cursor: pointer;
         }
 
-        .product-img {
-            width: 80px;
-            height: 80px;
+        .category-tag {
+            font-size: 0.7rem;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            letter-spacing: 0.5px;
+        }
+
+        .category-tag.trail { background: #E3F2FD; color: #1976D2; }
+        .category-tag.jeep { background: #FFF3E0; color: #F57C00; }
+        .category-tag.trip { background: #E0F2F1; color: #00796B; }
+
+        .order-id {
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.85rem;
+            color: #999;
+            font-weight: 600;
+        }
+
+        .status-badge {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            padding: 6px 14px;
+            border-radius: 50px;
+        }
+
+        .status-badge.processing { background: #FEF9E7; color: #D4AC0D; }
+        .status-badge.completed { background: #EBFAF2; color: #27AE60; }
+        .status-badge.unpaid { background: #FDEDEC; color: #C0392B; }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: currentColor;
+        }
+
+        .pulse { animation: pulseAnim 2s infinite; }
+        .pulse-red { animation: pulseRedAnim 2s infinite; }
+
+        @keyframes pulseAnim {
+            0% { box-shadow: 0 0 0 0 rgba(212, 172, 13, 0.4); }
+            70% { box-shadow: 0 0 0 10px rgba(212, 172, 13, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(212, 172, 13, 0); }
+        }
+
+        @keyframes pulseRedAnim {
+            0% { box-shadow: 0 0 0 0 rgba(192, 57, 43, 0.4); }
+            70% { box-shadow: 0 0 0 10px rgba(192, 57, 43, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(192, 57, 43, 0); }
+        }
+
+        .card-content {
+            padding: 2rem;
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .item-visual {
+            width: 140px;
+            height: 100px;
+            border-radius: 16px;
+            overflow: hidden;
+            flex-shrink: 0;
+            background: #fcfcfd;
+        }
+
+        .item-visual img {
+            width: 100%;
+            height: 100%;
             object-fit: cover;
-            border: 1px solid #efefef;
         }
 
-        .product-details {
+        .item-text {
             flex: 1;
         }
 
-        .product-name {
-            font-size: 1rem;
-            color: rgba(0,0,0,.87);
-            margin-bottom: 0.3rem;
-            display: -webkit-box;
-            -webkit-line-clamp: 2;
-            -webkit-box-orient: vertical;
-            overflow: hidden;
+        .unit-name {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 0.8rem;
         }
 
-        .product-variant {
-            color: rgba(0,0,0,.54);
+        .meta-info {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
             font-size: 0.85rem;
-            margin-bottom: 0.3rem;
+            color: var(--text-secondary);
         }
 
-        .return-policy {
-            display: inline-block;
-            border: 1px solid #ee4d2d;
-            color: #ee4d2d;
-            padding: 1px 4px;
-            font-size: 0.7rem;
-            border-radius: 2px;
-            margin-top: 5px;
+        .meta-item i {
+            width: 16px;
+            height: 16px;
+            color: #999;
         }
 
-        .product-qty {
-            color: rgba(0,0,0,.87);
-            font-size: 0.85rem;
-        }
-
-        .product-price-info {
+        .item-pricing {
             display: flex;
             flex-direction: column;
-            justify-content: center;
             align-items: flex-end;
+            min-width: 180px;
         }
 
-        .item-price {
-            color: #ee4d2d;
-            font-weight: 400;
+        .price-label {
+            font-size: 0.8rem;
+            color: #999;
+            margin-bottom: 4px;
         }
 
-        .order-card-footer {
-            padding: 1.5rem;
-            background: #fffefb;
+        .price-value {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: var(--text-primary);
         }
 
-        .total-section {
+        .price-value.underline {
+            color: #C0392B;
+        }
+
+        .card-actions {
+            padding: 1.2rem 2rem;
+            background: #fbfbfb;
             display: flex;
-            justify-content: flex-end;
+            justify-content: space-between;
             align-items: center;
-            gap: 10px;
-            margin-bottom: 1.5rem;
+            border-top: 1px solid #f0f0f0;
         }
 
-        .total-label {
-            font-size: 0.9rem;
-            color: rgba(0,0,0,.8);
+        .footnote {
+            font-size: 0.85rem;
+            color: #888;
         }
 
-        .total-amount {
-            color: #ee4d2d;
-            font-size: 1.5rem;
+        .warning-text {
+            color: #C0392B;
+            display: flex;
+            align-items: center;
+            gap: 6px;
             font-weight: 500;
         }
 
-        .status-note {
-            font-size: 0.85rem;
-            color: rgba(0,0,0,.54);
-            margin-right: auto;
-        }
-
-        .action-buttons {
+        .button-group {
             display: flex;
-            justify-content: flex-end;
-            gap: 10px;
+            gap: 12px;
         }
 
-        .btn-primary-shopee {
-            background-color: #ee4d2d;
+        /* Buttons */
+        .btn-primary-gradient {
+            background: var(--primary-gradient);
             color: white;
             border: none;
-            padding: 0.6rem 1.5rem;
-            border-radius: 2px;
-            cursor: pointer;
-            min-width: 150px;
+            padding: 10px 24px;
+            border-radius: 12px;
+            font-weight: 700;
             font-size: 0.9rem;
-        }
-
-        .btn-outline {
-            background-color: transparent;
-            border: 1px solid rgba(0,0,0,.09);
-            color: #555;
-            padding: 0.6rem 1.5rem;
-            border-radius: 2px;
             cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            box-shadow: 0 4px 15px rgba(241, 90, 36, 0.3);
+        }
+
+        .btn-primary-gradient:hover {
+            transform: scale(1.03);
+            box-shadow: 0 8px 25px rgba(241, 90, 36, 0.4);
+        }
+
+        .btn-secondary-glass {
+            background: rgba(0,0,0,0.04);
+            color: #333;
+            border: 1px solid rgba(0,0,0,0.05);
+            padding: 10px 20px;
+            border-radius: 12px;
+            font-weight: 600;
             font-size: 0.9rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s;
         }
 
-        .btn-outline:hover {
-            background-color: rgba(0,0,0,.02);
+        .btn-secondary-glass:hover {
+            background: rgba(0,0,0,0.08);
         }
 
-        @media (max-width: 768px) {
-            .order-tabs-container { top: 60px; }
-            .tab-item { min-width: 100px; padding: 1rem 0; font-size: 0.9rem; }
-            .order-card-body { flex-direction: column; }
-            .product-img { width: 100%; height: 200px; }
-            .product-price-info { align-items: flex-start; margin-top: 10px; }
-            .action-buttons { flex-direction: column; }
-            .btn-primary-shopee, .btn-outline { width: 100%; }
+        .btn-outline-white {
+            background: transparent;
+            color: #333;
+            border: 1px solid #ddd;
+            padding: 10px 24px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-outline-white:hover {
+            border-color: #333;
+            background: rgba(0,0,0,0.02);
+        }
+
+        .btn-danger-glass {
+            background: transparent;
+            color: #C0392B;
+            border: 1px solid #FFEBEE;
+            padding: 10px 20px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-danger-glass:hover {
+            background: #FFF5F5;
+            border-color: #C0392B;
+        }
+
+        /* Mobile Adjustments */
+        @media (max-width: 850px) {
+            .header-glass {
+                flex-direction: column;
+                text-align: center;
+                gap: 1.5rem;
+            }
+            .search-box-premium {
+                width: 100%;
+            }
+            .card-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            .item-pricing {
+                align-items: center;
+            }
+            .card-actions {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            .footnote {
+                text-align: center;
+            }
+            .button-group {
+                width: 100%;
+            }
+            .button-group button {
+                flex: 1;
+            }
         }
     </style>
 @endsection
 
 @section('scripts')
     <script>
-        // Tab filtering removed as requested
+        document.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+            
+            // Basic search functionality
+            const searchInput = document.getElementById('historySearch');
+            const cards = document.querySelectorAll('.order-glass-card');
+            
+            searchInput.addEventListener('input', (e) => {
+                const term = e.target.value.toLowerCase();
+                cards.forEach(card => {
+                    const text = card.textContent.toLowerCase();
+                    if (text.includes(term)) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
     </script>
 @endsection
