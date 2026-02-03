@@ -1,341 +1,901 @@
 @extends('layouts.app')
 
-@section('title', 'Konfirmasi Pemesanan')
+@section('title', 'Pemesanan - Trans19 Adventure')
 
 @section('content')
-    <main class="checkout-wrapper">
-        <div class="checkout-grid">
-            <!-- Left side: Order Summary Card -->
-            <div class="order-summary-card">
-                <h2 class="card-title">Ringkasan Pesanan</h2>
-                <div class="product-preview">
-                    <img src="{{ $product['image'] }}" alt="{{ $product['name'] }}" class="preview-img">
-                    <div class="preview-info">
-                        <h3>{{ $product['name'] }}</h3>
-                        <span class="category-badge">{{ strtoupper($product['category']) }}</span>
-                    </div>
-                </div>
+<main class="booking-page">
+    <div class="container">
+        {{-- Breadcrumbs - Moved outside main layout for left alignment and 'unboxed' look --}}
+        <nav class="booking-breadcrumbs-new">
+            <a href="/">Home</a>
+            <i data-lucide="chevron-right"></i>
+            <a href="/unit-rental" class="breadcrumb-item-orange">Unit Rental</a>
+            <i data-lucide="chevron-right"></i>
+            <a href="#" class="breadcrumb-item-orange">{{ $product['name'] ?? 'CRF 150L' }}</a>
+            <i data-lucide="chevron-right"></i>
+            <span>Pemesanan</span>
+        </nav>
 
-                <div class="billing-details">
-                    <div class="billing-row">
-                        <span>Tipe Jadwal</span>
-                        <span class="value">{{ ucfirst($type) }}</span>
+        {{-- Page Header --}}
+        <header class="booking-header">
+            <h1 class="page-title">Pemesanan</h1>
+            <p class="page-subtitle">Lengkapi data pemesanan Anda untuk melanjutkan</p>
+        </header>
+
+        <div class="booking-layout-grid">
+            {{-- TOP ROW: Item Pesanan (Left) | Data Pemesanan (Right) --}}
+            <div class="col-left">
+                <section class="booking-box">
+                    <h2 class="box-title">Item Pesanan</h2>
+                    <div class="order-items-list">
+                        {{-- Repeating the item to match image style (usually dynamic) --}}
+                        <div class="order-item-card">
+                            <div class="item-img-box">
+                                <img src="{{ $product['image'] ?? asset('images/crf-150.jpg') }}" alt="{{ $product['name'] }}">
+                            </div>
+                            <div class="item-details">
+                                <h3 class="item-name">{{ $product['name'] ?? 'CRF 150L' }}</h3>
+                                <ul class="item-specs">
+                                    <li><i data-lucide="check" class="check-icon"></i> Manual</li>
+                                    <li><i data-lucide="check" class="check-icon"></i> Include Helm</li>
+                                    <li><i data-lucide="check" class="check-icon"></i> Durasi 24 Jam</li>
+                                </ul>
+                                <div class="item-price-row">
+                                    <span class="price-val">Rp{{ number_format($price ?? 150000, 0, ',', '.') }}</span>
+                                    <a href="#" class="btn-remove">Hapus</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        {{-- Second item if multiple --}}
+                        <div class="order-item-card">
+                            <div class="item-img-box">
+                                <img src="{{ $product['image'] ?? asset('images/crf-150.jpg') }}" alt="{{ $product['name'] }}">
+                            </div>
+                            <div class="item-details">
+                                <h3 class="item-name">{{ $product['name'] ?? 'CRF 150L' }}</h3>
+                                <ul class="item-specs">
+                                    <li><i data-lucide="check" class="check-icon"></i> Manual</li>
+                                    <li><i data-lucide="check" class="check-icon"></i> Include Helm</li>
+                                    <li><i data-lucide="check" class="check-icon"></i> Durasi 24 Jam</li>
+                                </ul>
+                                <div class="item-price-row">
+                                    <span class="price-val">Rp{{ number_format($price ?? 150000, 0, ',', '.') }}</span>
+                                    <a href="#" class="btn-remove">Hapus</a>
+                                </div>
+                            </div>
+                        </div>
                     </div>
-                    <div class="billing-row">
-                        <span>Harga Sewa</span>
-                        <span class="value">Rp{{ number_format($price, 0, ',', '.') }}</span>
-                    </div>
-                    <div class="billing-row">
-                        <span>Biaya Layanan</span>
-                        <span class="value">Rp0</span>
-                    </div>
-                    <div class="divider"></div>
-                    <div class="billing-row total">
-                        <span>Total Bayar</span>
-                        <span class="total-value">Rp{{ number_format($price, 0, ',', '.') }}</span>
-                    </div>
-                </div>
+                </section>
             </div>
 
-            <!-- Right side: Customer Data Form -->
-            <div class="form-card">
-                <h2 class="card-title">Data Diri Pemesan</h2>
-                <p class="card-subtitle">Silakan isi data diri Anda untuk melanjutkan proses pemesanan.</p>
+            <div class="col-right">
+                <section class="booking-box">
+                    <h2 class="box-title">Lengkapi Data Pemesanan</h2>
+                    <form action="/history" method="GET" class="booking-form">
+                        <div class="form-row">
+                            <label>Masukkan Nama Lengkap</label>
+                            <div class="input-icon-group">
+                                <i data-lucide="user"></i>
+                                <input type="text" placeholder="Masukkan Nama Sesuai KTP" required>
+                            </div>
+                        </div>
 
-                <form action="/history" method="GET" class="checkout-form">
-                    <div class="form-group">
-                        <div class="input-wrapper">
-                            <i data-lucide="user"></i>
-                            <input type="text" id="name" name="name" placeholder="Masukkan nama sesuai KTP" required>
+                        <div class="form-row">
+                            <label>Nomor Identitas (KTP/SIM)</label>
+                            <div class="input-icon-group">
+                                <i data-lucide="credit-card"></i>
+                                <input type="text" placeholder="Masukkan Nomor KTP/SIM" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <label>Nomor HP / WhatsApp</label>
+                            <div class="input-icon-group">
+                                <i data-lucide="phone"></i>
+                                <input type="tel" placeholder="Contoh: 081234567890" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <label>Email</label>
+                            <div class="input-icon-group">
+                                <i data-lucide="mail"></i>
+                                <input type="email" placeholder="Email@example.com" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <label>Alamat Lengkap</label>
+                            <div class="input-icon-group">
+                                <i data-lucide="map-pin"></i>
+                                <input type="text" placeholder="Masukkan Alamat Lengkap Pengiriman/Jemput" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row-grid">
+                            <div class="form-row">
+                                <label>Tanggal Sewa</label>
+                                <div class="input-icon-group">
+                                    <i data-lucide="calendar"></i>
+                                    <input type="date" value="{{ date('Y-m-d') }}">
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <label>Tanggal Selesai Sewa</label>
+                                <div class="input-icon-group">
+                                    <i data-lucide="calendar"></i>
+                                    <input type="date" value="{{ date('Y-m-d', strtotime('+1 day')) }}">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <label>Metode Pengambilan</label>
+                            <div class="radio-group-new">
+                                <label class="radio-box-new">
+                                    <input type="radio" name="pickup" value="garasi" checked>
+                                    <div class="radio-content">
+                                        <span class="dot"></span>
+                                        <div class="txt">
+                                            <strong>Ambil di Garasi</strong>
+                                        </div>
+                                    </div>
+                                </label>
+                                <label class="radio-box-new active">
+                                    <input type="radio" name="pickup" value="lokasi">
+                                    <div class="radio-content">
+                                        <span class="dot"></span>
+                                        <div class="txt">
+                                            <strong>Diantar ke Lokasi</strong>
+                                            <small>+ Biaya antar</small>
+                                        </div>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <label>Catatan Tambahan</label>
+                            <textarea rows="5" placeholder=""></textarea>
+                        </div>
+                    </form>
+                </section>
+            </div>
+
+            {{-- BOTTOM ROW: Metode Pembayaran (Left) | Ringkasan Harga (Right) --}}
+            <div class="col-left">
+                <section class="booking-box">
+                    <h2 class="box-title">Metode Pembayaran</h2>
+                    <div class="payment-accordion">
+                        {{-- Transfer Bank --}}
+                        <div class="accordion-item">
+                            <div class="acc-header">
+                                <div class="acc-title">
+                                    <i data-lucide="landmark"></i>
+                                    <span>Transfer Bank</span>
+                                </div>
+                                <div class="acc-radio">
+                                    <span class="radio-inner empty"></span>
+                                    <i data-lucide="chevron-down"></i>
+                                </div>
+                            </div>
+                            <div class="acc-content">
+                                <div class="sub-option">
+                                    <span>Bank Mandiri</span>
+                                </div>
+                                <div class="sub-option">
+                                    <span>Bank BRI</span>
+                                </div>
+                                <div class="sub-option">
+                                    <span>Bank BCA</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        {{-- E-Wallet --}}
+                        <div class="accordion-item">
+                            <div class="acc-header">
+                                <div class="acc-title">
+                                    <i data-lucide="wallet"></i>
+                                    <span>E-Wallet</span>
+                                </div>
+                                <div class="acc-radio">
+                                    <span class="radio-inner empty"></span>
+                                    <i data-lucide="chevron-down"></i>
+                                </div>
+                            </div>
+                            <div class="acc-content">
+                                <div class="sub-option">OVO</div>
+                                <div class="sub-option">GoPay</div>
+                                <div class="sub-option">Dana</div>
+                            </div>
+                        </div>
+
+                        {{-- Cash --}}
+                        <div class="accordion-item">
+                            <div class="acc-header no-chevron">
+                                <div class="acc-title">
+                                    <i data-lucide="banknote"></i>
+                                    <div class="acc-text-info">
+                                        <span>Bayar di Tempat</span>
+                                        <small>Cash saat pengambilan unit</small>
+                                    </div>
+                                </div>
+                                <div class="acc-radio">
+                                    <span class="radio-inner empty"></span>
+                                </div>
+                            </div>
                         </div>
                     </div>
+                </section>
+            </div>
 
-                    <div class="form-group">
-                        <label for="phone">Nomor HP/WhatsApp</label>
-                        <div class="input-wrapper">
-                            <i data-lucide="phone"></i>
-                            <input type="tel" id="phone" name="phone" placeholder="Contoh: 081234567890" required>
+            <div class="col-right">
+                <section class="booking-box">
+                    <h2 class="box-title">Ringkasan Harga</h2>
+                    <div class="price-summary-box">
+                        <div class="summary-row">
+                            <span>Harga Sewa (2 unit)</span>
+                            <span>300.000</span>
                         </div>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="address">Alamat Lengkap</label>
-                        <div class="input-wrapper textarea-wrapper">
-                            <i data-lucide="map-pin"></i>
-                            <textarea id="address" name="address" placeholder="Masukkan alamat lengkap pengiriman/jemput" rows="4" required></textarea>
+                        <div class="summary-row">
+                            <span>Biaya Antar</span>
+                            <span>50.000</span>
                         </div>
+                        <div class="summary-total-row">
+                            <div class="total-label">
+                                <h3>Total Harga</h3>
+                                <p class="secure-txt">
+                                    <i data-lucide="shield-check"></i>
+                                    Data Anda aman dan tidak akan disebarluaskan
+                                </p>
+                            </div>
+                            <div class="total-val">
+                                <span>Rp350.000</span>
+                            </div>
+                        </div>
+                        <button class="btn-pay-now">Lanjut Pembayaran</button>
                     </div>
-
-                    <div class="form-footer">
-                        <p class="privacy-note">
-                            <i data-lucide="shield-check"></i>
-                            Data Anda aman dan tidak akan disebarluaskan.
-                        </p>
-                        <button type="submit" class="submit-booking-btn">
-                            KONFIRMASI PEMESANAN
-                        </button>
-                    </div>
-                </form>
+                </section>
             </div>
         </div>
-    </main>
+    </div>
+</main>
 @endsection
 
 @section('styles')
-    <style>
-        .checkout-wrapper {
-            padding: 2rem 0 6rem 0;
-            max-width: 1200px;
-            margin: 0 auto;
-        }
+<style>
+    .booking-page {
+        background-color: #0A0A0A;
+        color: #fff;
+        padding-bottom: 80px;
+        font-family: 'Poppins', sans-serif;
+    }
 
-        .checkout-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 0;
-            align-items: flex-start;
-            border-left: none;
-            position: relative;
-        }
+    .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+    }
 
-        .checkout-grid::after {
-            content: '';
-            position: absolute;
-            left: 50%;
-            top: 2rem;
-            bottom: 2rem;
-            width: 2px;
-            background-color: #d1d1d1;
-        }
+    /* Breadcrumbs - Left Aligned and Unboxed */
+    .booking-breadcrumbs-new {
+        padding: 40px 0 20px 0;
+        margin-bottom: 20px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 1rem;
+        text-align: left;
+        background: transparent !important;
+        position: relative !important;
+        top: auto !important;
+        z-index: 10 !important;
+        box-shadow: none !important;
+        width: 100%;
+        justify-content: flex-start !important;
+    }
 
-        /* Order Summary Card */
-        .order-summary-card {
-            background: white;
-            border-radius: 24px;
-            padding: 2.5rem;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
-            position: sticky;
-            top: 100px;
-        }
+    .booking-breadcrumbs-new a {
+        color: #fff;
+        text-decoration: none;
+        font-weight: 700;
+        transition: 0.3s;
+    }
 
-        .card-title {
-            font-size: 1.8rem;
-            font-weight: 700;
-            color: #000;
-            margin-bottom: 2rem;
-            letter-spacing: -0.5px;
-        }
+    .booking-breadcrumbs-new i {
+        width: 14px;
+        height: 14px;
+        color: #fff;
+        stroke-width: 3px;
+        opacity: 0.8;
+    }
 
-        .product-preview {
-            display: flex;
-            gap: 1.5rem;
-            margin-bottom: 2.5rem;
-            padding-bottom: 2rem;
-            border-bottom: 1px solid #f0f0f0;
-        }
+    .booking-breadcrumbs-new .breadcrumb-item-orange {
+        color: #FF7E3D;
+        font-weight: 700;
+    }
 
-        .preview-img {
-            width: 100px;
-            height: 100px;
-            border-radius: 16px;
-            object-fit: cover;
-            background: #f5f5f5;
-        }
+    .booking-breadcrumbs-new span {
+        color: #FF7E3D;
+        font-weight: 700;
+    }
 
-        .preview-info h3 {
-            font-size: 1.4rem;
-            font-weight: 700;
-            margin-bottom: 0.5rem;
-            color: #000;
-            text-transform: uppercase;
-        }
+    .booking-breadcrumbs-new a:hover {
+        color: #FF7E3D;
+    }
 
-        .category-badge {
-            display: inline-block;
-            background: #d1d1d1;
-            color: #333;
-            padding: 4px 16px;
-            border-radius: 99px;
-            font-size: 0.75rem;
-            font-weight: 700;
-        }
+    /* Header */
+    .booking-header {
+        margin-bottom: 40px;
+    }
 
-        .billing-details {
-            display: flex;
-            flex-direction: column;
-            gap: 1.2rem;
-        }
+    .page-title {
+        font-size: 3rem;
+        font-weight: 800;
+        margin-bottom: 5px;
+    }
 
-        .billing-row {
-            display: flex;
-            justify-content: space-between;
-            color: #666;
-            font-size: 0.95rem;
-        }
+    .page-subtitle {
+        color: #888;
+        font-size: 1.1rem;
+    }
 
-        .billing-row .value {
-            color: #1a1a1a;
-            font-weight: 600;
-        }
+    /* Layout */
+    .booking-layout-grid {
+        display: grid;
+        grid-template-columns: 1fr 1.2fr;
+        gap: 25px;
+    }
 
-        .divider {
-            height: 1px;
-            background: #eee;
-            margin: 1rem 0;
-        }
+    .col-left, .col-right {
+        display: flex;
+        flex-direction: column;
+        gap: 25px;
+    }
 
-        .billing-row.total {
-            margin-top: 1rem;
-            color: #000;
-            font-weight: 800;
-            font-size: 2rem;
-        }
+    /* Box Container */
+    .booking-box {
+        background: #111;
+        border: 1px solid #222;
+        border-radius: 20px;
+        padding: 30px;
+    }
 
-        .total-value {
-            color: #000;
-            font-size: 2.2rem;
-        }
+    .box-title {
+        font-size: 1.4rem;
+        font-weight: 700;
+        margin-bottom: 25px;
+    }
 
-        /* Form Card */
-        .form-card {
-            background: white;
-            border-radius: 24px;
-            padding: 3rem;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
-        }
+    /* Item Card */
+    .order-item-card {
+        background: #1a1a1b;
+        border: 1px solid #333;
+        border-radius: 15px;
+        padding: 20px;
+        display: flex;
+        gap: 20px;
+        margin-bottom: 15px;
+    }
 
-        .card-subtitle {
-            font-size: 0.9rem;
-            color: #999;
-            margin-top: -1.5rem;
-            margin-bottom: 4rem;
-        }
+    .item-img-box {
+        width: 130px;
+        height: 110px;
+        border-radius: 12px;
+        overflow: hidden;
+    }
 
-        .checkout-form {
-            display: flex;
-            flex-direction: column;
-            gap: 2rem;
-        }
+    .item-img-box img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
 
-        .form-group {
-            display: flex;
-            flex-direction: column;
-            gap: 0.8rem;
-        }
+    .item-details {
+        flex: 1;
+    }
 
-        .form-group label {
-            font-weight: 700;
-            font-size: 1.1rem;
-            color: #0A424D;
-            margin-bottom: 0.5rem;
-        }
+    .item-name {
+        font-size: 1.4rem;
+        font-weight: 800;
+        margin-bottom: 10px;
+    }
 
-        .input-wrapper {
-            position: relative;
-            display: flex;
-            align-items: center;
-        }
+    .item-specs {
+        list-style: none;
+        padding: 0;
+        margin-bottom: 15px;
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+    }
 
-        .input-wrapper i {
-            position: absolute;
-            left: -3rem;
-            width: 28px;
-            height: 28px;
-            color: #000;
-        }
+    .item-specs li {
+        font-size: 0.85rem;
+        color: #aaa;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
 
-        .input-wrapper input, 
-        .input-wrapper textarea {
-            width: 100%;
-            padding: 1.2rem 2rem;
-            background: #E8EDEF;
-            border: none;
-            border-radius: 20px;
-            font-family: inherit;
-            font-size: 1rem;
-            outline: none;
-            color: #666;
-        }
+    .check-icon { width: 14px; height: 14px; color: #FF7E3D; }
 
-        .input-wrapper textarea {
-            padding-top: 1.5rem;
-            border-radius: 25px;
-            height: 120px;
-            resize: none;
-        }
+    .item-price-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
 
-        .textarea-wrapper i {
-            top: 1.2rem;
-        }
+    .price-val {
+        font-size: 1.6rem;
+        font-weight: 800;
+    }
 
-        .input-wrapper input:focus,
-        .input-wrapper textarea:focus {
-            background: white;
-            border-color: #5840d4;
-            box-shadow: 0 0 15px rgba(88, 64, 212, 0.1);
-        }
+    .btn-remove {
+        color: #FF7E3D;
+        text-decoration: none;
+        font-size: 0.9rem;
+        font-weight: 600;
+        border-bottom: 1px solid #FF7E3D;
+    }
 
-        .input-wrapper input:focus + i,
-        .input-wrapper textarea:focus + i {
-            color: #5840d4;
-        }
+    /* Form Styles */
+    .booking-form {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
 
-        .form-footer {
-            margin-top: 2rem;
-            display: flex;
-            flex-direction: column;
-            gap: 1.5rem;
-        }
+    .form-row {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
 
-        .privacy-note {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            font-size: 0.85rem;
-            color: #7f8c8d;
-        }
+    .form-row label {
+        font-size: 0.85rem;
+        color: #888;
+        font-weight: 500;
+    }
 
-        .privacy-note i {
-            width: 16px;
-            color: #27ae60;
-        }
+    .input-icon-group {
+        position: relative;
+        display: flex;
+        align-items: center;
+    }
 
-        .submit-booking-btn {
-            background: #0A424D;
-            color: white;
-            border: none;
-            padding: 1.5rem;
-            border-radius: 16px;
-            font-size: 1.1rem;
-            font-weight: 700;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 12px;
-            transition: 0.3s ease;
-            width: 100%;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
+    .input-icon-group i {
+        position: absolute;
+        left: 20px;
+        width: 20px;
+        height: 20px;
+        color: #666;
+    }
 
-        .submit-booking-btn:hover {
-            filter: brightness(1.2);
-            transform: translateY(-2px);
-        }
+    .input-icon-group input {
+        width: 100%;
+        background: #1a1a1b;
+        border: 1px solid #333;
+        border-radius: 12px;
+        padding: 15px 15px 15px 55px;
+        color: #fff;
+        font-family: inherit;
+        outline: none;
+        transition: 0.3s;
+    }
 
-        .submit-booking-btn i {
-            display: none;
-        }
+    .input-icon-group input:focus {
+        border-color: #FF7E3D;
+    }
 
-        @media (max-width: 992px) {
-            .checkout-grid::after { display: none; }
-            .checkout-grid {
-                grid-template-columns: 1fr;
-            }
-            .order-summary-card { padding: 1.5rem; }
-            .form-card { padding: 1.5rem; }
-            .input-wrapper i { display: none; }
-        }
-    </style>
+    .form-row-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+    }
+
+    .radio-group-new {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 15px;
+    }
+
+    .radio-box-new {
+        background: #1a1a1b;
+        border: 1px solid #333;
+        border-radius: 12px;
+        padding: 15px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .radio-box-new.active {
+        border-color: #FF7E3D;
+        background: rgba(255, 126, 61, 0.05);
+    }
+
+    .radio-box-new input { display: none; }
+
+    .radio-content {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .dot {
+        width: 20px;
+        height: 20px;
+        border: 2px solid #555;
+        border-radius: 50%;
+        position: relative;
+    }
+
+    .radio-box-new.active .dot {
+        border-color: #FF7E3D;
+    }
+
+    .radio-box-new.active .dot::after {
+        content: '';
+        position: absolute;
+        inset: 4px;
+        background: #FF7E3D;
+        border-radius: 50%;
+    }
+
+    .txt strong { display: block; font-size: 0.95rem; }
+    .txt small { display: block; font-size: 0.75rem; color: #666; }
+
+    textarea {
+        background: #1a1a1b;
+        border: 1px solid #333;
+        border-radius: 12px;
+        padding: 15px;
+        color: #fff;
+        font-family: inherit;
+        outline: none;
+        resize: none;
+    }
+
+    /* Payment Accordion */
+    .payment-accordion {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .accordion-item {
+        border: 1px solid #333;
+        border-radius: 12px;
+        overflow: hidden;
+    }
+
+    .acc-header {
+        background: #1a1a1b;
+        padding: 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        cursor: pointer;
+    }
+
+    .acc-title {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        font-weight: 700;
+        font-size: 1rem;
+    }
+
+    .acc-title i { width: 22px; height: 22px; color: #888; }
+
+    .acc-radio {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .radio-inner {
+        width: 18px;
+        height: 18px;
+        border: 2px solid #FF7E3D;
+        border-radius: 50%;
+        position: relative;
+    }
+
+    .radio-inner::after {
+        content: '';
+        position: absolute;
+        inset: 3px;
+        background: #FF7E3D;
+        border-radius: 50%;
+    }
+
+    .radio-inner.empty { border-color: #555; }
+    .radio-inner.empty::after { display: none; }
+
+    .acc-content {
+        display: none;
+        padding: 10px 20px 20px 20px;
+        background: #1a1a1b;
+    }
+
+    .acc-content.show { display: block; }
+
+    .sub-option {
+        padding: 15px 0;
+        border-top: 1px solid #222;
+        color: #888;
+        font-size: 0.95rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .sub-option:hover {
+        color: #fff;
+    }
+
+    .sub-option.selected { color: #fff; font-weight: 600; }
+    .check-ok { width: 18px; height: 18px; color: #fff; }
+
+    .acc-text-info { display: flex; flex-direction: column; }
+    .acc-text-info small { font-size: 0.8rem; font-weight: 400; color: #666; }
+
+    /* Price Summary */
+    .price-summary-box {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .summary-row {
+        display: flex;
+        justify-content: space-between;
+        color: #888;
+        font-size: 1rem;
+    }
+
+    .summary-total-row {
+        margin-top: 20px;
+        padding-top: 20px;
+        border-top: 1px solid #222;
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+    }
+
+    .total-label h3 { font-size: 1.8rem; font-weight: 800; margin-bottom: 5px; }
+
+    .secure-txt {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 0.75rem;
+        color: #666;
+    }
+
+    .secure-txt i { width: 14px; height: 14px; color: #10B981; }
+
+    .total-val {
+        font-size: 2.2rem;
+        font-weight: 900;
+    }
+
+    .btn-pay-now {
+        margin-top: 30px;
+        background: #004D54; /* Dark Teal from image */
+        color: #fff;
+        border: none;
+        padding: 20px;
+        border-radius: 12px;
+        font-size: 1.2rem;
+        font-weight: 800;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .btn-pay-now:hover {
+        background: #006D76;
+    }
+
+    @media (max-width: 1024px) {
+        .booking-layout-grid { grid-template-columns: 1fr; }
+        .page-title { font-size: 2.5rem; }
+    }
+
+    @media (max-width: 768px) {
+        .form-row-grid, .radio-group-new { grid-template-columns: 1fr; }
+        .summary-total-row { flex-direction: column; gap: 10px; }
+        .total-val { font-size: 1.8rem; }
+    }
+</style>
 @endsection
+
+@section('scripts')
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        // --- Pickup Method Selection ---
+        const pickupOptions = document.querySelectorAll('.radio-box-new');
+        pickupOptions.forEach(opt => {
+            opt.addEventListener('click', function() {
+                pickupOptions.forEach(o => o.classList.remove('active'));
+                this.classList.add('active');
+                const radio = this.querySelector('input[type="radio"]');
+                if (radio) radio.checked = true;
+                
+                updateTotal();
+            });
+        });
+
+        // --- Payment Accordion Toggle ---
+        const accordionHeaders = document.querySelectorAll('.acc-header');
+        accordionHeaders.forEach(header => {
+            header.addEventListener('click', function() {
+                const item = this.parentElement;
+                
+                if (this.classList.contains('no-chevron')) {
+                    document.querySelectorAll('.accordion-item').forEach(i => i.classList.remove('active'));
+                    item.classList.add('active');
+                    updatePaymentIcons(item);
+                    return;
+                }
+
+                const isActive = item.classList.contains('active');
+                
+                document.querySelectorAll('.accordion-item').forEach(i => {
+                    i.classList.remove('active');
+                    const content = i.querySelector('.acc-content');
+                    if (content) content.classList.remove('show');
+                });
+
+                if (!isActive) {
+                    item.classList.add('active');
+                    const content = item.querySelector('.acc-content');
+                    if (content) content.classList.add('show');
+                }
+            });
+        });
+
+        // --- Sub-payment Option Selection ---
+        const subOptions = document.querySelectorAll('.sub-option');
+        subOptions.forEach(opt => {
+            opt.addEventListener('click', function(e) {
+                e.stopPropagation();
+                
+                const parent = this.closest('.acc-content');
+                parent.querySelectorAll('.sub-option').forEach(o => {
+                    o.classList.remove('selected');
+                    const check = o.querySelector('.check-ok');
+                    if (check) check.remove();
+                });
+
+                this.classList.add('selected');
+                const checkIcon = document.createElement('i');
+                checkIcon.setAttribute('data-lucide', 'check');
+                checkIcon.classList.add('check-ok');
+                this.appendChild(checkIcon);
+                lucide.createIcons();
+
+                const accItem = this.closest('.accordion-item');
+                document.querySelectorAll('.accordion-item').forEach(i => i.classList.remove('active'));
+                accItem.classList.add('active');
+                updatePaymentIcons(accItem);
+            });
+        });
+
+        function updatePaymentIcons(activeItem) {
+            document.querySelectorAll('.accordion-item').forEach(item => {
+                const radio = item.querySelector('.radio-inner');
+                if (radio) {
+                    if (item === activeItem) {
+                        radio.classList.remove('empty');
+                    } else {
+                        radio.classList.add('empty');
+                    }
+                }
+            });
+        }
+
+        // --- Remove Item Logic ---
+        const removeButtons = document.querySelectorAll('.btn-remove');
+        removeButtons.forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                e.preventDefault();
+                const card = this.closest('.order-item-card');
+                if (confirm('Apakah Anda yakin ingin menghapus item ini dari pesanan?')) {
+                    card.style.opacity = '0';
+                    card.style.transform = 'scale(0.9)';
+                    setTimeout(() => {
+                        card.remove();
+                        updateTotal();
+                        checkEmptyCart();
+                    }, 300);
+                }
+            });
+        });
+
+        function updateTotal() {
+            const items = document.querySelectorAll('.order-item-card');
+            const unitPrice = 150000;
+            const subtotal = items.length * unitPrice;
+            
+            const isDeliverySelected = document.querySelector('input[name="pickup"]:checked')?.value === 'lokasi';
+            const deliveryFee = isDeliverySelected ? 50000 : 0;
+            
+            const total = subtotal + deliveryFee;
+
+            const priceLabel = document.querySelector('.summary-row:nth-child(1) span:first-child');
+            if (priceLabel) priceLabel.textContent = `Harga Sewa (${items.length} unit)`;
+
+            const priceVal = document.querySelector('.summary-row:nth-child(1) span:last-child');
+            if (priceVal) priceVal.textContent = subtotal.toLocaleString('id-ID');
+
+            const deliveryVal = document.querySelector('.summary-row:nth-child(2) span:last-child');
+            if (deliveryVal) deliveryVal.textContent = deliveryFee.toLocaleString('id-ID');
+
+            const totalVal = document.querySelector('.total-val span');
+            if (totalVal) totalVal.textContent = 'Rp' + total.toLocaleString('id-ID');
+        }
+
+        function checkEmptyCart() {
+            const items = document.querySelectorAll('.order-item-card');
+            if (items.length === 0) {
+                const list = document.querySelector('.order-items-list');
+                list.innerHTML = '<div style="padding: 40px; text-align: center; color: #666;">Pesanan kosong. Kembali ke <a href="/unit-rental" style="color: #FF7E3D; text-decoration: none; font-weight: 600;">Unit Rental</a></div>';
+            }
+        }
+
+        // --- Form Submission Simulation ---
+        const payBtn = document.querySelector('.btn-pay-now');
+        if (payBtn) {
+            payBtn.addEventListener('click', () => {
+                const nameInput = document.querySelector('input[placeholder="Masukkan Nama Sesuai KTP"]');
+                const phoneInput = document.querySelector('input[placeholder="Contoh: 081234567890"]');
+                const name = nameInput ? nameInput.value : '';
+                const phone = phoneInput ? phoneInput.value : '';
+                const paymentSelected = document.querySelector('.accordion-item.active');
+                
+                if (!name || !phone) {
+                    alert('Mohon lengkapi Data Pemesanan terlebih dahulu.');
+                    return;
+                }
+
+                if (!paymentSelected) {
+                    alert('Silakan pilih Metode Pembayaran terlebih dahulu.');
+                    return;
+                }
+
+                payBtn.innerHTML = '<i class="loading-spin"></i> Memproses...';
+                payBtn.style.opacity = '0.7';
+                payBtn.disabled = true;
+                
+                setTimeout(() => {
+                    window.location.href = '/history?status=success';
+                }, 1500);
+            });
+        }
+    });
+</script>
+
+<style>
+    @keyframes spin {
+        to { transform: rotate(360deg); }
+    }
+    .loading-spin {
+        display: inline-block;
+        width: 20px;
+        height: 20px;
+        border: 3px solid rgba(255,255,255,0.3);
+        border-radius: 50%;
+        border-top-color: #fff;
+        animation: spin 1s linear infinite;
+        vertical-align: middle;
+        margin-right: 10px;
+    }
+</style>
+@endsection
+

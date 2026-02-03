@@ -68,7 +68,7 @@
         }
 
         /* Navbar */
-        nav {
+        .navbar-main {
             position: sticky;
             top: 0;
             z-index: 9999;
@@ -187,26 +187,44 @@
         }
 
         .dropdown-item {
-            padding: 0.8rem 1rem;
+            padding: 1rem 1.2rem;
             text-decoration: none;
             color: #1a1a1a;
-            font-weight: 500;
-            font-size: 0.9rem;
-            border-radius: 8px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            border-radius: 12px;
             transition: var(--transition);
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 15px;
         }
 
-        .dropdown-item:hover {
-            background-color: #f3f0ff;
-            color: #5840d4;
+        .dropdown-item i {
+            width: 24px;
+            height: 24px;
+            color: #333;
+        }
+
+        .dropdown-item.active-item {
+            background-color: #f5f3ff;
+            color: #4338ca;
+        }
+
+        .dropdown-item.active-item i {
+            color: #4338ca;
+        }
+
+        .logout-item {
+            color: #f43f5e !important;
+        }
+
+        .logout-item i {
+            color: #f43f5e !important;
         }
 
         .dropdown-divider {
             height: 1px;
-            background: rgba(0,0,0,0.05);
+            background: #f0f0f0;
             margin: 0.5rem 0;
         }
 
@@ -665,7 +683,7 @@
 </head>
 <body>
 
-    <nav>
+    <nav class="navbar-main">
         <div class="nav-left">
             <a href="/" class="brand-logo">
                 <span class="logo-trans">TRANS</span><span class="logo-19">19</span>
@@ -677,20 +695,32 @@
             <a href="/unit-rental" class="nav-link {{ Request::is('unit-rental') ? 'active' : '' }}">Unit Rental</a>
             <a href="/paket-trip" class="nav-link {{ Request::is('paket-trip') ? 'active' : '' }}">Paket Trip</a>
             <a href="/videos" class="nav-link {{ Request::is('videos') ? 'active' : '' }}">Video</a>
-            <a href="/history" class="nav-link {{ Request::is('history') ? 'active' : '' }}">Booking</a>
+
         </div>
         
         <div class="nav-right">
             <!-- Profile Dropdown Container -->
             <div class="profile-dropdown">
                 <div class="profile-circle" id="profileToggle">
-                    <i data-lucide="user" style="width:24px; height:24px;"></i>
+                    @auth
+                        <span style="font-weight: 800; font-size: 0.85rem; color: #334155;">{{ strtoupper(substr(Auth::user()->name, 0, 1)) }}{{ strtoupper(substr(explode(' ', Auth::user()->name)[1] ?? '', 0, 1)) }}</span>
+                    @else
+                        <i data-lucide="user" style="width:24px; height:24px;"></i>
+                    @endauth
                 </div>
                 <div class="dropdown-menu" id="profileMenu">
-                    <a href="/admin/dashboard" class="dropdown-item">
-                        <i data-lucide="layout-dashboard" style="width:16px"></i>
-                        Admin Dashboard
+                    <a href="/profile" class="dropdown-item active-item">
+                        <i data-lucide="user" class="icon-purple"></i>
+                        <span>Profil Saya</span>
                     </a>
+                    <div class="dropdown-divider"></div>
+                    <form action="{{ route('logout') }}" method="POST" style="margin: 0;">
+                        @csrf
+                        <button type="submit" class="dropdown-item logout-item" style="width: 100%; border: none; background: none; cursor: pointer; text-align: left;">
+                            <i data-lucide="log-out"></i>
+                            <span>Keluar</span>
+                        </button>
+                    </form>
                 </div>
             </div>
         </div>

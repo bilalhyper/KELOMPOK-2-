@@ -20,7 +20,7 @@ Route::get('/contact', function() {
     return view('contact');
 });
 Route::get('/profile', function() {
-    return "Halaman Profil (Coming Soon)";
+    return view('profile');
 });
 Route::get('/history', function() {
     return view('history');
