@@ -276,6 +276,13 @@
                         </ul>
                     </div>
                 @endif
+                @if (session('success'))
+                    <div style="background-color: rgba(40, 167, 69, 0.1); border: 1px solid #28a745; color: #72cc85; padding: 1rem; border-radius: 8px; margin-bottom: 1.5rem; font-size: 0.9rem;">
+                        <div style="display: flex; align-items: center; gap: 8px;">
+                            <i data-lucide="check-circle" style="width: 16px;"></i> {{ session('success') }}
+                        </div>
+                    </div>
+                @endif
                 <form action="/login" method="POST">
                     @csrf
                     <div class="form-group">
@@ -298,6 +305,10 @@
                     </div>
 
                     <button type="submit" class="login-btn">Masuk</button>
+                    
+                    <div style="margin-top: 1.5rem; font-size: 0.95rem; color: var(--text-muted); text-align: center;">
+                        Belum punya akun? <a href="{{ route('register') }}" style="color: var(--accent-orange); text-decoration: none; font-weight: 600;">Daftar</a>
+                    </div>
                 </form>
             </div>
 

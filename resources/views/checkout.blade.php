@@ -77,7 +77,7 @@
                             <label>Masukkan Nama Lengkap</label>
                             <div class="input-icon-group">
                                 <i data-lucide="user"></i>
-                                <input type="text" placeholder="Masukkan Nama Sesuai KTP" required>
+                                <input type="text" name="name" placeholder="Masukkan Nama Sesuai KTP" value="{{ Auth::user()->name ?? '' }}" required>
                             </div>
                         </div>
 
@@ -85,7 +85,7 @@
                             <label>Nomor Identitas (KTP/SIM)</label>
                             <div class="input-icon-group">
                                 <i data-lucide="credit-card"></i>
-                                <input type="text" placeholder="Masukkan Nomor KTP/SIM" required>
+                                <input type="text" name="id_number" placeholder="Masukkan Nomor KTP/SIM" value="{{ Auth::user()->id_number ?? '' }}" required>
                             </div>
                         </div>
 
@@ -93,7 +93,7 @@
                             <label>Nomor HP / WhatsApp</label>
                             <div class="input-icon-group">
                                 <i data-lucide="phone"></i>
-                                <input type="tel" placeholder="Contoh: 081234567890" required>
+                                <input type="tel" name="phone" placeholder="Contoh: 081234567890" value="{{ Auth::user()->phone ?? '' }}" required>
                             </div>
                         </div>
 
@@ -101,7 +101,7 @@
                             <label>Email</label>
                             <div class="input-icon-group">
                                 <i data-lucide="mail"></i>
-                                <input type="email" placeholder="Email@example.com" required>
+                                <input type="email" name="email" placeholder="Email@example.com" value="{{ Auth::user()->email ?? '' }}" required>
                             </div>
                         </div>
 
@@ -109,7 +109,7 @@
                             <label>Alamat Lengkap</label>
                             <div class="input-icon-group">
                                 <i data-lucide="map-pin"></i>
-                                <input type="text" placeholder="Masukkan Alamat Lengkap Pengiriman/Jemput" required>
+                                <input type="text" name="address" placeholder="Masukkan Alamat Lengkap Pengiriman/Jemput" value="{{ Auth::user()->address ?? '' }}" required>
                             </div>
                         </div>
 

@@ -72,4 +72,26 @@ class ProfileController extends Controller
 
         return view('profile-edit', compact('user'));
     }
+
+    public function update(Request $request)
+    {
+        $user = Auth::user();
+
+        if (!$user) {
+            return redirect('/login')->with('error', 'Silakan masuk terlebih dahulu.');
+        }
+
+        $validated = $request->validate([
+            'name' => 'required|string|max:255',
+            'phone' => 'nullable|string|max:20',
+            'birth_date' => 'nullable|date',
+            'address' => 'nullable|string',
+            'id_number' => 'nullable|string|max:50',
+            'gender' => 'nullable|string|in:Laki-laki,Perempuan',
+        ]);
+
+        $user->update($validated);
+
+        return back()->with('success', 'Profil berhasil diperbarui!');
+    }
 }

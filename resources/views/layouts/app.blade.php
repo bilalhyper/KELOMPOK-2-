@@ -253,6 +253,44 @@
             margin-left: -5px;
         }
 
+        /* Auth Buttons */
+        .auth-group {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .auth-btn {
+            padding: 0.5rem 1.2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .login-btn-nav {
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .login-btn-nav:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.5);
+        }
+
+        .register-btn-nav {
+            background: #ff9800;
+            color: white;
+            box-shadow: 0 4px 12px rgba(255, 152, 0, 0.15);
+        }
+
+        .register-btn-nav:hover {
+            transform: translateY(-1px);
+            filter: brightness(1.1);
+            box-shadow: 0 6px 15px rgba(255, 152, 0, 0.25);
+        }
+
 
         /* Drawers (Menu & Cart) */
         .drawer {
@@ -710,14 +748,18 @@
         </div>
         
         <div class="nav-right">
-            <!-- Profile Link (Dropdown Removed) -->
-            <a href="/profile" class="profile-circle" id="profileToggle" style="text-decoration: none;">
-                @auth
+            @auth
+                <!-- Profile Link -->
+                <a href="/profile" class="profile-circle" id="profileToggle" style="text-decoration: none;">
                     <span style="font-weight: 800; font-size: 0.85rem; color: #334155;">{{ strtoupper(substr(Auth::user()->name, 0, 1)) }}{{ strtoupper(substr(explode(' ', Auth::user()->name)[1] ?? '', 0, 1)) }}</span>
-                @else
-                    <i data-lucide="user" style="width:24px; height:24px;"></i>
-                @endauth
-            </a>
+                </a>
+            @else
+                <!-- Guest Buttons -->
+                <div class="auth-group">
+                    <a href="{{ route('login') }}" class="auth-btn login-btn-nav">Masuk</a>
+                    <a href="{{ route('register') }}" class="auth-btn register-btn-nav">Daftar</a>
+                </div>
+            @endauth
         </div>
     </nav>
 

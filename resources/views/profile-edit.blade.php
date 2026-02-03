@@ -52,53 +52,70 @@
                     <h3>Informasi Pribadi</h3>
                 </div>
 
-                <form action="#" class="profile-edit-form">
+                @if (session('success'))
+                    <div style="background-color: rgba(40, 167, 69, 0.1); border: 1px solid #28a745; color: #72cc85; padding: 1rem; border-radius: 12px; margin-bottom: 1.5rem; font-size: 0.9rem; display: flex; align-items: center; gap: 10px;">
+                        <i data-lucide="check-circle" style="width: 18px;"></i> {{ session('success') }}
+                    </div>
+                @endif
+
+                @if ($errors->any())
+                    <div style="background-color: rgba(220, 53, 69, 0.1); border: 1px solid #dc3545; color: #ff868f; padding: 1rem; border-radius: 12px; margin-bottom: 1.5rem; font-size: 0.9rem;">
+                        <ul style="list-style: none; padding: 0; margin: 0;">
+                            @foreach ($errors->all() as $error)
+                                <li style="display: flex; align-items: center; gap: 8px;"><i data-lucide="alert-circle" style="width: 16px;"></i> {{ $error }}</li>
+                            @endforeach
+                        </ul>
+                    </div>
+                @endif
+
+                <form action="{{ route('profile.update') }}" method="POST" class="profile-edit-form">
+                    @csrf
                     <div class="form-row-grid">
                         <div class="form-group-custom">
                             <label>Nama Lengkap</label>
-                            <input type="text" value="{{ $user->name }}" placeholder="Nama Lengkap">
+                            <input type="text" name="name" value="{{ old('name', $user->name) }}" placeholder="Nama Lengkap" required>
                         </div>
                         <div class="form-group-custom">
-                            <label>Email</label>
-                            <input type="email" value="{{ $user->email }}" placeholder="Email">
+                            <label>Email (Tidak bisa diubah)</label>
+                            <input type="email" value="{{ $user->email }}" placeholder="Email" disabled style="opacity: 0.6; cursor: not-allowed;">
                         </div>
                     </div>
 
                     <div class="form-row-grid">
                         <div class="form-group-custom">
                             <label>Nomor HP</label>
-                            <input type="text" value="081234567890" placeholder="Nomor HP">
+                            <input type="text" name="phone" value="{{ old('phone', $user->phone) }}" placeholder="Contoh: 081234567890">
                         </div>
                         <div class="form-group-custom">
                             <label>Tanggal Lahir</label>
                             <div class="input-with-icon">
-                                <input type="text" value="01/01/1990" placeholder="01/01/1990">
-                                <i data-lucide="calendar" class="input-icon-right"></i>
+                                <input type="date" name="birth_date" value="{{ old('birth_date', $user->birth_date) }}">
                             </div>
                         </div>
                     </div>
 
                     <div class="form-group-custom">
                         <label>Alamat Lengkap</label>
-                        <textarea placeholder="Alamat Lengkap" rows="4">Jl. Raya Selecta No. 123, Batu, Jawa Timur</textarea>
+                        <textarea name="address" placeholder="Alamat Lengkap" rows="4">{{ old('address', $user->address) }}</textarea>
                     </div>
 
                     <div class="form-row-grid">
                         <div class="form-group-custom">
                             <label>Nomor KTP/SIM</label>
-                            <input type="text" value="3507012345678901" placeholder="Nomor KTP/SIM">
+                            <input type="text" name="id_number" value="{{ old('id_number', $user->id_number) }}" placeholder="Masukkan nomor identitas">
                         </div>
                         <div class="form-group-custom">
                             <label>Jenis Kelamin</label>
-                            <select class="custom-select-dark">
-                                <option value="Laki-laki" selected>Laki-laki</option>
-                                <option value="Perempuan">Perempuan</option>
+                            <select name="gender" class="custom-select-dark">
+                                <option value="" disabled {{ !old('gender', $user->gender) ? 'selected' : '' }}>Pilih Jenis Kelamin</option>
+                                <option value="Laki-laki" {{ old('gender', $user->gender) == 'Laki-laki' ? 'selected' : '' }}>Laki-laki</option>
+                                <option value="Perempuan" {{ old('gender', $user->gender) == 'Perempuan' ? 'selected' : '' }}>Perempuan</option>
                             </select>
                         </div>
                     </div>
 
                     <div class="form-actions-edit">
-                        <button type="button" class="btn-submit-orange">
+                        <button type="submit" class="btn-submit-orange">
                             <i data-lucide="save"></i>
                             Simpan Perubahan
                         </button>
@@ -155,17 +172,17 @@
         background-color: #0A0A0A !important;
     }
 
-    /* Hide Global Elements */
-    .navbar-main, footer {
+    /* Hide Global Elements - RESTORED */
+    /* .navbar-main, footer {
         display: none !important;
-    }
+    } */
 
     .profile-dashboard-new {
         background-color: #0A0A0A;
         min-height: 100vh;
         color: #fff;
         font-family: 'Poppins', sans-serif;
-        padding-top: 50px;
+        padding-top: 100px; /* Added spacing for navbar */
         padding-bottom: 80px;
     }
 

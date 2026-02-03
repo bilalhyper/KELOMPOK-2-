@@ -158,17 +158,17 @@
         background-color: #0A0A0A !important;
     }
 
-    /* Hide Global Elements */
-    .navbar-main, footer {
+    /* Hide Global Elements - RESTORED */
+    /* .navbar-main, footer {
         display: none !important;
-    }
+    } */
 
     .profile-dashboard-new {
         background-color: #0A0A0A;
         min-height: 100vh;
         color: #fff;
         font-family: 'Poppins', sans-serif;
-        padding-top: 50px;
+        padding-top: 100px; /* Added spacing for navbar */
         padding-bottom: 80px;
     }
 

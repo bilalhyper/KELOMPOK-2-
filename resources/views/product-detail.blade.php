@@ -63,6 +63,23 @@
         </div>
     </main>
 
+    <!-- Login Required Modal -->
+    <div id="loginModal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <i data-lucide="lock" class="lock-icon"></i>
+            </div>
+            <div class="modal-body">
+                <h2>Anda harus login dulu</h2>
+                <p>Silakan masuk ke akun Anda untuk melanjutkan pemesanan unit trail atau trip.</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" onclick="closeModal()">Nanti Saja</button>
+                <a href="{{ route('login') }}" class="btn-primary">Masuk Sekarang</a>
+            </div>
+        </div>
+    </div>
+
     <!-- Info Section with Tabs -->
     <section class="info-tabs-section">
         <div class="tabs-header">
@@ -554,6 +571,99 @@
             overflow-x: auto;
         }
     }
+
+    /* Login Modal Styles */
+    .modal-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.85);
+        backdrop-filter: blur(8px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 9999;
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+    }
+
+    .modal-overlay.active {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    .modal-content {
+        background: #141416;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        width: 90%;
+        max-width: 420px;
+        border-radius: 30px;
+        padding: 3rem;
+        text-align: center;
+        transform: scale(0.9);
+        transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    }
+
+    .modal-overlay.active .modal-content {
+        transform: scale(1);
+    }
+
+    .lock-icon {
+        width: 64px;
+        height: 64px;
+        color: var(--accent-orange);
+        margin-bottom: 2rem;
+        background: rgba(245, 124, 0, 0.1);
+        padding: 15px;
+        border-radius: 20px;
+    }
+
+    .modal-body h2 {
+        font-size: 1.8rem;
+        font-weight: 800;
+        margin-bottom: 1rem;
+        color: white;
+    }
+
+    .modal-body p {
+        color: var(--text-gray);
+        line-height: 1.6;
+        margin-bottom: 2.5rem;
+    }
+
+    .modal-footer {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .btn-primary {
+        background: var(--accent-orange);
+        color: white;
+        padding: 1rem;
+        border-radius: 12px;
+        text-decoration: none;
+        font-weight: 700;
+        transition: 0.3s;
+    }
+
+    .btn-secondary {
+        background: transparent;
+        color: #777;
+        border: 1px solid #333;
+        padding: 1rem;
+        border-radius: 12px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(245, 124, 0, 0.2); }
+    .btn-secondary:hover { color: white; border-color: #666; }
 </style>
 @endsection
 
@@ -588,8 +698,24 @@
     }
 
     function handleBooking() {
-        const product = @json($product);
-        window.location.href = `/checkout/${product.id}?type=${selectedType}&qty=${currentQty}`;
+        @auth
+            const product = @json($product);
+            window.location.href = `/checkout/${product.id}?type=${selectedType}&qty=${currentQty}`;
+        @else
+            openModal();
+        @endauth
+    }
+
+    function openModal() {
+        const modal = document.getElementById('loginModal');
+        modal.classList.add('active');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+        const modal = document.getElementById('loginModal');
+        modal.classList.remove('active');
+        document.body.style.overflow = '';
     }
 
     function sideScrollRelated(direction) {
