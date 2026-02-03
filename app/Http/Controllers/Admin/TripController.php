@@ -8,10 +8,31 @@ use Illuminate\Http\Request;
 
 class TripController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $trips = Trip::all();
-        return view('admin.trips', compact('trips'));
+        $query = Trip::query();
+
+        if ($request->has('search')) {
+            $query->where(function($q) use ($request) {
+                $q->where('name', 'like', '%' . $request->search . '%')
+                  ->orWhere('destination', 'like', '%' . $request->search . '%');
+            });
+        }
+
+        if ($request->has('category') && $request->category != '') {
+            $query->where('category', $request->category);
+        }
+
+        if ($request->has('sort')) {
+            if ($request->sort == 'name_asc') $query->orderBy('name', 'asc');
+            elseif ($request->sort == 'name_desc') $query->orderBy('name', 'desc');
+            elseif ($request->sort == 'price_asc') $query->orderBy('price', 'asc');
+            elseif ($request->sort == 'price_desc') $query->orderBy('price', 'desc');
+        }
+
+        $trips = $query->get();
+        $all_categories = Trip::pluck('category')->whereNotNull()->unique();
+        return view('admin.trips', compact('trips', 'all_categories'));
     }
 
     public function create()
@@ -25,6 +46,7 @@ class TripController extends Controller
             'name' => 'required',
             'destination' => 'required',
             'price' => 'required|numeric',
+            'category' => 'nullable|string',
             'price_weekend' => 'nullable|numeric',
             'price_weekday' => 'nullable|numeric',
             'status' => 'required',
@@ -76,6 +98,7 @@ class TripController extends Controller
             'name' => 'required',
             'destination' => 'required',
             'price' => 'required|numeric',
+            'category' => 'nullable|string',
             'price_weekend' => 'nullable|numeric',
             'price_weekday' => 'nullable|numeric',
             'status' => 'required',

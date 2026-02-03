@@ -42,12 +42,47 @@
 @endsection
 
 @section('admin_content')
-<div class="d-flex justify-content-between align-items-center mb-4">
+<div class="d-flex justify-content-between align-items-center mb-4 flex-nowrap gap-3">
     <h1 class="h3 mb-0 text-gray-800">Video Adventure</h1>
-    <a href="{{ route('admin.videos.create') }}" class="btn btn-primary" style="background: var(--primary-orange); border: none; border-radius: 10px; padding: 0.6rem 1.2rem; font-weight: 600;">
-        <i data-lucide="plus" style="width: 18px; margin-right: 5px;"></i> Tambah Video
-    </a>
+    
+    <div class="d-flex gap-2 align-items-center flex-wrap">
+        <form action="{{ route('admin.videos.index') }}" method="GET" class="d-flex gap-2 align-items-center" id="filterForm">
+            <div class="position-relative" style="width: 250px;">
+                <i data-lucide="search" class="position-absolute" style="left: 10px; top: 50%; transform: translateY(-50%); width: 16px; color: #888;"></i>
+                <input type="text" name="search" class="form-control" placeholder="Cari video..." value="{{ request('search') }}" style="padding-left: 35px; border-radius: 10px;">
+            </div>
+
+            <div class="dropdown">
+                <button class="btn btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" style="border-radius: 10px; background: white;">
+                    <i data-lucide="filter" class="me-1" style="width: 16px; display: inline-block;"></i>
+                    Urutkan
+                </button>
+                <ul class="dropdown-menu">
+                    <li><a class="dropdown-item" href="#" onclick="applySort('order_asc')">Urutan Terkecil</a></li>
+                    <li><a class="dropdown-item" href="#" onclick="applySort('order_desc')">Urutan Terbesar</a></li>
+                    <li><a class="dropdown-item" href="#" onclick="applySort('title_asc')">Judul (A-Z)</a></li>
+                    <li><a class="dropdown-item" href="#" onclick="applySort('title_desc')">Judul (Z-A)</a></li>
+                </ul>
+                <input type="hidden" name="sort" id="sortInput" value="{{ request('sort') }}">
+            </div>
+
+            <a href="{{ route('admin.videos.index') }}" class="text-primary text-decoration-none fw-bold small">
+                <i data-lucide="rotate-ccw" style="width: 14px; display: inline-block;"></i> Reset
+            </a>
+        </form>
+
+        <a href="{{ route('admin.videos.create') }}" class="btn btn-primary ms-3" style="background: var(--primary-orange); border: none; border-radius: 10px; padding: 0.6rem 1.2rem; font-weight: 600;">
+            <i data-lucide="plus" style="width: 18px; margin-right: 5px;"></i> Tambah Video
+        </a>
+    </div>
 </div>
+
+<script>
+    function applySort(val) {
+        document.getElementById('sortInput').value = val;
+        document.getElementById('filterForm').submit();
+    }
+</script>
 
 <div class="card shadow-sm border-0" style="border-radius: 15px; overflow: hidden;">
     <div class="table-responsive">

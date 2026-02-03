@@ -141,7 +141,7 @@
     <main id="homepage-main">
         <!-- Trail Section -->
         <div class="section-container reveal" id="products-section">
-            <h2 class="section-title">TRAIL</h2>
+            <h2 class="section-title centered">TRAIL</h2>
             <div class="product-container" id="trail-container">
                 <button class="nav-arrow left" onclick="sideScroll('trail-grid', 'left')"><i data-lucide="chevron-left"></i></button>
                 <button class="nav-arrow right" onclick="sideScroll('trail-grid', 'right')"><i data-lucide="chevron-right"></i></button>
@@ -177,7 +177,7 @@
 
         <!-- Jeep Section -->
         <div class="section-container reveal" id="jeep-container">
-            <h2 class="section-title">JEEP</h2>
+            <h2 class="section-title centered">JEEP</h2>
             <div class="product-container" id="jeep-container">
                 <button class="nav-arrow left" onclick="sideScroll('jeep-grid', 'left')"><i data-lucide="chevron-left"></i></button>
                 <button class="nav-arrow right" onclick="sideScroll('jeep-grid', 'right')"><i data-lucide="chevron-right"></i></button>
@@ -225,12 +225,10 @@
                             </div>
                             <div class="product-new-content">
                                 <h3 class="product-new-title">{{ $trip->name }}</h3>
-                                <p class="product-new-subtitle" style="color: #ffffff; font-weight: 600; margin-bottom: 0.8rem;">{{ $trip->highlight ?? 'Highlight Trip Wisata' }}</p>
-                                <div class="product-new-location-box" style="display: flex; gap: 10px; margin-bottom: 1rem; align-items: flex-start;">
-                                    <i data-lucide="map-pin" style="width: 18px; height: 18px; color: white; flex-shrink: 0; margin-top: 2px;"></i>
-                                    <span style="font-size: 0.8rem; color: #ffffff; line-height: 1.4;">{{ $trip->destination ?? 'Malang, Jawa Timur' }}</span>
-                                </div>
-                                <p class="product-new-desc" style="color: #ffffff; font-size: 0.8rem; line-height: 1.5; opacity: 0.8; margin-bottom: 1rem;">{{ Str::limit($trip->description ?? 'Nikmati keindahan alam dengan paket trip eksklusif kami.', 120) }}</p>
+                                <ul class="product-new-features">
+                                    <li><i data-lucide="map-pin"></i><span>{{ $trip->destination ?? 'Malang, Jawa Timur' }}</span></li>
+                                    <li><i data-lucide="star"></i><span>Highlight Trip Wisata</span></li>
+                                </ul>
                                 <div class="product-new-footer">
                                     <div class="product-new-price">Rp{{ number_format($trip->price, 0, ',', '.') }}</div>
                                     <button class="product-new-btn">Pesan</button>
@@ -408,7 +406,7 @@
 
         .feature-image {
             width: 100%;
-            aspect-ratio: 16/10;
+            height: 150px;
             overflow: hidden;
         }
 
@@ -710,8 +708,8 @@
         /* Universal Modern Card Styles */
         .product-new-card {
             background: #1e1e1e;
-            width: 380px;
-            min-width: 380px;
+            width: 300px;
+            min-width: 300px;
             border-radius: 16px;
             overflow: hidden;
             cursor: pointer;
@@ -731,7 +729,7 @@
 
         .product-new-image {
             width: 100%;
-            aspect-ratio: 16/10;
+            height: 180px;
             overflow: hidden;
         }
 
@@ -750,7 +748,7 @@
             padding: 1.5rem;
             display: flex;
             flex-direction: column;
-            gap: 0.6rem;
+            gap: 0.2rem;
             flex: 1;
         }
 
@@ -772,10 +770,10 @@
         .product-new-features {
             list-style: none;
             padding: 0;
-            margin: 0.5rem 0 1rem 0;
+            margin: 0.1rem 0 0.4rem 0;
             display: flex;
             flex-direction: column;
-            gap: 0.5rem;
+            gap: 0.2rem;
         }
 
         .product-new-features li {
@@ -805,7 +803,7 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding-top: 1rem;
+            padding-top: 0.4rem;
             border-top: 1px solid rgba(255, 255, 255, 0.05);
         }
 
@@ -834,8 +832,8 @@
 
         @media (max-width: 768px) {
             .product-new-card {
-                width: 300px;
-                min-width: 300px;
+                width: 260px;
+                min-width: 260px;
             }
             .product-new-title {
                 font-size: 1.3rem;

@@ -56,25 +56,13 @@
         {{-- Sidebar Card --}}
         <aside class="sidebar-dashboard-card">
             <nav class="sidebar-menu-new">
-                <a href="/profile" class="menu-item-new active">
-                    <span class="menu-icon">📊</span>
-                    <span class="menu-text">Dashboard</span>
-                </a>
-                <a href="/history" class="menu-item-new">
-                    <span class="menu-icon">📦</span>
-                    <span class="menu-text">Riwayat Pesanan</span>
-                </a>
-                <a href="/profile/edit" class="menu-item-new">
+                <a href="/profile/edit" class="menu-item-new {{ Request::is('profile/edit') ? 'active' : '' }}">
                     <span class="menu-icon">👤</span>
                     <span class="menu-text">Profil Saya</span>
                 </a>
-                <a href="#" class="menu-item-new">
-                    <span class="menu-icon">⚙️</span>
-                    <span class="menu-text">Pengaturan</span>
-                </a>
-                <a href="#" class="menu-item-new">
-                    <span class="menu-icon">🔒</span>
-                    <span class="menu-text">Keamanan</span>
+                <a href="/history" class="menu-item-new {{ Request::is('history') ? 'active' : '' }}">
+                    <span class="menu-icon">�</span>
+                    <span class="menu-text">Riwayat Pesanan</span>
                 </a>
             </nav>
             
@@ -185,7 +173,7 @@
         min-height: 100vh;
         color: #fff;
         font-family: 'Poppins', sans-serif;
-        padding-top: 100px; /* Added spacing for navbar */
+        padding-top: 0; /* Space to navbar removed */
         padding-bottom: 80px;
     }
 
@@ -201,8 +189,12 @@
 
     /* Hero Section matching Image 1 */
     .profile-hero-section {
-        background: #1F1613;
-        padding: 50px 0;
+        background: linear-gradient(rgba(31, 22, 19, 0.85), rgba(31, 22, 19, 0.85)), url('{{ asset('images/hero-bg.jpg') }}');
+        background-size: cover;
+        background-position: center;
+        height: 60vh;
+        display: flex;
+        align-items: center;
         margin-bottom: 40px;
         border-bottom: 1px solid rgba(255,255,255,0.03);
     }

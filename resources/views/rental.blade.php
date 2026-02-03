@@ -107,8 +107,8 @@
         }
 
         .rental-hero-new {
-            height: 400px;
-            background: linear-gradient(rgba(15, 23, 42, 0.7), rgba(15, 23, 42, 0.7)), url('https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&q=80&w=2070');
+            height: calc(100vh - 80px);
+            background: linear-gradient(rgba(15, 23, 42, 0.7), rgba(15, 23, 42, 0.7)), url('{{ asset('images/hero-bg.jpg') }}');
             background-size: cover;
             background-position: center;
             display: flex;
@@ -148,7 +148,7 @@
 
         .rental-body-new {
             padding: 60px 0;
-            background-color: #0f172a;
+            background-color: #0A0A0A;
         }
 
         .container {
@@ -271,11 +271,11 @@
         }
 
         .card-img-new {
-            height: 200px;
+            height: 180px;
             display: flex;
             align-items: center;
             justify-content: center;
-            margin-bottom: 20px;
+            margin-bottom: 12px;
         }
 
         .card-img-new img {
@@ -292,7 +292,7 @@
             font-size: 1.4rem;
             font-weight: 800;
             color: #1a1a1a;
-            margin-bottom: 20px;
+            margin-bottom: 12px;
             height: 50px;
             display: flex;
             align-items: center;

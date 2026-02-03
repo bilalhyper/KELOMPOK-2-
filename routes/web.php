@@ -44,6 +44,11 @@ Route::middleware(['auth', 'admin'])->group(function () {
     Route::resource('admin/trips', TripController::class)->names('admin.trips');
     Route::resource('admin/videos', \App\Http\Controllers\Admin\VideoController::class)->names('admin.videos');
     Route::get('/admin/orders', [AdminController::class, 'orders']);
+    Route::get('/admin/users', [AdminController::class, 'users']);
+    Route::post('/admin/users', [AdminController::class, 'storeUser'])->name('admin.users.store');
+    Route::put('/admin/users/{id}', [AdminController::class, 'updateUser'])->name('admin.users.update');
+    Route::delete('/admin/users/{id}', [AdminController::class, 'deleteUser'])->name('admin.users.delete');
+    Route::patch('/admin/users/{id}/reset', [AdminController::class, 'resetPassword'])->name('admin.users.reset');
     Route::get('/admin/reports', [AdminController::class, 'reports']);
 });
 

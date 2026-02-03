@@ -33,6 +33,7 @@
         body, html {
             height: 100%;
             overflow: hidden;
+            font-size: 14px;
         }
 
         .login-wrapper {

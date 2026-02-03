@@ -1,14 +1,14 @@
 @extends('layouts.app')
 
-@section('title', 'Domestik - Trans19 Adventure')
+@section('title', 'Trip Wisata - Trans19 Adventure')
 
 @section('content')
     {{-- Hero Section matching the image --}}
     <section class="trip-hero-new">
         <div class="container text-center">
-            <h1 class="hero-title-new">Domestik</h1>
+            <h1 class="hero-title-new">Trip Wisata</h1>
             <div class="breadcrumb-new">
-                <a href="{{ url('/') }}">Home</a> » Tour » <span>Domestik</span>
+                <a href="{{ url('/') }}">Home</a> » Tour » <span>Trip Wisata</span>
             </div>
         </div>
     </section>
@@ -63,12 +63,13 @@
             background-color: #f8f9fa !important;
             margin: 0;
             padding: 0;
+            color: #333;
         }
 
         /* Hero Section */
         .trip-hero-new {
-            height: 400px;
-            background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&q=80&w=2070');
+            height: calc(100vh - 80px);
+            background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url('{{ asset('images/hero-bg.jpg') }}');
             background-size: cover;
             background-position: center;
             display: flex;
@@ -101,6 +102,8 @@
         /* Body & Grid */
         .trip-body-new {
             padding: 60px 0;
+            background-color: #0A0A0A;
+            color: #fff;
         }
 
         .container {
@@ -128,7 +131,7 @@
 
         .trip-img-wrapper-new {
             width: 100%;
-            height: 220px;
+            height: 180px;
             border-radius: 15px;
             overflow: hidden;
             margin-bottom: 15px;
@@ -148,7 +151,7 @@
 
         .trip-name-new {
             font-size: 1.1rem;
-            color: #333;
+            color: #fff;
             font-weight: 600;
             line-height: 1.4;
             padding: 0 5px;
@@ -164,14 +167,14 @@
         }
 
         .page-link-new {
-            color: #999;
+            color: #888;
             font-size: 0.9rem;
             cursor: pointer;
             transition: color 0.3s;
         }
-
+        
         .page-link-new.active, .page-link-new:hover {
-            color: #333;
+            color: #FF7E3D;
             font-weight: 700;
         }
 

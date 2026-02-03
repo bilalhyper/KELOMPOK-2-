@@ -10,9 +10,24 @@ use Illuminate\Support\Facades\Storage;
 
 class VideoController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $videos = Video::orderBy('order')->get();
+        $query = Video::query();
+
+        if ($request->has('search')) {
+            $query->where('title', 'like', '%' . $request->search . '%');
+        }
+
+        if ($request->has('sort')) {
+            if ($request->sort == 'order_asc') $query->orderBy('order', 'asc');
+            elseif ($request->sort == 'order_desc') $query->orderBy('order', 'desc');
+            elseif ($request->sort == 'title_asc') $query->orderBy('title', 'asc');
+            elseif ($request->sort == 'title_desc') $query->orderBy('title', 'desc');
+        } else {
+            $query->orderBy('order');
+        }
+
+        $videos = $query->get();
         return view('admin.videos.index', compact('videos'));
     }
 

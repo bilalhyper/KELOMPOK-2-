@@ -8,10 +8,28 @@ use Illuminate\Http\Request;
 
 class UnitController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $units = Unit::all();
-        return view('admin.units', compact('units'));
+        $query = Unit::query();
+
+        if ($request->has('search')) {
+            $query->where('name', 'like', '%' . $request->search . '%');
+        }
+
+        if ($request->has('category') && $request->category != '') {
+            $query->where('category', $request->category);
+        }
+
+        if ($request->has('sort')) {
+            if ($request->sort == 'name_asc') $query->orderBy('name', 'asc');
+            elseif ($request->sort == 'name_desc') $query->orderBy('name', 'desc');
+            elseif ($request->sort == 'price_asc') $query->orderBy('price', 'asc');
+            elseif ($request->sort == 'price_desc') $query->orderBy('price', 'desc');
+        }
+
+        $units = $query->get();
+        $all_categories = Unit::pluck('category')->unique();
+        return view('admin.units', compact('units', 'all_categories'));
     }
 
     public function create()

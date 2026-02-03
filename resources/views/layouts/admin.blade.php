@@ -325,6 +325,14 @@
                     <span>Laporan</span>
                 </a>
             </li>
+            
+            <!-- Nav Item - User Management -->
+            <li class="nav-item {{ request()->is('admin/users*') ? 'active' : '' }}">
+                <a class="nav-link" href="/admin/users">
+                    <i data-lucide="users"></i>
+                    <span>Manajemen User</span>
+                </a>
+            </li>
 
             <!-- Divider -->
             <hr class="sidebar-divider d-none d-md-block">

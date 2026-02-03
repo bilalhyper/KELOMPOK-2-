@@ -402,7 +402,7 @@
         list-style: none;
         display: flex;
         flex-direction: column;
-        gap: 1.8rem;
+        gap: 1rem;
     }
 
     .features-list li {
@@ -504,7 +504,7 @@
     .card-price {
         font-size: 1.3rem;
         font-weight: 700;
-        margin-bottom: 1.5rem;
+        margin-bottom: 1rem;
     }
 
     .btn-detail {

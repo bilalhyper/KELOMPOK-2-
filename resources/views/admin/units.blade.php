@@ -234,41 +234,60 @@
 
 @section('admin_content')
     <div class="page-header-custom">
-        <div class="action-bar">
-            <div class="filter-group">
-                <div class="search-input-wrapper">
-                    <i data-lucide="search"></i>
-                    <input type="text" class="search-input-custom" placeholder="Search here...">
-                </div>
-                
-                <div class="dropdown">
-                    <button class="filter-btn dropdown-toggle" type="button" data-bs-toggle="dropdown">
-                        <i data-lucide="filter" style="width: 16px;"></i> Filter By
-                    </button>
-                    <ul class="dropdown-menu border-0 shadow-sm">
-                        <li><a class="dropdown-item" href="#">Nama</a></li>
-                        <li><a class="dropdown-item" href="#">Harga</a></li>
-                    </ul>
-                </div>
+        <div class="action-bar flex-nowrap">
+            <div class="d-flex align-items-center gap-3 flex-grow-1">
+                <form action="{{ route('admin.units.index') }}" method="GET" class="filter-group" id="filterForm">
+                    <div class="search-input-wrapper" style="width: 250px;">
+                        <i data-lucide="search"></i>
+                        <input type="text" name="search" class="search-input-custom" placeholder="Search here..." value="{{ request('search') }}">
+                    </div>
+                    
+                    <div class="dropdown">
+                        <button class="filter-btn dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                            <i data-lucide="filter" style="width: 16px;"></i> 
+                            {{ request('sort') ? (str_contains(request('sort'), 'price') ? 'Harga' : 'Nama') : 'Filter By' }}
+                        </button>
+                        <ul class="dropdown-menu border-0 shadow-sm">
+                            <li><a class="dropdown-item" href="#" onclick="applySort('name_asc')">Nama (A-Z)</a></li>
+                            <li><a class="dropdown-item" href="#" onclick="applySort('name_desc')">Nama (Z-A)</a></li>
+                            <li><a class="dropdown-item" href="#" onclick="applySort('price_asc')">Harga Terendah</a></li>
+                            <li><a class="dropdown-item" href="#" onclick="applySort('price_desc')">Harga Tertinggi</a></li>
+                        </ul>
+                        <input type="hidden" name="sort" id="sortInput" value="{{ request('sort') }}">
+                    </div>
 
-                <div class="dropdown">
-                    <button class="filter-btn dropdown-toggle" type="button" data-bs-toggle="dropdown">
-                        Kategori
-                    </button>
-                    <ul class="dropdown-menu border-0 shadow-sm">
-                        @php $categories = $units->pluck('category')->unique(); @endphp
-                        @foreach($categories as $cat)
-                            <li><a class="dropdown-item" href="#">{{ $cat }}</a></li>
-                        @endforeach
-                    </ul>
-                </div>
+                    <div class="dropdown">
+                        <button class="filter-btn dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                            {{ request('category') ?: 'Kategori' }}
+                        </button>
+                        <ul class="dropdown-menu border-0 shadow-sm">
+                            <li><a class="dropdown-item" href="#" onclick="applyCategory('')">Semua Kategori</a></li>
+                            @foreach($all_categories as $cat)
+                                <li><a class="dropdown-item" href="#" onclick="applyCategory('{{ $cat }}')">{{ $cat }}</a></li>
+                            @endforeach
+                        </ul>
+                        <input type="hidden" name="category" id="categoryInput" value="{{ request('category') }}">
+                    </div>
 
-                <a href="#" class="btn-reset">
-                    <i data-lucide="rotate-ccw" style="width: 16px;"></i> Riset Filter
-                </a>
+                    <a href="{{ route('admin.units.index') }}" class="btn-reset">
+                        <i data-lucide="rotate-ccw" style="width: 16px;"></i> Riset Filter
+                    </a>
+                </form>
             </div>
 
-            <div class="d-flex gap-2">
+            <script>
+                function applySort(val) {
+                    document.getElementById('sortInput').value = val;
+                    document.getElementById('filterForm').submit();
+                }
+                function applyCategory(val) {
+                    document.getElementById('categoryInput').value = val;
+                    document.getElementById('filterForm').submit();
+                }
+                // Optional: submit on search input enter is default for forms with one text input
+            </script>
+
+            <div class="d-flex gap-2 ms-auto">
                 <a href="{{ route('admin.units.create') }}" class="btn-add-custom text-decoration-none">
                     <i data-lucide="plus" style="width: 20px;"></i> Tambah Unit
                 </a>

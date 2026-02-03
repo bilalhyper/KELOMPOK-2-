@@ -51,6 +51,10 @@ class ProfileController extends Controller
 
         $orders = Order::where('user_id', $user->id)->latest()->get();
         
+        // Stats for hero
+        $totalOrders = Order::where('user_id', $user->id)->count();
+        $completedOrders = Order::where('user_id', $user->id)->where('status', 'Selesai')->count();
+
         // Counts for filter pills
         $counts = [
             'all' => $orders->count(),
@@ -59,7 +63,7 @@ class ProfileController extends Controller
             'cancelled' => $orders->where('status', 'Dibatalkan')->count(),
         ];
 
-        return view('history', compact('orders', 'counts'));
+        return view('history', compact('orders', 'counts', 'totalOrders', 'completedOrders'));
     }
 
     public function edit()
@@ -70,7 +74,11 @@ class ProfileController extends Controller
             return redirect('/')->with('error', 'User not found.');
         }
 
-        return view('profile-edit', compact('user'));
+        // Fetch stats for hero
+        $totalOrders = Order::where('user_id', $user->id)->count();
+        $completedOrders = Order::where('user_id', $user->id)->where('status', 'Selesai')->count();
+
+        return view('profile-edit', compact('user', 'totalOrders', 'completedOrders'));
     }
 
     public function update(Request $request)

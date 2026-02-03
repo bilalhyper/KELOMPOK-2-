@@ -36,13 +36,99 @@ class AdminController extends Controller
         return view('admin.trips');
     }
 
-    public function orders()
+    public function orders(Request $request)
     {
-        return view('admin.orders');
+        $query = \App\Models\Order::query();
+
+        if ($request->has('search')) {
+            $query->where('unit_name', 'like', '%' . $request->search . '%');
+        }
+
+        if ($request->has('status') && $request->status != '') {
+            $query->where('status', $request->status);
+        }
+
+        if ($request->has('sort')) {
+            if ($request->sort == 'newest') $query->latest();
+            elseif ($request->sort == 'oldest') $query->oldest();
+            elseif ($request->sort == 'price_high') $query->orderBy('total_price', 'desc');
+            elseif ($request->sort == 'price_low') $query->orderBy('total_price', 'asc');
+        } else {
+            $query->latest();
+        }
+
+        $orders = $query->get();
+        return view('admin.orders', compact('orders'));
     }
 
     public function reports()
     {
         return view('admin.reports');
+    }
+
+    public function users()
+    {
+        $admins = \App\Models\User::where('is_admin', true)->get();
+        $users = \App\Models\User::where('is_admin', false)->get();
+        return view('admin.users', compact('admins', 'users'));
+    }
+
+    public function storeUser(Request $request)
+    {
+        $validated = $request->validate([
+            'name' => 'required|string|max:255',
+            'email' => 'required|email|unique:users,email',
+            'password' => 'required|min:8',
+            'is_admin' => 'boolean'
+        ]);
+
+        $validated['password'] = \Illuminate\Support\Facades\Hash::make($request->password);
+        $validated['is_admin'] = $request->has('is_admin');
+
+        \App\Models\User::create($validated);
+
+        return back()->with('success', 'User berhasil ditambahkan!');
+    }
+
+    public function updateUser(Request $request, $id)
+    {
+        $user = \App\Models\User::findOrFail($id);
+        
+        $validated = $request->validate([
+            'name' => 'required|string|max:255',
+            'email' => 'required|email|unique:users,email,' . $id,
+            'phone' => 'nullable|string',
+            'address' => 'nullable|string',
+            'is_admin' => 'boolean'
+        ]);
+
+        $user->update($validated);
+
+        return back()->with('success', 'Data user berhasil diperbarui!');
+    }
+
+    public function deleteUser($id)
+    {
+        $user = \App\Models\User::findOrFail($id);
+        
+        // Prevent self-deletion if the admin is logged in
+        if (auth()->id() == $user->id) {
+            return back()->with('error', 'Anda tidak bisa menghapus akun sendiri!');
+        }
+
+        $user->delete();
+        return back()->with('success', 'User berhasil dihapus!');
+    }
+
+    public function resetPassword($id)
+    {
+        $user = \App\Models\User::findOrFail($id);
+        $newPassword = 'password123'; // Default reset password
+        
+        $user->update([
+            'password' => \Illuminate\Support\Facades\Hash::make($newPassword)
+        ]);
+
+        return back()->with('success', 'Password user ' . $user->name . ' telah direset menjadi: ' . $newPassword);
     }
 }

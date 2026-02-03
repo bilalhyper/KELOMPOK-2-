@@ -23,9 +23,19 @@
         <form action="{{ route('admin.trips.store') }}" method="POST" enctype="multipart/form-data">
             @csrf
             
-            <div class="form-group">
-                <label class="form-label">Nama Paket Trip</label>
-                <input type="text" name="name" class="form-control" placeholder="Contoh: Tour Bromo Sunrise" required>
+            <div class="row">
+                <div class="col-md-8">
+                    <div class="form-group">
+                        <label class="form-label">Nama Paket Trip</label>
+                        <input type="text" name="name" class="form-control" placeholder="Contoh: Tour Bromo Sunrise" required>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <label class="form-label">Kategori</label>
+                        <input type="text" name="category" class="form-control" placeholder="Contoh: Bromo">
+                    </div>
+                </div>
             </div>
 
             <div class="form-group">
