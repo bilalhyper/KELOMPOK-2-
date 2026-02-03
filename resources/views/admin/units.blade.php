@@ -279,7 +279,6 @@
         </div>
     </div>
 
-<<<<<<< HEAD
     <div class="unit-card">
         <div class="table-responsive">
             <table class="unit-table">
@@ -365,69 +364,5 @@
                 </tbody>
             </table>
         </div>
-=======
-    <div class="card">
-        <table class="mini-table unit-table">
-            <thead>
-                <tr>
-                    <th style="width: 80px; text-align: center;">Thumbnail</th>
-                    <th>Nama Unit</th>
-                    <th>Kategori</th>
-                    <th>Harga Sewa</th>
-                    <th style="text-align: center;">Status</th>
-                    <th style="text-align: center;">Opsi</th>
-                </tr>
-            </thead>
-            <tbody>
-                @forelse($units as $unit)
-                <tr>
-                    <td style="text-align: center;">
-                        <img src="{{ $unit->image_path ? asset('storage/' . $unit->image_path) : asset('images/trail-unit.jpg') }}" class="unit-img-thumb">
-                    </td>
-                    <td>
-                        <div style="font-weight: 700;">{{ $unit->name }}</div>
-                        <div style="font-size: 0.8rem; color: var(--text-muted);">ID #{{ $unit->id }}</div>
-                    </td>
-                    <td>
-                        <span class="category-tag">{{ $unit->category }}</span>
-                    </td>
-                    <td>
-                        <div class="price-tag">Rp{{ number_format($unit->price, 0, ',', '.') }}</div>
-                    </td>
-                    <td style="text-align: center;">
-                        @php 
-                            $statusClass = $unit->status === 'Ready' || $unit->status === 'Tersedia' ? 'status-active' : ($unit->status === 'Disewa' ? 'status-rented' : 'status-inactive');
-                        @endphp
-                        <span class="status-badge {{ $statusClass }}">{{ $unit->status }}</span>
-                    </td>
-                    <td>
-                        <div class="action-btns">
-                            <a href="/product/{{ $unit->id }}" target="_blank" class="btn-icon view" title="Lihat Produk" style="color: #40C057;">
-                                <i data-lucide="external-link" style="width: 16px;"></i>
-                            </a>
-                            <a href="{{ route('admin.units.edit', $unit) }}" class="btn-icon edit" title="Edit Unit">
-                                <i data-lucide="edit-3" style="width: 16px;"></i>
-                            </a>
-                            <form action="{{ route('admin.units.destroy', $unit) }}" method="POST" onsubmit="return confirm('Apakah Anda yakin ingin menghapus unit ini?')">
-                                @csrf
-                                @method('DELETE')
-                                <button type="submit" class="btn-icon delete" title="Hapus Unit">
-                                    <i data-lucide="trash-2" style="width: 16px;"></i>
-                                </button>
-                            </form>
-                        </div>
-                    </td>
-                </tr>
-                @empty
-                <tr>
-                    <td colspan="6" style="text-align: center; padding: 4rem; color: var(--text-muted);">
-                        <i data-lucide="package-search" style="width: 48px; height: 48px; margin-bottom: 1rem; opacity: 0.5;"></i>
-                        <p>Belum ada unit yang terdaftar.</p>
-                    </td>
-                </tr>
-                @endforelse
-            </tbody>
-        </table>
->>>>>>> 49f98574d3d943037768f7951182423ba008f660
     </div>
 @endsection
