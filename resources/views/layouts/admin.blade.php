@@ -172,7 +172,6 @@
             display: flex;
             align-items: center;
             padding: 0 1.5rem;
-            border-top: 3px solid var(--accent-red);
             border-bottom: 1px solid rgba(255, 255, 255, 0.1);
         }
 

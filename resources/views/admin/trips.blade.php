@@ -289,7 +289,17 @@
                         <td>{{ $loop->iteration }}</td>
                         <td>
                             <div class="trip-img-wrapper">
-                                <img src="{{ $trip->banner_path ? asset('storage/' . $trip->banner_path) : 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?q=80&w=200' }}" alt="{{ $trip->name }}">
+                                @php
+                                    $imageSrc = 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?q=80&w=200';
+                                    if ($trip->banner_path) {
+                                        if (file_exists(public_path('images/' . $trip->banner_path))) {
+                                            $imageSrc = asset('images/' . $trip->banner_path);
+                                        } else {
+                                            $imageSrc = asset('storage/' . $trip->banner_path);
+                                        }
+                                    }
+                                @endphp
+                                <img src="{{ $imageSrc }}" alt="{{ $trip->name }}">
                             </div>
                         </td>
                         <td>

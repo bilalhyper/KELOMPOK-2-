@@ -300,7 +300,22 @@
                         <td>{{ $loop->iteration }}</td>
                         <td>
                             <div class="unit-img-wrapper">
-                                <img src="{{ $unit->image_path ? asset('storage/' . $unit->image_path) : 'https://images.unsplash.com/photo-1525160354320-d8e92641c563?q=80&w=200' }}" alt="{{ $unit->name }}">
+                                @php
+                                    $imageExists = false;
+                                    if ($unit->image_path) {
+                                        $imageExists = file_exists(storage_path('app/public/' . $unit->image_path)) || file_exists(public_path('images/' . $unit->image_path));
+                                    }
+                                    
+                                    $imageSrc = 'https://images.unsplash.com/photo-1525160354320-d8e92641c563?q=80&w=200';
+                                    if ($unit->image_path) {
+                                        if (file_exists(public_path('images/' . $unit->image_path))) {
+                                            $imageSrc = asset('images/' . $unit->image_path);
+                                        } else {
+                                            $imageSrc = asset('storage/' . $unit->image_path);
+                                        }
+                                    }
+                                @endphp
+                                <img src="{{ $imageSrc }}" alt="{{ $unit->name }}">
                             </div>
                         </td>
                         <td>
