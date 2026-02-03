@@ -139,26 +139,16 @@
             align-items: center;
         }
 
-        .profile-circle {
-            width: 42px;
-            height: 42px;
-            background-color: #d8d8d8;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            transition: var(--transition);
-            color: #333;
-        }
-
-        .profile-circle:hover {
-            background-color: #e0e0e0;
-        }
-
         /* Profile Dropdown */
         .profile-dropdown {
             position: relative;
+        }
+
+        .profile-dropdown:hover .dropdown-menu {
+            display: flex; /* Changed from block to flex to match original dropdown-menu flex-direction */
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
         }
 
         .dropdown-menu {
@@ -180,6 +170,27 @@
         @keyframes slideDown {
             from { transform: translateY(-10px); opacity: 0; }
             to { transform: translateY(0); opacity: 1; }
+        }
+
+        .profile-circle {
+            width: 42px;
+            height: 42px;
+            background-color: #f1f5f9;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+            color: #333;
+            border: 2px solid transparent;
+            overflow: hidden;
+            text-decoration: none;
+        }
+
+        .profile-circle:hover {
+            border-color: #ff9800;
+            background-color: white;
         }
 
         .dropdown-menu.show {
@@ -699,30 +710,14 @@
         </div>
         
         <div class="nav-right">
-            <!-- Profile Dropdown Container -->
-            <div class="profile-dropdown">
-                <div class="profile-circle" id="profileToggle">
-                    @auth
-                        <span style="font-weight: 800; font-size: 0.85rem; color: #334155;">{{ strtoupper(substr(Auth::user()->name, 0, 1)) }}{{ strtoupper(substr(explode(' ', Auth::user()->name)[1] ?? '', 0, 1)) }}</span>
-                    @else
-                        <i data-lucide="user" style="width:24px; height:24px;"></i>
-                    @endauth
-                </div>
-                <div class="dropdown-menu" id="profileMenu">
-                    <a href="/profile" class="dropdown-item active-item">
-                        <i data-lucide="user" class="icon-purple"></i>
-                        <span>Profil Saya</span>
-                    </a>
-                    <div class="dropdown-divider"></div>
-                    <form action="{{ route('logout') }}" method="POST" style="margin: 0;">
-                        @csrf
-                        <button type="submit" class="dropdown-item logout-item" style="width: 100%; border: none; background: none; cursor: pointer; text-align: left;">
-                            <i data-lucide="log-out"></i>
-                            <span>Keluar</span>
-                        </button>
-                    </form>
-                </div>
-            </div>
+            <!-- Profile Link (Dropdown Removed) -->
+            <a href="/profile" class="profile-circle" id="profileToggle" style="text-decoration: none;">
+                @auth
+                    <span style="font-weight: 800; font-size: 0.85rem; color: #334155;">{{ strtoupper(substr(Auth::user()->name, 0, 1)) }}{{ strtoupper(substr(explode(' ', Auth::user()->name)[1] ?? '', 0, 1)) }}</span>
+                @else
+                    <i data-lucide="user" style="width:24px; height:24px;"></i>
+                @endauth
+            </a>
         </div>
     </nav>
 
@@ -976,23 +971,8 @@
                 };
             }
 
-            // Profile Dropdown Toggle
-            const profileToggle = document.getElementById('profileToggle');
-            const profileMenu = document.getElementById('profileMenu');
-            if (profileToggle && profileMenu) {
-                profileToggle.onclick = (e) => {
-                    e.stopPropagation();
-                    profileMenu.classList.toggle('show');
-                };
+            // Profile Dropdown Hover is handled via CSS
 
-                document.addEventListener('click', () => {
-                    profileMenu.classList.remove('show');
-                });
-
-                profileMenu.onclick = (e) => {
-                    e.stopPropagation();
-                };
-            }
         }
 
         function initScrollReveal() {

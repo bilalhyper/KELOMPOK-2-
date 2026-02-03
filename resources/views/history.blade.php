@@ -1,552 +1,478 @@
 @extends('layouts.app')
 
-@section('title', 'Riwayat Pemesanan')
+@section('title', 'Riwayat Pesanan - Trans19 Adventure')
 
 @section('content')
-    <div class="breadcrumbs">
-        <a href="/">HOME</a>
-        <i data-lucide="chevron-right"></i>
-        <span class="breadcrumb-current">BOOKING HISTORY</span>
+<div class="profile-dashboard-new">
+    {{-- Dashboard Body --}}
+    <div class="container-custom dashboard-layout-grid">
+        {{-- Sidebar Card --}}
+        <aside class="sidebar-dashboard-card">
+            <nav class="sidebar-menu-new">
+                <a href="/profile" class="menu-item-new">
+                    <span class="menu-icon">📊</span>
+                    <span class="menu-text">Dashboard</span>
+                </a>
+                <a href="/history" class="menu-item-new active">
+                    <span class="menu-icon">📦</span>
+                    <span class="menu-text">Riwayat Pesanan</span>
+                </a>
+                <a href="/profile/edit" class="menu-item-new">
+                    <span class="menu-icon">👤</span>
+                    <span class="menu-text">Profil Saya</span>
+                </a>
+                <a href="#" class="menu-item-new">
+                    <span class="menu-icon">⚙️</span>
+                    <span class="menu-text">Pengaturan</span>
+                </a>
+                <a href="#" class="menu-item-new">
+                    <span class="menu-icon">🔒</span>
+                    <span class="menu-text">Keamanan</span>
+                </a>
+            </nav>
+            
+            <form action="{{ route('logout') }}" method="POST" class="logout-form-sidebar">
+                @csrf
+                <button type="submit" class="logout-btn-card">
+                    <span class="logout-square">■</span>
+                    <span>Keluar</span>
+                </button>
+            </form>
+        </aside>
+
+        {{-- Main Content --}}
+        <main class="dashboard-main-content">
+            <h2 class="dashboard-title">Riwayat Pesanan</h2>
+            <p class="dashboard-subtitle">Lihat dan kelola semua pemesanan Anda</p>
+
+            {{-- Filter Tabs --}}
+            <div class="history-filter-tabs">
+                <button class="filter-tab active" data-filter="semua">
+                    Semua <span class="pill-count">{{ $counts['all'] }}</span>
+                </button>
+                <button class="filter-tab" data-filter="diproses">
+                    Diproses <span class="pill-count">{{ $counts['processing'] }}</span>
+                </button>
+                <button class="filter-tab" data-filter="selesai">
+                    Selesai <span class="pill-count">{{ $counts['completed'] }}</span>
+                </button>
+                <button class="filter-tab" data-filter="dibatalkan">
+                    Dibatalkan <span class="pill-count">{{ $counts['cancelled'] }}</span>
+                </button>
+            </div>
+
+            <div class="order-list-grid">
+                @forelse($orders as $order)
+                <div class="order-premium-card" data-status="{{ strtolower($order->status) }}">
+                    <div class="order-card-main">
+                        <div class="order-visual-box">
+                            <div class="visual-placeholder">
+                                <span>CRF 150L</span>
+                            </div>
+                        </div>
+                        <div class="order-info-col">
+                            <h3 class="order-unit-name">{{ $order->unit_name }}</h3>
+                            <p class="order-date-range">
+                                {{ \Carbon\Carbon::parse($order->start_date)->translatedFormat('d M Y') }} - 
+                                {{ $order->end_date ? \Carbon\Carbon::parse($order->end_date)->translatedFormat('d M Y') : 'Selesai' }}
+                                @if($order->end_date)
+                                ({{ \Carbon\Carbon::parse($order->start_date)->diffInDays($order->end_date) }} Hari)
+                                @endif
+                            </p>
+                            
+                            <div class="order-meta-grid">
+                                <div class="meta-item-box">
+                                    <i data-lucide="hash" class="icon-purple"></i>
+                                    <span>{{ $order->order_id }}</span>
+                                </div>
+                                <div class="meta-item-box">
+                                    <i data-lucide="calendar" class="icon-blue"></i>
+                                    <span>{{ $order->created_at->translatedFormat('d M Y, H:i') }}</span>
+                                </div>
+                                <div class="meta-item-box">
+                                    <i data-lucide="wallet" class="icon-gray"></i>
+                                    <span>{{ $order->payment_method ?? 'Transfer Bank BCA' }}</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="order-status-col">
+                            @php
+                                $statusSlug = strtolower($order->status);
+                                $statusClass = $statusSlug == 'diproses' ? 'status-diproses' : ($statusSlug == 'selesai' ? 'status-selesai' : 'status-batal');
+                                $statusIcon = $statusSlug == 'diproses' ? 'hourglass' : ($statusSlug == 'selesai' ? 'check-circle' : 'x-circle');
+                            @endphp
+                            <div class="status-badge-premium {{ $statusClass }}">
+                                <i data-lucide="{{ $statusIcon }}"></i>
+                                <span>{{ $order->status }}</span>
+                            </div>
+                            <div class="order-price-bold">
+                                Rp {{ number_format($order->total_price, 0, ',', '.') }}
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="order-actions-row">
+                        @if($statusSlug == 'diproses')
+                            <button class="btn-action orange-fill">
+                                <i data-lucide="upload-cloud"></i> Upload Bukti
+                            </button>
+                            <button class="btn-action dark-outline">
+                                <i data-lucide="eye"></i> Detail
+                            </button>
+                            <button class="btn-action red-outline">
+                                <i data-lucide="x"></i> Batalkan
+                            </button>
+                        @elseif($statusSlug == 'selesai')
+                            <button class="btn-action orange-fill">
+                                <i data-lucide="refresh-cw"></i> Pesan Lagi
+                            </button>
+                            <button class="btn-action dark-outline">
+                                <i data-lucide="file-text"></i> Invoice
+                            </button>
+                            <button class="btn-action dark-outline">
+                                <i data-lucide="eye"></i> Detail
+                            </button>
+                            <button class="btn-action dark-outline star-btn">
+                                <i data-lucide="star" class="icon-yellow"></i> Review
+                            </button>
+                        @else
+                            <button class="btn-action dark-outline">
+                                <i data-lucide="eye"></i> Detail
+                            </button>
+                        @endif
+                    </div>
+                </div>
+                @empty
+                <div class="empty-orders-view">
+                    <p>Belum ada riwayat pesanan.</p>
+                </div>
+                @endforelse
+            </div>
+        </main>
     </div>
+</div>
 
-    <main class="history-main">
-        <div class="history-header">
-            <div class="header-glass">
-                <div class="header-left">
-                    <h1 class="header-title">Riwayat Booking</h1>
-                    <p class="header-subtitle">Pantau dan kelola jadwal petualanganmu di satu tempat.</p>
-                </div>
-                <div class="search-box-premium">
-                    <i data-lucide="search"></i>
-                    <input type="text" placeholder="Cari ID Pesanan atau Nama Unit..." id="historySearch">
-                </div>
-            </div>
-        </div>
+<style>
+    /* Force Body Background */
+    body {
+        background-color: #0A0A0A !important;
+    }
 
-        <div class="order-list-container">
-            <!-- Order Card 1 (Active/Processing) -->
-            <div class="order-glass-card" data-status="processing">
-                <div class="card-glow"></div>
-                <div class="card-header">
-                    <div class="header-main-info">
-                        <div class="category-tag trail">TRAIL RENTAL</div>
-                        <span class="order-id">ID: #TR19-092501</span>
-                    </div>
-                    <div class="status-badge processing">
-                        <span class="dot pulse"></span>
-                        Sedang Diproses
-                    </div>
-                </div>
-                <div class="card-content">
-                    <div class="item-visual">
-                        <img src="https://images.unsplash.com/photo-1599819811279-d5ad9cccf838?q=80&w=300&auto=format&fit=crop" alt="Honda CRF 150">
-                    </div>
-                    <div class="item-text">
-                        <h3 class="unit-name">Trail Honda CRF 150 - Adventure Pack</h3>
-                        <div class="meta-info">
-                            <span class="meta-item"><i data-lucide="calendar"></i> 09 Sep 2026</span>
-                            <span class="meta-item"><i data-lucide="clock"></i> 1 Hari Sewa</span>
-                            <span class="meta-item"><i data-lucide="user"></i> Tanpa Driver</span>
-                        </div>
-                    </div>
-                    <div class="item-pricing">
-                        <span class="price-label">Total Pembayaran</span>
-                        <span class="price-value">Rp250.000</span>
-                    </div>
-                </div>
-                <div class="card-actions">
-                    <p class="footnote">Pesanan Anda sedang dalam verifikasi admin.</p>
-                    <div class="button-group">
-                        <button class="btn-secondary-glass"><i data-lucide="file-text"></i> Rincian</button>
-                        <button class="btn-primary-gradient">Hubungi Admin</button>
-                    </div>
-                </div>
-            </div>
+    /* Hide Global Elements */
+    .navbar-main, footer {
+        display: none !important;
+    }
 
-            <!-- Order Card 2 (Completed) -->
-            <div class="order-glass-card" data-status="completed">
-                <div class="card-header">
-                    <div class="header-main-info">
-                        <div class="category-tag jeep">JEEP BROMO</div>
-                        <span class="order-id">ID: #TR19-083042</span>
-                    </div>
-                    <div class="status-badge completed">
-                        <span class="dot"></span>
-                        Selesai
-                    </div>
-                </div>
-                <div class="card-content">
-                    <div class="item-visual">
-                        <img src="https://images.unsplash.com/photo-1533560205cf0-0e786b402927?q=80&w=300&auto=format&fit=crop" alt="Jeep Bromo">
-                    </div>
-                    <div class="item-text">
-                        <h3 class="unit-name">Paket Jeep Bromo Sunrise - Private Tour</h3>
-                        <div class="meta-info">
-                            <span class="meta-item"><i data-lucide="calendar"></i> 30 Agt 2026</span>
-                            <span class="meta-item"><i data-lucide="map-pin"></i> Penjemputan Malkot</span>
-                        </div>
-                    </div>
-                    <div class="item-pricing">
-                        <span class="price-label">Telah Dibayar</span>
-                        <span class="price-value">Rp850.000</span>
-                    </div>
-                </div>
-                <div class="card-actions">
-                    <p class="footnote">Terima kasih telah berpetualang bersama kami!</p>
-                    <div class="button-group">
-                        <button class="btn-secondary-glass">Beri Penilaian</button>
-                        <button class="btn-outline-white">Booking Lagi</button>
-                    </div>
-                </div>
-            </div>
+    .profile-dashboard-new {
+        background-color: #0A0A0A;
+        min-height: 100vh;
+        color: #fff;
+        font-family: 'Poppins', sans-serif;
+        padding-top: 50px;
+        padding-bottom: 80px;
+    }
 
-            <!-- Order Card 3 (Unpaid) -->
-            <div class="order-glass-card" data-status="unpaid">
-                <div class="card-header">
-                    <div class="header-main-info">
-                        <div class="category-tag trip">PAKET TRIP</div>
-                        <span class="order-id">ID: #TR19-091588</span>
-                    </div>
-                    <div class="status-badge unpaid">
-                        <span class="dot pulse-red"></span>
-                        Menunggu Pembayaran
-                    </div>
-                </div>
-                <div class="card-content">
-                    <div class="item-visual">
-                        <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?q=80&w=300&auto=format&fit=crop" alt="Kawah Ijen">
-                    </div>
-                    <div class="item-text">
-                        <h3 class="unit-name">Eksplorasi Kawah Ijen - 2D1N Experience</h3>
-                        <div class="meta-info">
-                            <span class="meta-item"><i data-lucide="calendar"></i> 15 Sep 2026</span>
-                            <span class="meta-item"><i data-lucide="users"></i> 2 Peserta</span>
-                        </div>
-                    </div>
-                    <div class="item-pricing">
-                        <span class="price-label">Sisa Tagihan</span>
-                        <span class="price-value underline">Rp2.400.000</span>
-                    </div>
-                </div>
-                <div class="card-actions warning">
-                    <p class="footnote warning-text"><i data-lucide="alert-circle" style="width:14px"></i> Selesaikan pembayaran sebelum hari H untuk mengamankan slot.</p>
-                    <div class="button-group">
-                        <button class="btn-danger-glass">Batalkan</button>
-                        <button class="btn-primary-gradient">Bayar Sekarang</button>
-                    </div>
-                </div>
-            </div>
-        </div>
+    .container-custom {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 4%;
+    }
 
-        <!-- Empty State (Hidden) -->
-        <div class="empty-state-modern" style="display: none;">
-            <div class="empty-icon-box">
-                <i data-lucide="package-search"></i>
-            </div>
-            <h2>Belum ada riwayat booking</h2>
-            <p>Jelajahi unit kami dan mulai petualanganmu hari ini!</p>
-            <a href="/#products-section" class="btn-primary-gradient">Mulai Cari Unit</a>
-        </div>
-    </main>
-@endsection
+    .dashboard-layout-grid {
+        display: grid;
+        grid-template-columns: 280px 1fr;
+        gap: 40px;
+        align-items: start;
+    }
 
-@section('styles')
-    <style>
-        :root {
-            --glass-bg: rgba(255, 255, 255, 0.7);
-            --glass-border: rgba(255, 255, 255, 0.4);
-            --primary-gradient: linear-gradient(135deg, #FF8C00 0%, #F15A24 100%);
-            --dark-surface: #0e0e11;
-            --text-primary: #1a1a1a;
-            --text-secondary: #666;
-            --processing-color: #f1c40f;
-            --completed-color: #2ecc71;
-            --unpaid-color: #e74c3c;
-        }
+    /* Sidebar Card */
+    .sidebar-dashboard-card {
+        background: #111;
+        border-radius: 20px;
+        padding: 25px;
+        border: 1px solid rgba(255,255,255,0.05);
+        position: sticky;
+        top: 50px;
+    }
 
-        .history-main {
-            max-width: 1100px;
-            margin: 0 auto;
-            padding: 2rem 5% 6rem 5%;
-        }
+    .sidebar-menu-new {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        margin-bottom: 30px;
+    }
 
-        /* Header Styles */
-        .history-header {
-            margin-bottom: 3rem;
-        }
+    .menu-item-new {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        padding: 14px 20px;
+        border-radius: 14px;
+        text-decoration: none;
+        color: #999;
+        font-weight: 700;
+        transition: 0.3s;
+    }
 
-        .header-glass {
-            background: var(--glass-bg);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border: 1px solid var(--glass-border);
-            border-radius: 24px;
-            padding: 2.5rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.03);
-        }
+    .menu-item-new:hover {
+        background: rgba(255,255,255,0.03);
+        color: #fff;
+    }
 
-        .header-title {
-            font-size: 2.2rem;
-            font-weight: 800;
-            color: var(--text-primary);
-            margin-bottom: 0.5rem;
-            letter-spacing: -0.5px;
-        }
+    .menu-item-new.active {
+        background: #FF7E3D;
+        color: #fff;
+    }
 
-        .header-subtitle {
-            color: var(--text-secondary);
-            font-size: 1rem;
-        }
+    .menu-icon {
+        font-size: 1.3rem;
+    }
 
-        .search-box-premium {
-            background: white;
-            border: 1px solid #eee;
-            border-radius: 16px;
-            display: flex;
-            align-items: center;
-            padding: 0 1.2rem;
-            width: 350px;
-            height: 54px;
-            transition: all 0.3s ease;
-        }
+    .logout-btn-card {
+        width: 100%;
+        background: transparent;
+        border: 1px solid #ef4444;
+        color: #ef4444;
+        padding: 12px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: 0.3s;
+    }
 
-        .search-box-premium:focus-within {
-            border-color: #FF8BA7;
-            box-shadow: 0 0 0 4px rgba(255, 139, 167, 0.1);
-        }
+    .logout-btn-card:hover {
+        background: rgba(239, 68, 68, 0.1);
+    }
 
-        .search-box-premium i {
-            color: #999;
-            width: 20px;
-            margin-right: 12px;
-        }
+    /* Main Content */
+    .dashboard-main-content {
+        background-color: #0A0A0A;
+    }
 
-        .search-box-premium input {
-            border: none;
-            outline: none;
-            width: 100%;
-            font-size: 0.95rem;
-            color: var(--text-primary);
-        }
+    .dashboard-title {
+        font-size: 2.2rem;
+        font-weight: 800;
+        margin-bottom: 5px;
+    }
 
-        /* Order Cards */
-        .order-list-container {
-            display: flex;
-            flex-direction: column;
-            gap: 1.5rem;
-        }
+    .dashboard-subtitle {
+        color: #777;
+        margin-bottom: 35px;
+        font-size: 1.1rem;
+    }
 
-        .order-glass-card {
-            background: white;
-            border: 1px solid #f0f0f0;
-            border-radius: 24px;
-            overflow: hidden;
-            position: relative;
-            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
-        }
+    /* Filter Tabs */
+    .history-filter-tabs {
+        display: flex;
+        gap: 15px;
+        margin-bottom: 35px;
+    }
 
-        .order-glass-card:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 20px 40px rgba(0,0,0,0.06);
-            border-color: #e0e0e0;
-        }
+    .filter-tab {
+        background: #111;
+        border: 1px solid rgba(255,255,255,0.05);
+        color: #fff;
+        padding: 10px 25px;
+        border-radius: 50px;
+        font-weight: 700;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        transition: 0.3s;
+    }
 
-        .card-header {
-            padding: 1.5rem 2rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border-bottom: 1px solid #f5f5f5;
-        }
+    .filter-tab.active {
+        background: #FF7E3D;
+        border-color: #FF7E3D;
+    }
 
-        .header-main-info {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
+    .pill-count {
+        background: rgba(255,255,255,0.1);
+        padding: 2px 10px;
+        border-radius: 20px;
+        font-size: 0.85rem;
+    }
 
-        .category-tag {
-            font-size: 0.7rem;
-            font-weight: 700;
-            padding: 4px 10px;
-            border-radius: 6px;
-            letter-spacing: 0.5px;
-        }
+    .filter-tab.active .pill-count {
+        background: rgba(255,255,255,0.2);
+    }
 
-        .category-tag.trail { background: #E3F2FD; color: #1976D2; }
-        .category-tag.jeep { background: #FFF3E0; color: #F57C00; }
-        .category-tag.trip { background: #E0F2F1; color: #00796B; }
+    /* Order Cards - MATCHING IMAGE */
+    .order-list-grid {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
 
-        .order-id {
-            font-family: 'Outfit', sans-serif;
-            font-size: 0.85rem;
-            color: #999;
-            font-weight: 600;
-        }
+    .order-premium-card {
+        background: #111;
+        border-radius: 24px;
+        border: 1px solid rgba(255,255,255,0.05);
+        overflow: hidden;
+        transition: 0.3s;
+    }
 
-        .status-badge {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            font-size: 0.85rem;
-            font-weight: 600;
-            padding: 6px 14px;
-            border-radius: 50px;
-        }
+    .order-card-main {
+        padding: 30px;
+        display: flex;
+        gap: 25px;
+        border-bottom: 1px solid rgba(255,255,255,0.03);
+    }
 
-        .status-badge.processing { background: #FEF9E7; color: #D4AC0D; }
-        .status-badge.completed { background: #EBFAF2; color: #27AE60; }
-        .status-badge.unpaid { background: #FDEDEC; color: #C0392B; }
+    .order-visual-box {
+        width: 120px;
+        height: 120px;
+        background: #181818;
+        border-radius: 16px;
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
 
-        .dot {
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            background: currentColor;
-        }
+    .visual-placeholder span {
+        font-size: 0.8rem;
+        font-weight: 700;
+        color: #444;
+        text-transform: uppercase;
+    }
 
-        .pulse { animation: pulseAnim 2s infinite; }
-        .pulse-red { animation: pulseRedAnim 2s infinite; }
+    .order-info-col {
+        flex: 1;
+    }
 
-        @keyframes pulseAnim {
-            0% { box-shadow: 0 0 0 0 rgba(212, 172, 13, 0.4); }
-            70% { box-shadow: 0 0 0 10px rgba(212, 172, 13, 0); }
-            100% { box-shadow: 0 0 0 0 rgba(212, 172, 13, 0); }
-        }
+    .order-unit-name {
+        font-size: 1.4rem;
+        font-weight: 800;
+        margin-bottom: 5px;
+    }
 
-        @keyframes pulseRedAnim {
-            0% { box-shadow: 0 0 0 0 rgba(192, 57, 43, 0.4); }
-            70% { box-shadow: 0 0 0 10px rgba(192, 57, 43, 0); }
-            100% { box-shadow: 0 0 0 0 rgba(192, 57, 43, 0); }
-        }
+    .order-date-range {
+        color: #777;
+        font-size: 1rem;
+        margin-bottom: 25px;
+    }
 
-        .card-content {
-            padding: 2rem;
-            display: flex;
-            gap: 2rem;
-            align-items: center;
-        }
+    .order-meta-grid {
+        display: flex;
+        gap: 25px;
+        flex-wrap: wrap;
+    }
 
-        .item-visual {
-            width: 140px;
-            height: 100px;
-            border-radius: 16px;
-            overflow: hidden;
-            flex-shrink: 0;
-            background: #fcfcfd;
-        }
+    .meta-item-box {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 0.95rem;
+        color: #aaa;
+    }
 
-        .item-visual img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
+    .meta-item-box i {
+        width: 18px;
+        height: 18px;
+    }
 
-        .item-text {
-            flex: 1;
-        }
+    .icon-purple { color: #a78bfa; }
+    .icon-blue { color: #60a5fa; }
+    .icon-gray { color: #94a3b8; }
+    .icon-yellow { color: #fbbf24; }
 
-        .unit-name {
-            font-size: 1.3rem;
-            font-weight: 700;
-            color: var(--text-primary);
-            margin-bottom: 0.8rem;
-        }
+    .order-status-col {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        justify-content: space-between;
+    }
 
-        .meta-info {
-            display: flex;
-            gap: 20px;
-            flex-wrap: wrap;
-        }
+    .status-badge-premium {
+        padding: 8px 18px;
+        border-radius: 50px;
+        font-size: 0.9rem;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        text-transform: capitalize;
+    }
 
-        .meta-item {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            font-size: 0.85rem;
-            color: var(--text-secondary);
-        }
+    .status-diproses { border: 1.5px solid #d97706; color: #fbbf24; }
+    .status-selesai { border: 1.5px solid #059669; color: #34d399; }
+    .status-batal { border: 1.5px solid #dc2626; color: #ef4444; }
 
-        .meta-item i {
-            width: 16px;
-            height: 16px;
-            color: #999;
-        }
+    .status-badge-premium i { width: 16px; height: 16px; }
 
-        .item-pricing {
-            display: flex;
-            flex-direction: column;
-            align-items: flex-end;
-            min-width: 180px;
-        }
+    .order-price-bold {
+        font-size: 1.8rem;
+        font-weight: 800;
+        color: #FF7E3D;
+        letter-spacing: -0.5px;
+    }
 
-        .price-label {
-            font-size: 0.8rem;
-            color: #999;
-            margin-bottom: 4px;
-        }
+    .order-actions-row {
+        background: rgba(255,255,255,0.01);
+        padding: 20px 30px;
+        display: flex;
+        gap: 15px;
+    }
 
-        .price-value {
-            font-size: 1.4rem;
-            font-weight: 800;
-            color: var(--text-primary);
-        }
+    .btn-action {
+        padding: 12px 25px;
+        border-radius: 12px;
+        font-weight: 700;
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 0.95rem;
+        transition: 0.3s;
+        cursor: pointer;
+    }
 
-        .price-value.underline {
-            color: #C0392B;
-        }
+    .btn-action i { width: 18px; height: 18px; }
 
-        .card-actions {
-            padding: 1.2rem 2rem;
-            background: #fbfbfb;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border-top: 1px solid #f0f0f0;
-        }
+    .orange-fill { background: #FF7E3D; color: #fff; border: none; }
+    .dark-outline { background: #1f1f21; border: 1px solid #333; color: #fff; }
+    .red-outline { background: transparent; border: 1px solid #ef4444; color: #ef4444; }
 
-        .footnote {
-            font-size: 0.85rem;
-            color: #888;
-        }
+    .btn-action:hover {
+        transform: translateY(-3px);
+        filter: brightness(1.1);
+    }
 
-        .warning-text {
-            color: #C0392B;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            font-weight: 500;
-        }
-
-        .button-group {
-            display: flex;
-            gap: 12px;
-        }
-
-        /* Buttons */
-        .btn-primary-gradient {
-            background: var(--primary-gradient);
-            color: white;
-            border: none;
-            padding: 10px 24px;
-            border-radius: 12px;
-            font-weight: 700;
-            font-size: 0.9rem;
-            cursor: pointer;
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
-            box-shadow: 0 4px 15px rgba(241, 90, 36, 0.3);
-        }
-
-        .btn-primary-gradient:hover {
-            transform: scale(1.03);
-            box-shadow: 0 8px 25px rgba(241, 90, 36, 0.4);
-        }
-
-        .btn-secondary-glass {
-            background: rgba(0,0,0,0.04);
-            color: #333;
-            border: 1px solid rgba(0,0,0,0.05);
-            padding: 10px 20px;
-            border-radius: 12px;
-            font-weight: 600;
-            font-size: 0.9rem;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            transition: all 0.2s;
-        }
-
-        .btn-secondary-glass:hover {
-            background: rgba(0,0,0,0.08);
-        }
-
-        .btn-outline-white {
-            background: transparent;
-            color: #333;
-            border: 1px solid #ddd;
-            padding: 10px 24px;
-            border-radius: 12px;
-            font-weight: 600;
-            font-size: 0.9rem;
-            cursor: pointer;
-            transition: all 0.2s;
-        }
-
-        .btn-outline-white:hover {
-            border-color: #333;
-            background: rgba(0,0,0,0.02);
-        }
-
-        .btn-danger-glass {
-            background: transparent;
-            color: #C0392B;
-            border: 1px solid #FFEBEE;
-            padding: 10px 20px;
-            border-radius: 12px;
-            font-weight: 600;
-            font-size: 0.9rem;
-            cursor: pointer;
-            transition: all 0.2s;
-        }
-
-        .btn-danger-glass:hover {
-            background: #FFF5F5;
-            border-color: #C0392B;
-        }
-
-        /* Mobile Adjustments */
-        @media (max-width: 850px) {
-            .header-glass {
-                flex-direction: column;
-                text-align: center;
-                gap: 1.5rem;
-            }
-            .search-box-premium {
-                width: 100%;
-            }
-            .card-content {
-                flex-direction: column;
-                text-align: center;
-            }
-            .item-pricing {
-                align-items: center;
-            }
-            .card-actions {
-                flex-direction: column;
-                gap: 1rem;
-            }
-            .footnote {
-                text-align: center;
-            }
-            .button-group {
-                width: 100%;
-            }
-            .button-group button {
-                flex: 1;
-            }
-        }
-    </style>
+    .empty-orders-view {
+        background: #111;
+        padding: 60px;
+        border-radius: 24px;
+        text-align: center;
+        color: #666;
+        border: 1px dashed rgba(255,255,255,0.05);
+    }
+</style>
 @endsection
 
 @section('scripts')
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            lucide.createIcons();
-            
-            // Basic search functionality
-            const searchInput = document.getElementById('historySearch');
-            const cards = document.querySelectorAll('.order-glass-card');
-            
-            searchInput.addEventListener('input', (e) => {
-                const term = e.target.value.toLowerCase();
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        lucide.createIcons();
+
+        const tabs = document.querySelectorAll('.filter-tab');
+        const cards = document.querySelectorAll('.order-premium-card');
+
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                const filter = tab.dataset.filter;
+                
+                tabs.forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+
                 cards.forEach(card => {
-                    const text = card.textContent.toLowerCase();
-                    if (text.includes(term)) {
+                    const status = card.dataset.status;
+                    if (filter === 'semua' || status === filter) {
                         card.style.display = 'block';
                     } else {
                         card.style.display = 'none';
@@ -554,5 +480,6 @@
                 });
             });
         });
-    </script>
+    });
+</script>
 @endsection

@@ -8,6 +8,8 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\Admin\UnitController;
 use App\Http\Controllers\Admin\TripController;
 
+use App\Http\Controllers\ProfileController;
+
 Route::get('/', [ProductController::class, 'index']);
 Route::get('/products', [ProductController::class, 'products']);
 Route::get('/product/{id}', [ProductController::class, 'show']);
@@ -19,12 +21,10 @@ Route::get('/category/{slug}', [ProductController::class, 'category']);
 Route::get('/contact', function() {
     return view('contact');
 });
-Route::get('/profile', function() {
-    return view('profile');
-});
-Route::get('/history', function() {
-    return view('history');
-});
+
+Route::get('/profile', [ProfileController::class, 'index'])->name('profile');
+Route::get('/history', [ProfileController::class, 'history'])->name('history');
+Route::get('/profile/edit', [ProfileController::class, 'edit'])->name('profile.edit');
 
 Route::middleware(['guest'])->group(function () {
     Route::get('/login', [AuthController::class, 'showLogin'])->name('login');

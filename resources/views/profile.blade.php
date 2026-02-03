@@ -3,593 +3,636 @@
 @section('title', 'Profil Saya - Trans19 Adventure')
 
 @section('content')
-<div class="profile-page-wrapper">
-    {{-- Header Section - Exact match to image --}}
-    <header class="profile-header-new">
-        <div class="container">
-            <div class="header-content-new">
-                <div class="avatar-cell">
-                    <div class="avatar-ring">
-                        <div class="avatar-main">
-                            @auth
-                                <span>{{ strtoupper(substr(Auth::user()->name, 0, 1)) }}{{ strtoupper(substr(explode(' ', Auth::user()->name)[1] ?? '', 0, 1)) }}</span>
-                            @else
-                                <span>JD</span>
-                            @endauth
-                        </div>
-                        <div class="avatar-sub-icon">
-                            <i data-lucide="camera"></i>
-                        </div>
+<div class="profile-dashboard-new">
+    {{-- Hero Section --}}
+    <section class="profile-hero-section">
+        <div class="container-custom">
+            <div class="hero-flex">
+                <div class="avatar-wrapper">
+                    <div class="avatar-main-orange">
+                        @auth
+                            <span>{{ strtoupper(substr(Auth::user()->name, 0, 1)) }}{{ strtoupper(substr(explode(' ', Auth::user()->name)[1] ?? '', 0, 1)) }}</span>
+                        @else
+                            <span>JD</span>
+                        @endauth
+                    </div>
+                    <div class="avatar-camera">
+                        <i data-lucide="camera"></i>
                     </div>
                 </div>
-                <div class="info-cell">
-                    <h1 class="user-title-new">{{ Auth::user()->name ?? 'John Doe' }}</h1>
-                    <p class="user-email-new">{{ Auth::user()->email ?? 'john.doe@email.com' }}</p>
+                <div class="hero-text-box">
+                    <h1 class="user-display-name">{{ Auth::user()->name ?? 'John Doe' }}</h1>
+                    <p class="user-display-email">{{ Auth::user()->email ?? 'john.doe@email.com' }}</p>
                     
-                    <div class="premium-badge-new">
-                        <i data-lucide="star" class="star-fill"></i>
+                    <div class="premium-badge-pill">
+                        <i data-lucide="star" class="star-icon-small"></i>
                         <span>Member Premium</span>
                     </div>
 
-                    <div class="stats-row-new">
-                        <div class="stat-item-new">
-                            <span class="stat-num">15</span>
-                            <span class="stat-desc">Total Pesanan</span>
+                    <div class="hero-stats-row">
+                        <div class="hero-stat-item">
+                            <span class="stat-value-big">{{ $totalOrders }}</span>
+                            <span class="stat-label-small">Total Pesanan</span>
                         </div>
-                        <div class="stat-item-new">
-                            <span class="stat-num">12</span>
-                            <span class="stat-desc">Selesai</span>
+                        <div class="hero-stat-item">
+                            <span class="stat-value-big">{{ $completedOrders }}</span>
+                            <span class="stat-label-small">Selesai</span>
                         </div>
-                        <div class="stat-item-new">
-                            <div class="rating-flex">
-                                <i data-lucide="star" class="star-rating"></i>
-                                <span class="stat-num">4.9</span>
+                        <div class="hero-stat-item">
+                            <div class="rating-flex-hero">
+                                <i data-lucide="star" class="star-yellow-fill"></i>
+                                <span class="stat-value-big">4.9</span>
                             </div>
-                            <span class="stat-desc">Rating</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </header>
-
-    {{-- Dashboard Main Area --}}
-    <main class="dashboard-area-new">
-        <div class="container">
-            <div class="dashboard-layout-new">
-                {{-- Sidebar --}}
-                <aside class="sidebar-new">
-                    <div class="sidebar-menu-wrapper">
-                        <a href="#" class="sidebar-box active">
-                            <span>Dashboard</span>
-                        </a>
-                        <a href="/history" class="sidebar-box">
-                            <span>Riwayat Pesanan</span>
-                        </a>
-                        <a href="#" class="sidebar-box">
-                            <span>Profil Saya</span>
-                        </a>
-                        
-                        <form action="{{ route('logout') }}" method="POST" class="logout-form-new">
-                            @csrf
-                            <button type="submit" class="sidebar-box logout-box">
-                                <span>Keluar</span>
-                            </button>
-                        </form>
-                    </div>
-                </aside>
-
-                {{-- Content --}}
-                <div class="content-panel-new">
-                    <h2 class="section-heading-new">Dashboard</h2>
-                    <p class="section-welcome-new">Selamat datang kembali, {{ explode(' ', Auth::user()->name ?? 'John')[0] }}!</p>
-
-                    <div class="cards-grid-new">
-                        <div class="dash-item-new">
-                            <div class="icon-wrap-new orange">
-                                📦
-                            </div>
-                            <div class="text-wrap-new">
-                                <span class="label-new">Pesanan Aktif</span>
-                                <span class="val-new">3</span>
-                            </div>
-                        </div>
-                        <div class="dash-item-new">
-                            <div class="icon-wrap-new blue">
-                                ⏳
-                            </div>
-                            <div class="text-wrap-new">
-                                <span class="label-new">Menunggu</span>
-                                <span class="val-new">1</span>
-                            </div>
-                        </div>
-                        <div class="dash-item-new">
-                            <div class="icon-wrap-new green">
-                                ✅
-                            </div>
-                            <div class="text-wrap-new">
-                                <span class="label-new">Berhasil</span>
-                                <span class="val-new">12</span>
-                            </div>
-                        </div>
-                        <div class="dash-item-new">
-                            <div class="icon-wrap-new yellow">
-                                💰
-                            </div>
-                            <div class="text-wrap-new">
-                                <span class="label-new">Total Saldo</span>
-                                <span class="val-new">Rp 1.250k</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    {{-- Pesanan Terbaru Section --}}
-                    <div class="recent-orders-section">
-                        <h3 class="section-subheading-new">
-                            📋 Pesanan Terbaru
-                        </h3>
-                        
-                        <div class="order-card-new active-order">
-                            <div class="order-info-new">
-                                <h4 class="order-unit-name">CRF 150L</h4>
-                                <p class="order-meta">2 Mei 2024 - 5 Mei 2024 • ID: TRN1900419</p>
-                                <span class="order-price-new">Rp 1.450.000</span>
-                            </div>
-                            <div class="order-actions-new">
-                                <span class="status-tag processing">Diproses</span>
-                                <a href="#" class="btn-detail-order detail-orange">Lihat Detail</a>
-                            </div>
-                        </div>
-
-                        <div class="order-card-new">
-                            <div class="order-info-new">
-                                <h4 class="order-unit-name">CRF 150L</h4>
-                                <p class="order-meta">15 Apr 2024 - 17 Apr 2024 • ID: TRN1900008</p>
-                                <span class="order-price-new">Rp 750.000</span>
-                            </div>
-                            <div class="order-actions-new">
-                                <span class="status-tag completed">Selesai</span>
-                                <a href="#" class="btn-detail-order detail-gray">Lihat Detail</a>
-                            </div>
-                        </div>
-                    </div>
-
-                    {{-- Quick Actions Section --}}
-                    <div class="quick-actions-section">
-                        <h3 class="section-subheading-new">
-                            🎯 Quick Actions
-                        </h3>
-                        <div class="actions-grid-new">
-                            <a href="/unit-rental?filter=trail" class="action-btn-new orange">
-                                🏍️ Rental Trail
-                            </a>
-                            <a href="/unit-rental?filter=jeep" class="action-btn-new orange">
-                                🚙 Rental Jeep
-                            </a>
-                            <a href="/paket-trip" class="action-btn-new gray">
-                                🎒 Paket Wisata
-                            </a>
-                            <a href="/history" class="action-btn-new gray">
-                                📦 Lihat Semua Pesanan
-                            </a>
+                            <span class="stat-label-small">Rating</span>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
-    </main>
+    </section>
+
+    {{-- Dashboard Body --}}
+    <div class="container-custom dashboard-layout-grid">
+        {{-- Sidebar Card --}}
+        <aside class="sidebar-dashboard-card">
+            <nav class="sidebar-menu-new">
+                <a href="/profile" class="menu-item-new active">
+                    <span class="menu-icon">📊</span>
+                    <span class="menu-text">Dashboard</span>
+                </a>
+                <a href="/history" class="menu-item-new">
+                    <span class="menu-icon">📦</span>
+                    <span class="menu-text">Riwayat Pesanan</span>
+                </a>
+                <a href="/profile/edit" class="menu-item-new">
+                    <span class="menu-icon">👤</span>
+                    <span class="menu-text">Profil Saya</span>
+                </a>
+                <a href="#" class="menu-item-new">
+                    <span class="menu-icon">⚙️</span>
+                    <span class="menu-text">Pengaturan</span>
+                </a>
+                <a href="#" class="menu-item-new">
+                    <span class="menu-icon">🔒</span>
+                    <span class="menu-text">Keamanan</span>
+                </a>
+            </nav>
+            
+            <form action="{{ route('logout') }}" method="POST" class="logout-form-sidebar">
+                @csrf
+                <button type="submit" class="logout-btn-card">
+                    <span class="logout-square">■</span>
+                    <span>Keluar</span>
+                </button>
+            </form>
+        </aside>
+
+        {{-- Main Content --}}
+        <main class="dashboard-main-content">
+            <h2 class="dashboard-title">Dashboard</h2>
+            <p class="dashboard-subtitle">Selamat datang kembali, {{ explode(' ', Auth::user()->name ?? 'John')[0] }}!</p>
+
+            <div class="dashboard-stats-grid">
+                <div class="dash-stat-box">
+                    <span class="dash-emoji">📦</span>
+                    <h3 class="dash-stat-val">{{ $totalOrders }}</h3>
+                    <span class="dash-stat-lbl">Total Pesanan</span>
+                </div>
+                <div class="dash-stat-box">
+                    <span class="dash-emoji">⌛</span>
+                    <h3 class="dash-stat-val">{{ $processingOrders }}</h3>
+                    <span class="dash-stat-lbl">Sedang Berjalan</span>
+                </div>
+                <div class="dash-stat-box">
+                    <span class="dash-emoji">✅</span>
+                    <h3 class="dash-stat-val">{{ $completedOrders }}</h3>
+                    <span class="dash-stat-lbl">Selesai</span>
+                </div>
+                <div class="dash-stat-box">
+                    <span class="dash-emoji">💰</span>
+                    <h3 class="dash-stat-val">Rp{{ number_format($totalTransaction / 1000000, 1) }}Jt</h3>
+                    <span class="dash-stat-lbl">Total Transaksi</span>
+                </div>
+            </div>
+
+            {{-- Pesanan Terbaru Section --}}
+            <div class="recent-orders-card">
+                <h3 class="card-title-with-emoji">📋 Pesanan Terbaru</h3>
+                
+                @forelse($recentOrders as $order)
+                <div class="order-item-card-full">
+                    <div class="order-item-left">
+                        <h4 class="order-unit-title">{{ $order->unit_name }}</h4>
+                        <p class="order-meta-text">
+                            {{ \Carbon\Carbon::parse($order->start_date)->translatedFormat('d M Y') }} - 
+                            {{ $order->end_date ? \Carbon\Carbon::parse($order->end_date)->translatedFormat('d M Y') : 'Selesai' }} 
+                            • ID: {{ $order->order_id }}
+                        </p>
+                        <span class="order-price-display">Rp {{ number_format($order->total_price, 0, ',', '.') }}</span>
+                    </div>
+                    <div class="order-item-right">
+                        <div class="status-badge-outline-{{ $order->status == 'Diproses' ? 'orange' : ($order->status == 'Selesai' ? 'green' : 'red') }}">
+                            {{ $order->status }}
+                        </div>
+                        <a href="/history" class="btn-lihat-detail {{ $loop->first ? 'orange-fill' : 'dark-outline' }}">Lihat Detail</a>
+                    </div>
+                </div>
+                @empty
+                <div class="empty-orders-view">
+                    <p>Belum ada pesanan terbaru.</p>
+                </div>
+                @endforelse
+            </div>
+
+            {{-- Quick Actions Section --}}
+            <div class="quick-actions-card">
+                <h3 class="card-title-with-emoji">🎯 Quick Actions</h3>
+                <div class="quick-actions-flex">
+                    <a href="/unit-rental?filter=trail" class="qa-btn orange-fill">
+                        <span>🏍️</span> Rental Trail
+                    </a>
+                    <a href="/unit-rental?filter=jeep" class="qa-btn orange-fill">
+                        <span>🚙</span> Rental Jeep
+                    </a>
+                    <a href="/paket-trip" class="qa-btn dark-outline">
+                        <span>🎒</span> Paket Wisata
+                    </a>
+                    <a href="/history" class="qa-btn dark-outline">
+                        <span>📦</span> Lihat Semua Pesanan
+                    </a>
+                </div>
+            </div>
+        </main>
+    </div>
 </div>
 @endsection
 
 @section('styles')
 <style>
-    /* Reset & Base */
-    .profile-page-wrapper {
+    /* Force Body Background */
+    body {
+        background-color: #0A0A0A !important;
+    }
+
+    /* Hide Global Elements for Dashboard Look */
+    .navbar-main, footer {
+        display: none !important;
+    }
+
+    /* Profile Page Theme */
+    .profile-dashboard-new {
         background-color: #0A0A0A;
         min-height: 100vh;
         color: #fff;
         font-family: 'Poppins', sans-serif;
+        padding-bottom: 80px;
     }
 
-    .container {
+    .dashboard-layout-grid {
+        background-color: #0A0A0A;
+    }
+
+    .container-custom {
         max-width: 1200px;
         margin: 0 auto;
-        padding: 0 20px;
+        padding: 0 4%;
     }
 
-    /* Header Styling */
-    .profile-header-new {
-        background-color: #111;
-        padding: 80px 0;
-        border-bottom: 1px solid rgba(255,255,255,0.05);
+    /* Hero Section matching Image 1 */
+    .profile-hero-section {
+        background: #1F1613;
+        padding: 50px 0;
+        margin-bottom: 40px;
+        border-bottom: 1px solid rgba(255,255,255,0.03);
+    }
+    
+    /* Ensure cards match sidebar color */
+    .sidebar-dashboard-card,
+    .dash-stat-box,
+    .recent-orders-card,
+    .quick-actions-card {
+        background: #111 !important;
+        border-color: rgba(255,255,255,0.05) !important;
+    }
+    
+    .order-item-card-full {
+        background: #181818;
     }
 
-    .header-content-new {
+    .hero-flex {
         display: flex;
         align-items: center;
-        gap: 60px;
+        gap: 40px;
     }
 
-    .avatar-ring {
+    .avatar-wrapper {
         position: relative;
-        width: 200px;
-        height: 200px;
+        flex-shrink: 0;
     }
 
-    .avatar-main {
-        width: 100%;
-        height: 100%;
-        background: #FF7E3D;
+    .avatar-main-orange {
+        width: 150px;
+        height: 150px;
+        background-color: #FF7E3D;
         border-radius: 50%;
         display: flex;
         align-items: center;
         justify-content: center;
-        font-size: 5rem;
+        font-size: 3.5rem;
         font-weight: 800;
         color: #fff;
-        box-shadow: 0 15px 50px rgba(255, 126, 61, 0.4);
+        box-shadow: 0 0 30px rgba(255, 126, 61, 0.4);
     }
 
-    .avatar-sub-icon {
+    .avatar-camera {
         position: absolute;
-        bottom: 10px;
-        right: 15px;
-        background: #111;
-        width: 45px;
-        height: 45px;
+        bottom: 5px;
+        right: 5px;
+        background: #FF7E3D;
+        width: 38px;
+        height: 38px;
         border-radius: 50%;
         display: flex;
         align-items: center;
         justify-content: center;
-        border: 2px solid #333;
-        color: #888;
+        border: 3px solid #111;
+        color: #fff;
     }
 
-    .user-title-new {
-        font-size: 3.5rem;
-        font-weight: 900;
-        margin-bottom: 5px;
-        letter-spacing: -1px;
-    }
-
-    .user-email-new {
-        color: #888;
-        font-size: 1.2rem;
-        margin-bottom: 25px;
-    }
-
-    .premium-badge-new {
-        display: inline-flex;
-        align-items: center;
-        gap: 10px;
-        background: rgba(16, 185, 129, 0.1);
-        color: #10b981;
-        padding: 8px 20px;
-        border-radius: 12px;
-        font-weight: 700;
-        font-size: 0.95rem;
-        border: 1px solid rgba(16, 185, 129, 0.2);
-        margin-bottom: 35px;
-    }
-
-    .star-fill {
-        fill: #10b981;
+    .avatar-camera i {
         width: 18px;
         height: 18px;
     }
 
-    .stats-row-new {
+    .hero-text-box .user-display-name {
+        font-size: 2.5rem;
+        font-weight: 800;
+        margin-bottom: 4px;
+        letter-spacing: -0.5px;
+    }
+
+    .hero-text-box .user-display-email {
+        color: #888;
+        font-size: 1.1rem;
+        margin-bottom: 20px;
+    }
+
+    .premium-badge-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        border: 1.5px solid #10b981;
+        color: #10b981;
+        padding: 6px 18px;
+        border-radius: 50px;
+        font-size: 0.95rem;
+        font-weight: 700;
+        margin-bottom: 30px;
+    }
+
+    .premium-badge-pill i {
+        width: 16px;
+        height: 16px;
+        fill: #fbbf24;
+        color: #fbbf24;
+    }
+
+    .hero-stats-row {
         display: flex;
-        gap: 60px;
+        gap: 40px;
     }
 
-    .stat-item-new {
-        text-align: center;
+    .hero-stat-item {
+        display: flex;
+        flex-direction: column;
     }
 
-    .stat-num {
-        display: block;
-        font-size: 2.2rem;
-        font-weight: 900;
+    .stat-value-big {
+        font-size: 2rem;
+        font-weight: 800;
+        color: #FF7E3D;
         line-height: 1;
-        margin-bottom: 8px;
+        margin-bottom: 5px;
     }
 
-    .stat-desc {
-        color: #666;
+    .stat-label-small {
+        color: #888;
         font-size: 0.9rem;
-        text-transform: uppercase;
-        letter-spacing: 1px;
         font-weight: 600;
     }
 
-    .rating-flex {
+    .rating-flex-hero {
         display: flex;
         align-items: center;
         gap: 10px;
-        justify-content: center;
     }
 
-    .star-rating {
+    .star-yellow-fill {
         color: #fbbf24;
         fill: #fbbf24;
         width: 28px;
         height: 28px;
     }
 
-    /* Dashboard Layout */
-    .dashboard-area-new {
-        padding: 60px 0;
-        background: #0A0A0A;
-    }
-
-    .dashboard-layout-new {
+    /* Dashboard Layout matching Image 2 */
+    .dashboard-layout-grid {
         display: grid;
-        grid-template-columns: 320px 1fr;
+        grid-template-columns: 280px 1fr;
         gap: 40px;
+        align-items: start;
     }
 
-    .sidebar-menu-wrapper {
+    /* Sidebar Card */
+    .sidebar-dashboard-card {
+        background: #111;
+        border-radius: 20px;
+        padding: 25px;
+        border: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .sidebar-menu-new {
         display: flex;
         flex-direction: column;
-        gap: 20px;
-    }
-    
-    .sidebar-box {
-        background: #1a1a1b;
-        border: 1px solid #333;
-        border-radius: 12px;
-        padding: 25px 30px;
-        color: #fff;
-        text-decoration: none;
-        font-weight: 700;
-        font-size: 1.4rem;
-        transition: 0.3s;
-        display: block;
-        width: 100%;
-        text-align: left;
-    }
-    
-    .sidebar-box:hover {
-        background: #252526;
-        border-color: #444;
-    }
-    
-    .sidebar-box.active {
-        background: #1a1a1b;
-        border-color: #444;
-    }
-    
-    .logout-form-new {
-        margin-top: 10px;
-    }
-    
-    .logout-box {
-        background: #1a1a1b;
-        border-color: #FF7E3D;
-        color: #FF7E3D;
-        cursor: pointer;
-    }
-    
-    .logout-box:hover {
-        background: rgba(255, 126, 61, 0.05);
-        border-color: #FF8E4D;
+        gap: 10px;
+        margin-bottom: 30px;
     }
 
-    /* Content Area */
-    .section-heading-new {
-        font-size: 2.8rem;
-        font-weight: 900;
-        margin-bottom: 5px;
-    }
-
-    .section-welcome-new {
-        color: #666;
-        font-size: 1.2rem;
-        margin-bottom: 40px;
-    }
-
-    .cards-grid-new {
-        display: grid;
-        grid-template-columns: repeat(2, 1fr);
-        gap: 25px;
-    }
-
-    .dash-item-new {
-        background: #1a1a1b;
-        padding: 30px;
-        border-radius: 20px;
-        display: flex;
-        align-items: center;
-        gap: 25px;
-        border: 1px solid #333;
-        transition: 0.3s;
-    }
-
-    .dash-item-new:hover {
-        transform: translateY(-8px);
-        background: #111;
-        border-color: rgba(255,255,255,0.1);
-    }
-
-    .icon-wrap-new {
-        width: 70px;
-        height: 70px;
-        background: #000;
-        border-radius: 18px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 2.2rem;
-        box-shadow: inset 0 0 20px rgba(255,255,255,0.03);
-    }
-
-    .label-new {
-        display: block;
-        color: #666;
-        font-size: 0.9rem;
-        font-weight: 700;
-        text-transform: uppercase;
-        letter-spacing: 1px;
-        margin-bottom: 5px;
-    }
-
-    .val-new {
-        font-size: 2rem;
-        font-weight: 900;
-    }
-
-    /* Dashboard Content Additions */
-    .section-subheading-new {
-        font-size: 1.8rem;
-        font-weight: 800;
-        margin: 40px 0 20px 0;
+    .menu-item-new {
         display: flex;
         align-items: center;
         gap: 15px;
-    }
-
-    .order-card-new {
-        background: #1a1a1b;
-        border: 1px solid #333;
-        border-radius: 20px;
-        padding: 30px;
-        margin-bottom: 20px;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
+        padding: 14px 20px;
+        border-radius: 14px;
+        text-decoration: none;
+        color: #999;
+        font-weight: 700;
         transition: 0.3s;
     }
 
-    .order-card-new.active-order {
-        border-color: #FF7E3D;
-        box-shadow: 0 0 20px rgba(255, 126, 61, 0.05);
+    .menu-item-new:hover {
+        background: rgba(255,255,255,0.03);
+        color: #fff;
     }
 
-    .order-unit-name {
-        font-size: 1.6rem;
+    .menu-item-new.active {
+        background: #FF7E3D;
+        color: #fff;
+    }
+
+    .menu-icon {
+        font-size: 1.3rem;
+    }
+
+    .logout-form-sidebar {
+        margin-top: auto;
+    }
+
+    .logout-btn-card {
+        width: 100%;
+        background: transparent;
+        border: 1px solid #ef4444;
+        color: #ef4444;
+        padding: 12px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .logout-btn-card:hover {
+        background: rgba(239, 68, 68, 0.1);
+    }
+
+    .logout-square {
+        font-size: 1.1rem;
+    }
+
+    /* Main Content */
+    .dashboard-main-content {
+        background-color: #0A0A0A;
+    }
+
+    .dashboard-title {
+        font-size: 2rem;
         font-weight: 800;
         margin-bottom: 5px;
     }
 
-    .order-meta {
-        color: #888;
-        font-size: 1rem;
+    .dashboard-subtitle {
+        color: #777;
+        margin-bottom: 35px;
+        font-size: 1.1rem;
+    }
+
+    .dashboard-stats-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 20px;
+        margin-bottom: 40px;
+    }
+
+    .dash-stat-box {
+        background: #111;
+        padding: 25px;
+        border-radius: 20px;
+        border: 1px solid rgba(255,255,255,0.05);
+        display: flex;
+        flex-direction: column;
+        align-items: center; /* Centering like image */
+        text-align: center;
+        transition: 0.3s;
+    }
+
+    .dash-stat-box:hover {
+        transform: translateY(-5px);
+        background: #181818;
+    }
+
+    .dash-emoji {
+        font-size: 2.5rem;
         margin-bottom: 15px;
     }
 
-    .order-price-new {
-        font-size: 1.6rem;
+    .dash-stat-val {
+        font-size: 2rem;
+        font-weight: 800;
+        color: #FF7E3D;
+        margin-bottom: 5px;
+    }
+
+    .dash-stat-lbl {
+        color: #777;
+        font-size: 0.9rem;
+        font-weight: 700;
+    }
+
+    /* Recent Orders Refined */
+    .recent-orders-card {
+        background: #111;
+        border-radius: 20px;
+        padding: 30px;
+        border: 1px solid rgba(255,255,255,0.05);
+        margin-bottom: 30px;
+    }
+
+    .card-title-with-emoji {
+        font-size: 1.4rem;
+        font-weight: 800;
+        margin-bottom: 25px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .order-item-card-full {
+        background: #181818;
+        border-radius: 20px;
+        padding: 25px 30px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border: 1px solid rgba(255,255,255,0.03);
+        margin-bottom: 20px;
+    }
+
+    .order-unit-title {
+        font-size: 1.2rem;
+        font-weight: 800;
+        margin-bottom: 4px;
+    }
+
+    .order-meta-text {
+        color: #777;
+        font-size: 0.9rem;
+        margin-bottom: 12px;
+    }
+
+    .order-price-display {
+        display: block;
+        font-size: 1.4rem;
         font-weight: 800;
         color: #FF7E3D;
     }
 
-    .order-actions-new {
-        text-align: right;
+    .order-item-right {
         display: flex;
         flex-direction: column;
-        gap: 20px;
         align-items: flex-end;
+        gap: 15px;
     }
 
-    .status-tag {
-        padding: 8px 25px;
+    .status-badge-outline-orange {
+        border: 1.5px solid #FF7E3D;
+        color: #FF7E3D;
+        padding: 6px 20px;
         border-radius: 50px;
         font-weight: 700;
-        font-size: 0.9rem;
+        font-size: 0.85rem;
     }
 
-    .status-tag.processing {
-        background: rgba(251, 191, 36, 0.1);
-        color: #FBBF24;
-        border: 1px solid #FBBF24;
-    }
-
-    .status-tag.completed {
-        background: rgba(16, 185, 129, 0.1);
+    .status-badge-outline-green {
+        border: 1.5px solid #10B981;
         color: #10B981;
-        border: 1px solid #10B981;
+        padding: 6px 20px;
+        border-radius: 50px;
+        font-weight: 700;
+        font-size: 0.85rem;
     }
 
-    .btn-detail-order {
-        padding: 12px 35px;
+    .btn-lihat-detail {
+        padding: 10px 25px;
         border-radius: 12px;
+        font-weight: 700;
+        text-decoration: none;
+        font-size: 0.95rem;
+        transition: 0.3s;
+        text-align: center;
+        min-width: 140px;
+    }
+
+    .btn-lihat-detail.orange-fill {
+        background: #FF7E3D;
+        color: #fff;
+    }
+
+    .btn-lihat-detail.dark-outline {
+        background: #1f1f21;
+        border: 1px solid #333;
+        color: #fff;
+    }
+
+    /* Quick Actions Refined */
+    .quick-actions-card {
+        background: #111;
+        border-radius: 20px;
+        padding: 30px;
+        border: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .quick-actions-flex {
+        display: flex;
+        gap: 15px;
+        flex-wrap: wrap;
+    }
+
+    .qa-btn {
+        padding: 14px 25px;
+        border-radius: 14px;
         text-decoration: none;
         font-weight: 700;
+        display: flex;
+        align-items: center;
+        gap: 10px;
         font-size: 1rem;
         transition: 0.3s;
     }
 
-    .btn-detail-order.detail-orange {
+    .qa-btn.orange-fill {
         background: #FF7E3D;
         color: #fff;
     }
 
-    .btn-detail-order.detail-gray {
-        background: #252526;
-        color: #fff;
+    .qa-btn.dark-outline {
+        background: #111;
         border: 1px solid #333;
-    }
-
-    /* Quick Actions */
-    .quick-actions-section {
-        background: #0a0a0b;
-        border-radius: 20px;
-        padding: 40px;
-        margin-top: 40px;
-        border: 1px solid rgba(255,255,255,0.03);
-    }
-
-    .actions-grid-new {
-        display: flex;
-        gap: 20px;
-        flex-wrap: wrap;
-    }
-
-    .action-btn-new {
-        flex: 1;
-        min-width: 200px;
-        padding: 20px;
-        border-radius: 12px;
-        text-decoration: none;
-        font-weight: 700;
-        text-align: center;
-        transition: 0.3s;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 12px;
-        font-size: 1.1rem;
-    }
-
-    .action-btn-new.orange {
-        background: #FF7E3D;
         color: #fff;
     }
 
-    .action-btn-new.gray {
-        background: #1a1a1b;
-        color: #fff;
-        border: 1px solid #333;
-    }
-
-    .action-btn-new:hover {
-        transform: translateY(-5px);
+    .qa-btn:hover {
+        transform: translateY(-3px);
         filter: brightness(1.1);
     }
 
     @media (max-width: 1024px) {
-        .dashboard-layout-new { grid-template-columns: 1fr; }
-        .header-content-new { flex-direction: column; text-align: center; gap: 40px; }
-        .stats-row-new { justify-content: center; }
-        .order-card-new { flex-direction: column; text-align: center; }
-        .order-actions-new { align-items: center; margin-top: 20px; }
-        .actions-grid-new { flex-direction: column; }
+        .dashboard-layout-grid {
+            grid-template-columns: 1fr;
+        }
+        .dashboard-stats-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
     }
 
     @media (max-width: 768px) {
-        .cards-grid-new { grid-template-columns: 1fr; }
-        .user-title-new { font-size: 2.5rem; }
+        .hero-flex {
+            flex-direction: column;
+            text-align: center;
+            gap: 30px;
+        }
+        .hero-stats-row {
+            justify-content: center;
+        }
     }
 </style>
+@endsection
+
+@section('scripts')
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        lucide.createIcons();
+    });
+</script>
 @endsection

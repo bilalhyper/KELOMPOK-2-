@@ -403,6 +403,14 @@
                     });
                 });
             });
+
+            // Handle filter from URL query
+            const urlParams = new URLSearchParams(window.location.search);
+            const filterParam = urlParams.get('filter');
+            if (filterParam) {
+                const targetBtn = document.querySelector(`.filter-btn-new[data-filter="${filterParam}"]`);
+                if (targetBtn) targetBtn.click();
+            }
         });
     </script>
 @endsection

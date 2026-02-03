@@ -1,0 +1,506 @@
+@extends('layouts.app')
+
+@section('title', 'Profil Saya - Trans19 Adventure')
+
+@section('content')
+<div class="profile-dashboard-new">
+    {{-- Dashboard Body --}}
+    <div class="container-custom dashboard-layout-grid">
+        {{-- Sidebar Card --}}
+        <aside class="sidebar-dashboard-card">
+            <nav class="sidebar-menu-new">
+                <a href="/profile" class="menu-item-new">
+                    <span class="menu-icon">📊</span>
+                    <span class="menu-text">Dashboard</span>
+                </a>
+                <a href="/history" class="menu-item-new">
+                    <span class="menu-icon">📦</span>
+                    <span class="menu-text">Riwayat Pesanan</span>
+                </a>
+                <a href="/profile/edit" class="menu-item-new active">
+                    <span class="menu-icon">👤</span>
+                    <span class="menu-text">Profil Saya</span>
+                </a>
+                <a href="#" class="menu-item-new">
+                    <span class="menu-icon">⚙️</span>
+                    <span class="menu-text">Pengaturan</span>
+                </a>
+                <a href="#" class="menu-item-new">
+                    <span class="menu-icon">🔒</span>
+                    <span class="menu-text">Keamanan</span>
+                </a>
+            </nav>
+            
+            <form action="{{ route('logout') }}" method="POST" class="logout-form-sidebar">
+                @csrf
+                <button type="submit" class="logout-btn-card">
+                    <span class="logout-square">■</span>
+                    <span>Keluar</span>
+                </button>
+            </form>
+        </aside>
+
+        {{-- Main Content --}}
+        <main class="dashboard-main-content">
+            <h2 class="dashboard-title">Profil Saya</h2>
+            <p class="dashboard-subtitle">Kelola informasi pribadi Anda</p>
+
+            {{-- Personal Info Card --}}
+            <div class="premium-form-card">
+                <div class="card-header-form">
+                    <i data-lucide="user" class="icon-header-purple"></i>
+                    <h3>Informasi Pribadi</h3>
+                </div>
+
+                <form action="#" class="profile-edit-form">
+                    <div class="form-row-grid">
+                        <div class="form-group-custom">
+                            <label>Nama Lengkap</label>
+                            <input type="text" value="{{ $user->name }}" placeholder="Nama Lengkap">
+                        </div>
+                        <div class="form-group-custom">
+                            <label>Email</label>
+                            <input type="email" value="{{ $user->email }}" placeholder="Email">
+                        </div>
+                    </div>
+
+                    <div class="form-row-grid">
+                        <div class="form-group-custom">
+                            <label>Nomor HP</label>
+                            <input type="text" value="081234567890" placeholder="Nomor HP">
+                        </div>
+                        <div class="form-group-custom">
+                            <label>Tanggal Lahir</label>
+                            <div class="input-with-icon">
+                                <input type="text" value="01/01/1990" placeholder="01/01/1990">
+                                <i data-lucide="calendar" class="input-icon-right"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group-custom">
+                        <label>Alamat Lengkap</label>
+                        <textarea placeholder="Alamat Lengkap" rows="4">Jl. Raya Selecta No. 123, Batu, Jawa Timur</textarea>
+                    </div>
+
+                    <div class="form-row-grid">
+                        <div class="form-group-custom">
+                            <label>Nomor KTP/SIM</label>
+                            <input type="text" value="3507012345678901" placeholder="Nomor KTP/SIM">
+                        </div>
+                        <div class="form-group-custom">
+                            <label>Jenis Kelamin</label>
+                            <select class="custom-select-dark">
+                                <option value="Laki-laki" selected>Laki-laki</option>
+                                <option value="Perempuan">Perempuan</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-actions-edit">
+                        <button type="button" class="btn-submit-orange">
+                            <i data-lucide="save"></i>
+                            Simpan Perubahan
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            {{-- Documents Section - MATCHING IMAGE --}}
+            <div class="premium-form-card document-section-card">
+                <div class="card-header-form">
+                    <i data-lucide="file-text" class="icon-header-white"></i>
+                    <h3>Dokumen</h3>
+                </div>
+
+                <div class="document-items-container">
+                    {{-- KTP Card --}}
+                    <div class="doc-item-box">
+                        <div class="doc-icon-wrapper">
+                            <img src="https://em-content.zobj.net/source/apple/391/identification-card_1faaa.png" alt="ID Card" class="doc-emoji">
+                        </div>
+                        <div class="doc-info-wrapper">
+                            <h4 class="doc-title-main">KTP/Identitas</h4>
+                            <p class="doc-subtitle-text">Upload KTP atau identitas resmi lainnya</p>
+                            <button class="btn-upload-doc">
+                                <i data-lucide="upload-cloud"></i>
+                                Upload KTP
+                            </button>
+                        </div>
+                    </div>
+
+                    {{-- SIM Card --}}
+                    <div class="doc-item-box">
+                        <div class="doc-icon-wrapper">
+                            <img src="https://em-content.zobj.net/source/apple/391/automobile_1f697.png" alt="Car" class="doc-emoji">
+                        </div>
+                        <div class="doc-info-wrapper">
+                            <h4 class="doc-title-main">SIM (Opsional)</h4>
+                            <p class="doc-subtitle-text">Upload SIM untuk verifikasi tambahan</p>
+                            <button class="btn-upload-doc">
+                                <i data-lucide="upload-cloud"></i>
+                                Upload SIM
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+
+<style>
+    /* Force Body Background */
+    body {
+        background-color: #0A0A0A !important;
+    }
+
+    /* Hide Global Elements */
+    .navbar-main, footer {
+        display: none !important;
+    }
+
+    .profile-dashboard-new {
+        background-color: #0A0A0A;
+        min-height: 100vh;
+        color: #fff;
+        font-family: 'Poppins', sans-serif;
+        padding-top: 50px;
+        padding-bottom: 80px;
+    }
+
+    .container-custom {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 4%;
+    }
+
+    .dashboard-layout-grid {
+        display: grid;
+        grid-template-columns: 280px 1fr;
+        gap: 40px;
+        align-items: start;
+    }
+
+    /* Sidebar Card */
+    .sidebar-dashboard-card {
+        background: #111;
+        border-radius: 20px;
+        padding: 25px;
+        border: 1px solid rgba(255,255,255,0.05);
+        position: sticky;
+        top: 50px;
+    }
+
+    .sidebar-menu-new {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        margin-bottom: 30px;
+    }
+
+    .menu-item-new {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        padding: 14px 20px;
+        border-radius: 14px;
+        text-decoration: none;
+        color: #999;
+        font-weight: 700;
+        transition: 0.3s;
+    }
+
+    .menu-item-new:hover {
+        background: rgba(255,255,255,0.03);
+        color: #fff;
+    }
+
+    .menu-item-new.active {
+        background: #FF7E3D;
+        color: #fff;
+    }
+
+    .menu-icon {
+        font-size: 1.3rem;
+    }
+
+    .logout-btn-card {
+        width: 100%;
+        background: transparent;
+        border: 1px solid #ef4444;
+        color: #ef4444;
+        padding: 12px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .logout-btn-card:hover {
+        background: rgba(239, 68, 68, 0.1);
+    }
+
+    /* Main Content */
+    .dashboard-main-content {
+        background-color: #0A0A0A;
+    }
+
+    .dashboard-title {
+        font-size: 2.2rem;
+        font-weight: 800;
+        margin-bottom: 5px;
+    }
+
+    .dashboard-subtitle {
+        color: #777;
+        margin-bottom: 35px;
+        font-size: 1.1rem;
+    }
+
+    /* Premium Form Card - MATCHING IMAGE */
+    .premium-form-card {
+        background: #111;
+        border-radius: 24px;
+        border: 1px solid rgba(255,255,255,0.05);
+        padding: 40px;
+    }
+
+    .card-header-form {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        margin-bottom: 35px;
+        border-bottom: 1px solid rgba(255,255,255,0.03);
+        padding-bottom: 20px;
+    }
+
+    .card-header-form h3 {
+        font-size: 1.3rem;
+        font-weight: 800;
+        margin: 0;
+    }
+
+    .icon-header-purple {
+        color: #a78bfa;
+        width: 24px;
+        height: 24px;
+    }
+
+    .icon-header-white {
+        color: #fff;
+        width: 24px;
+        height: 24px;
+    }
+
+    .document-section-card {
+        margin-top: 30px;
+    }
+
+    .document-items-container {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .doc-item-box {
+        background: #181818;
+        border: 1px solid #333;
+        border-radius: 18px;
+        padding: 25px;
+        display: flex;
+        gap: 25px;
+        align-items: flex-start;
+        transition: 0.3s;
+    }
+
+    .doc-item-box:hover {
+        border-color: rgba(255, 126, 61, 0.3);
+        background: #1c1c1c;
+    }
+
+    .doc-icon-wrapper {
+        width: 60px;
+        height: 60px;
+        background: #222;
+        border-radius: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+    }
+
+    .doc-emoji {
+        width: 32px;
+        height: 32px;
+    }
+
+    .doc-info-wrapper {
+        flex: 1;
+    }
+
+    .doc-title-main {
+        font-size: 1.15rem;
+        font-weight: 800;
+        margin-bottom: 5px;
+        color: #fff;
+    }
+
+    .doc-subtitle-text {
+        color: #888;
+        font-size: 0.95rem;
+        margin-bottom: 20px;
+    }
+
+    .btn-upload-doc {
+        background: transparent;
+        border: 1px solid #FF7E3D;
+        color: #FF7E3D;
+        padding: 10px 25px;
+        border-radius: 12px;
+        font-weight: 700;
+        font-size: 0.95rem;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .btn-upload-doc:hover {
+        background: #FF7E3D;
+        color: #fff;
+        box-shadow: 0 5px 15px rgba(255, 126, 61, 0.2);
+    }
+
+    .btn-upload-doc i {
+        width: 18px;
+        height: 18px;
+    }
+
+    .profile-edit-form {
+        display: flex;
+        flex-direction: column;
+        gap: 25px;
+    }
+
+    .form-row-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 25px;
+    }
+
+    .form-group-custom {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .form-group-custom label {
+        font-size: 0.95rem;
+        font-weight: 700;
+        color: #eee;
+    }
+
+    .form-group-custom input, 
+    .form-group-custom textarea,
+    .custom-select-dark {
+        background: #181818;
+        border: 1px solid #333;
+        color: #fff;
+        padding: 14px 20px;
+        border-radius: 14px;
+        font-size: 1rem;
+        transition: 0.3s;
+        outline: none;
+    }
+
+    .form-group-custom input:focus, 
+    .form-group-custom textarea:focus,
+    .custom-select-dark:focus {
+        border-color: #FF7E3D;
+        background: #1f1f1f;
+    }
+
+    .input-with-icon {
+        position: relative;
+    }
+
+    .input-with-icon input {
+        width: 100%;
+        padding-right: 50px;
+    }
+
+    .input-icon-right {
+        position: absolute;
+        right: 20px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 18px;
+        height: 18px;
+        color: #555;
+    }
+
+    .custom-select-dark {
+        appearance: none;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: right 20px center;
+        background-size: 18px;
+    }
+
+    .form-actions-edit {
+        margin-top: 15px;
+    }
+
+    .btn-submit-orange {
+        background: #FF7E3D;
+        color: #fff;
+        border: none;
+        padding: 15px 35px;
+        border-radius: 12px;
+        font-weight: 800;
+        font-size: 1rem;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .btn-submit-orange:hover {
+        transform: translateY(-3px);
+        filter: brightness(1.1);
+        box-shadow: 0 10px 20px rgba(255, 126, 61, 0.2);
+    }
+
+    .btn-submit-orange i {
+        width: 20px;
+        height: 20px;
+    }
+
+    @media (max-width: 1024px) {
+        .dashboard-layout-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .form-row-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+@endsection
+
+@section('scripts')
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        lucide.createIcons();
+    });
+</script>
+@endsection
