@@ -1,483 +1,408 @@
 @extends('layouts.app')
 
-@section('title', 'Price Rental Trail - Trans19 Adventure')
+@section('title', 'Unit Rental - Trans19 Adventure')
 
 @section('content')
-    <section class="rental-header reveal">
-        <div class="container">
-            <!-- Hero content removed as requested, using image background only via CSS -->
+    {{-- Hero Section --}}
+    <section class="rental-hero-new">
+        <div class="container text-center">
+            <h1 class="hero-title-new">UNIT RENTAL</h1>
+            <p class="hero-subtitle-new">Petualangan Dimulai Dari Sini</p>
+            <div class="breadcrumb-new">
+                <a href="{{ url('/') }}">Home</a> » <span>Unit Rental</span>
+            </div>
         </div>
     </section>
 
-    <main class="rental-content">
+    <div class="rental-body-new">
         <div class="container">
-            <!-- Trail Units Loop -->
-            @foreach($trailUnits as $unit)
-            <div class="kaldera-card reveal">
-                <!-- Top Section: Price & Image -->
-                <div class="card-top">
-                    <div class="price-side">
-                        <div class="price-group">
-                            <span class="label-day">Weekday</span>
-                            <h2 class="price-val">{{ number_format($unit->price_weekday ?? $unit->price, 0, ',', '.') }}</h2>
-                        </div>
-                        <div class="price-group">
-                            <span class="label-day">Week End</span>
-                            <h2 class="price-val">{{ number_format($unit->price_weekend ?? $unit->price * 1.2, 0, ',', '.') }}</h2>
-                        </div>
-                        <p class="price-note">*harga sewa 12 jam<br>sewa 24 jam +Rp 25.000,-</p>
-                    </div>
-                    <div class="image-side">
-                        <div class="image-wrapper">
-                            <img src="{{ $unit->image_path ? asset('storage/' . $unit->image_path) : asset('images/trail-unit.jpg') }}" alt="{{ $unit->name }}" class="product-img">
-                            <div class="product-name-overlay">{{ $unit->name }}</div>
-                            <div class="status-badge {{ $unit->status === 'Tersedia' ? 'available' : 'booked' }}">
-                                {{ $unit->status }}
-                            </div>
-                        </div>
+            {{-- Attention Banner --}}
+            <div class="attention-banner-new reveal">
+                <div class="banner-icon-new">
+                    <div class="icon-circle">
+                        <i class="fas fa-exclamation"></i>
                     </div>
                 </div>
-
-                <!-- Bottom Section: Specs & Description -->
-                <div class="card-bottom">
-                    <div class="specs-side">
-                        <h3 class="specs-title">SPESIFIKASI {{ strtoupper($unit->name) }}</h3>
-                        <div class="specs-list">
-                            @if($unit->specifications && is_array($unit->specifications))
-                                @foreach($unit->specifications as $label => $value)
-                                    <div class="spec-item">
-                                        <span class="spec-label">{{ $label }}</span>
-                                        <span class="spec-value">{{ $value }}</span>
-                                    </div>
-                                @endforeach
-                            @else
-                                <div class="spec-item">
-                                    <span class="spec-label">Ukuran Ban</span>
-                                    <span class="spec-value">18" - 21"</span>
-                                </div>
-                                <div class="spec-item">
-                                    <span class="spec-label">Volume Silinder</span>
-                                    <span class="spec-value">150cc</span>
-                                </div>
-                                <div class="spec-item">
-                                    <span class="spec-label">Suspensi Depan</span>
-                                    <span class="spec-value">Upside Down</span>
-                                </div>
-                                <div class="spec-item">
-                                    <span class="spec-label">Suspensi Belakang</span>
-                                    <span class="spec-value">Unitrack</span>
-                                </div>
-                                <div class="spec-item">
-                                    <span class="spec-label">Panjang x Lebar x Tinggi</span>
-                                    <span class="spec-value">2005 x 765 x 1080</span>
-                                </div>
-                            @endif
-                        </div>
-                    </div>
-                    <div class="desc-side">
-                        <div class="desc-content">
-                            <div class="icon-box">
-                                <i data-lucide="wrench"></i>
-                            </div>
-                            <h2 class="unit-name-title">{{ strtoupper($unit->name) }}</h2>
-                            <p class="unit-desc">
-                                {{ $unit->description ?? 'Motor trail premium kelas 150cc terbukti tangguh di medan offroad tanpa mengorbankan kenyamanan berkendara dengan shock depan performa tinggi.' }}
-                            </p>
-                            <a href="/product/{{ $unit->id }}" class="btn-pesan">Pesan Sekarang</a>
-                        </div>
-                    </div>
+                <div class="banner-text-new">
+                    <h2 class="banner-title-new">PERHATIAN:</h2>
+                    <p class="banner-desc-new">
+                        Setiap pelanggaran hukum & penyalahgunaan kendaraan rental dengan alasan apapun (dipinjamkan, dijaminkan, digadaikan, dijual putus atau gagal bayar) akan kami proses secara HUKUM & akan kami share di sosmed.
+                    </p>
                 </div>
             </div>
-            @endforeach
 
-            <!-- Section Title for Jeep -->
-            <div class="section-divider">
-                <span>ARMADA JEEP 4X4</span>
+            {{-- Filter Bar --}}
+            <div class="filter-bar-new reveal">
+                <button class="filter-btn-new active" data-filter="all">SEMUA UNIT</button>
+                <button class="filter-btn-new" data-filter="trail">TRAIL</button>
+                <button class="filter-btn-new" data-filter="jeep">JEEP</button>
+                {{-- Paket Trip button removed as per initial request --}}
             </div>
 
-            <!-- Jeep Units Loop -->
-            @foreach($jeepUnits as $unit)
-            <div class="kaldera-card reveal">
-                <div class="card-top">
-                    <div class="price-side" style="background: #e67e22;">
-                        <div class="price-group">
-                            <span class="label-day">Weekday</span>
-                            <h2 class="price-val">{{ number_format($unit->price_weekday ?? $unit->price, 0, ',', '.') }}</h2>
-                        </div>
-                        <div class="price-group">
-                            <span class="label-day">Week End</span>
-                            <h2 class="price-val">{{ number_format($unit->price_weekend ?? $unit->price * 1.2, 0, ',', '.') }}</h2>
-                        </div>
-                        <p class="price-note">*harga per paket<br>include bbm & driver</p>
+            {{-- Unit Grid --}}
+            <div class="unit-grid-new">
+                {{-- Trail Units --}}
+                @foreach($trailUnits as $unit)
+                <div class="unit-card-new reveal filter-item" data-category="trail">
+                    <div class="card-badges-new">
+                        <span class="badge-orange">TRAIL</span>
+                        <span class="badge-cyan">{{ $unit->status ?? 'Best Seller' }}</span>
                     </div>
-                    <div class="image-side">
-                        <div class="image-wrapper">
-                            <img src="{{ $unit->image_path ? asset('storage/' . $unit->image_path) : asset('images/jeep-unit.jpg') }}" alt="{{ $unit->name }}" class="product-img">
-                            <div class="product-name-overlay">{{ $unit->name }}</div>
-                            <div class="status-badge {{ $unit->status === 'Tersedia' ? 'available' : 'booked' }}">
-                                {{ $unit->status }}
-                            </div>
-                        </div>
+                    <div class="card-img-new">
+                        <img src="{{ $unit->image_path ? asset('storage/' . $unit->image_path) : asset('images/trail-unit.jpg') }}" alt="{{ $unit->name }}">
+                    </div>
+                    <div class="card-footer-new">
+                        <h3 class="unit-name-new">{{ $unit->name }}</h3>
+                        <a href="/product/{{ $unit->id }}" class="btn-booking-new">Booking Now</a>
                     </div>
                 </div>
-                <div class="card-bottom">
-                    <div class="specs-side">
-                        <h3 class="specs-title">SPESIFIKASI {{ strtoupper($unit->name) }}</h3>
-                        <div class="specs-list">
-                            @if($unit->specifications && is_array($unit->specifications))
-                                @foreach($unit->specifications as $label => $value)
-                                    <div class="spec-item">
-                                        <span class="spec-label">{{ $label }}</span>
-                                        <span class="spec-value">{{ $value }}</span>
-                                    </div>
-                                @endforeach
-                            @else
-                                <div class="spec-item">
-                                    <span class="spec-label">Kapasitas Mesin</span>
-                                    <span class="spec-value">4.0L / 2.5L</span>
-                                </div>
-                                <div class="spec-item">
-                                    <span class="spec-label">Sistem Penggerak</span>
-                                    <span class="spec-value">4x4 High/Low Range</span>
-                                </div>
-                                <div class="spec-item">
-                                    <span class="spec-label">Kapasitas Penumpang</span>
-                                    <span class="spec-value">4 - 6 Orang</span>
-                                </div>
-                                <div class="spec-item">
-                                    <span class="spec-label">Ground Clearance</span>
-                                    <span class="spec-value">Tinggi (Ready Offroad)</span>
-                                </div>
-                            @endif
-                        </div>
+                @endforeach
+
+                {{-- Jeep Units --}}
+                @foreach($jeepUnits as $unit)
+                <div class="unit-card-new reveal filter-item" data-category="jeep">
+                    <div class="card-badges-new">
+                        <span class="badge-orange" style="background: #FF7E3D;">JEEP</span>
+                        <span class="badge-cyan" style="background: #00D1FF;">Popular</span>
                     </div>
-                    <div class="desc-side">
-                        <div class="desc-content">
-                            <div class="icon-box">
-                                <i data-lucide="shield-check"></i>
-                            </div>
-                            <h2 class="unit-name-title">{{ strtoupper($unit->name) }}</h2>
-                            <p class="unit-desc">
-                                {{ $unit->description ?? 'Kendaraan 4x4 tangguh yang dirancang khusus untuk menaklukkan lautan pasir Bromo dan rute pegunungan terjal dengan keamanan maksimal.' }}
-                            </p>
-                            <a href="/product/{{ $unit->id }}" class="btn-pesan">Pesan Sekarang</a>
-                        </div>
+                    <div class="card-img-new">
+                        <img src="{{ $unit->image_path ? asset('storage/' . $unit->image_path) : asset('images/jeep-unit.jpg') }}" alt="{{ $unit->name }}">
+                    </div>
+                    <div class="card-footer-new">
+                        <h3 class="unit-name-new">{{ $unit->name }}</h3>
+                        <a href="/product/{{ $unit->id }}" class="btn-booking-new">Booking Now</a>
                     </div>
                 </div>
+                @endforeach
             </div>
-            @endforeach
         </div>
-    </main>
+    </div>
+
+    {{-- Support Banner --}}
+    <section class="support-banner-new reveal">
+        <div class="container">
+            <div class="support-flex-new">
+                <div class="support-info-new">
+                    <h2 class="support-title-new">Perlu Bantuan?</h2>
+                    <p class="support-contacts-new">
+                        Telephone : <strong>085104711117</strong> &nbsp;&nbsp;&nbsp; 
+                        Whatsapp : <strong>085733311117</strong>
+                    </p>
+                </div>
+                <div class="support-img-new">
+                    <img src="https://cdni.iconscout.com/illustration/premium/thumb/customer-support-illustration-download-in-svg-png-gif-file-formats--call-center-service-concept-pack-business-illustrations-4849045.png" alt="Support">
+                </div>
+            </div>
+        </div>
+    </section>
 @endsection
 
 @section('styles')
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
-        :root {
-            --kaldera-red: #d32f2f;
-            --kaldera-dark: #121212;
-            --kaldera-gray: #1a1a1a;
-            --kaldera-orange: #f57c00;
-            --text-light: #ffffff;
-            --text-dim: #b0b0b0;
+        body {
+            background-color: #0f172a !important; /* Dark theme as in image */
+            margin: 0;
+            padding: 0;
         }
 
-        .rental-header {
-            padding: 0;
-            height: 100vh;
-            background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&q=80&w=2070');
+        .rental-hero-new {
+            height: 400px;
+            background: linear-gradient(rgba(15, 23, 42, 0.7), rgba(15, 23, 42, 0.7)), url('https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&q=80&w=2070');
             background-size: cover;
             background-position: center;
             display: flex;
             align-items: center;
             justify-content: center;
-            margin-bottom: 0;
+            color: #fff;
+            border-bottom: 2px solid #FF7E3D;
+            text-align: center;
         }
 
-        .main-title {
-            display: none;
+        .hero-title-new {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
         }
 
-        .text-orange { color: var(--kaldera-orange); }
-
-        .title-underline {
-            width: 120px;
-            height: 6px;
-            background: var(--kaldera-orange);
-            margin: 15px auto 0;
-            border-radius: 10px;
+        .hero-subtitle-new {
+            color: #00D1FF;
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            font-weight: 500;
         }
 
-        .rental-content {
-            background: #000;
-            padding-top: 8rem;
-            padding-bottom: 10rem;
+        .breadcrumb-new {
+            font-size: 0.95rem;
+        }
+
+        .breadcrumb-new a {
+            color: #FF7E3D;
+            text-decoration: none;
+        }
+
+        .breadcrumb-new span {
+            color: #888;
+        }
+
+        .rental-body-new {
+            padding: 60px 0;
+            background-color: #0f172a;
         }
 
         .container {
-            max-width: 1300px;
+            max-width: 1200px;
             margin: 0 auto;
-            padding: 0 5%;
+            padding: 0 20px;
         }
 
-        .kaldera-card {
-            background: #fff;
-            border-radius: 12px;
-            overflow: hidden;
-            margin-bottom: 5rem;
-            display: flex;
-            flex-direction: column;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
-            max-width: 1000px;
-            margin-left: auto;
-            margin-right: auto;
-        }
-
-        /* Top Row */
-        .card-top {
-            display: flex;
-            height: 320px;
-        }
-
-        .price-side {
-            width: 35%;
-            background: var(--kaldera-red);
-            padding: 2.5rem 2rem;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
+        /* Attention Banner */
+        .attention-banner-new {
+            background: #FF7E3D;
             color: #fff;
+            padding: 30px 40px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            margin-bottom: 50px;
+            box-shadow: 0 20px 40px rgba(255, 126, 61, 0.2);
         }
 
-        .price-group {
-            margin-bottom: 1.5rem;
-        }
-
-        .label-day {
-            font-size: 1.1rem;
-            font-weight: 700;
-            color: #c8e6c9;
-            display: block;
-            margin-bottom: 2px;
-        }
-
-        .price-val {
-            font-size: 1.8rem;
-            font-weight: 900;
-            line-height: 1;
-        }
-
-        .price-note {
-            font-size: 0.85rem;
-            font-style: italic;
-            opacity: 0.9;
-        }
-
-        .image-side {
-            width: 65%;
-            background: #fff;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .image-wrapper {
-            width: 100%;
-            height: 100%;
-            overflow: hidden;
-        }
-
-        .product-img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: transform 0.6s cubic-bezier(0.165, 0.84, 0.44, 1);
-        }
-
-        /* HOVER ANIMATION: Only trigger when hovering the image wrapper */
-        .image-wrapper:hover .product-img {
-            transform: scale(1.1) rotate(1deg);
-        }
-
-        .product-name-overlay {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, 0.4);
+        .banner-icon-new .icon-circle {
+            width: 60px;
+            height: 60px;
+            background: rgba(255,255,255,0.3);
+            border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
-            color: #fff;
             font-size: 2rem;
-            font-weight: 900;
-            text-transform: uppercase;
-            opacity: 0;
-            transition: all 0.4s ease;
-            z-index: 5;
-            letter-spacing: 2px;
-            pointer-events: none;
-            text-shadow: 0 4px 10px rgba(0,0,0,0.5);
         }
 
-        .image-wrapper:hover .product-name-overlay {
-            opacity: 1;
-        }
-
-        .status-badge {
-            position: absolute;
-            top: 20px;
-            right: 20px;
-            padding: 6px 15px;
-            border-radius: 4px;
+        .banner-title-new {
+            font-size: 1.6rem;
             font-weight: 800;
-            font-size: 0.8rem;
-            text-transform: uppercase;
-            z-index: 10;
+            margin-bottom: 5px;
         }
 
-        .status-badge.available { background: var(--kaldera-orange); color: #fff; }
-        .status-badge.booked { background: #333; color: #fff; }
-
-        /* Bottom Row */
-        .card-bottom {
-            display: flex;
-            min-height: 250px;
-        }
-
-        .specs-side {
-            width: 55%;
-            background: #111;
-            padding: 2.5rem 2rem;
-            color: #fff;
-        }
-
-        .specs-title {
-            color: #ffeb3b; /* Yellow title from image */
-            font-size: 1.4rem;
-            font-weight: 800;
-            margin-bottom: 1.5rem;
-            letter-spacing: 1px;
-        }
-
-        .specs-list {
-            display: flex;
-            flex-direction: column;
-            gap: 1rem;
-        }
-
-        .spec-item {
-            display: flex;
-            justify-content: space-between;
-            padding-bottom: 8px;
-            border-bottom: 1px solid rgba(255,255,255,0.05);
-        }
-
-        .spec-label {
-            color: #64b5f6; /* Soft blue for labels */
-            font-weight: 600;
-            font-size: 0.95rem;
-        }
-
-        .spec-value {
-            font-weight: 700;
-            font-size: 0.95rem;
-            text-align: right;
-        }
-
-        .desc-side {
-            width: 45%;
-            background: #fff;
-            padding: 2.5rem 2rem;
-            display: flex;
-            align-items: center;
-        }
-
-        .desc-content {
-            text-align: center;
-            width: 100%;
-        }
-
-        .icon-box {
-            margin-bottom: 1rem;
-        }
-
-        .icon-box i {
-            width: 35px;
-            height: 35px;
-            color: #8bc34a; /* Green tool icon */
-        }
-
-        .unit-name-title {
-            font-size: 1.8rem;
-            font-weight: 900;
-            color: var(--kaldera-orange);
-            margin-bottom: 1rem;
-            letter-spacing: -1px;
-        }
-
-        .unit-desc {
-            color: #555;
-            font-size: 0.95rem;
+        .banner-desc-new {
+            font-size: 1rem;
             line-height: 1.6;
-            margin-bottom: 1.5rem;
-            max-width: 350px;
-            margin-left: auto;
-            margin-right: auto;
+            font-weight: 400;
         }
 
-        .btn-pesan {
-            display: inline-block;
-            background: var(--kaldera-orange);
+        /* Filter Bar */
+        .filter-bar-new {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 50px;
+        }
+
+        .filter-btn-new {
+            background: transparent;
+            border: 2px solid #334155;
             color: #fff;
-            padding: 0.8rem 2.5rem;
-            border-radius: 4px;
-            font-weight: 800;
-            text-transform: uppercase;
-            text-decoration: none;
+            padding: 12px 35px;
+            border-radius: 50px;
+            font-weight: 700;
+            cursor: pointer;
             transition: all 0.3s;
+            text-transform: uppercase;
             font-size: 0.9rem;
         }
 
-        .btn-pesan:hover {
-            background: #000;
-            transform: translateY(-5px);
-            box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+        .filter-btn-new.active {
+            background: #FF7E3D;
+            border-color: #FF7E3D;
+            box-shadow: 0 8px 20px rgba(255, 126, 61, 0.3);
         }
 
-        /* Divider */
-        .section-divider {
-            margin: 8rem 0;
-            text-align: center;
-            border-top: 1px solid rgba(255,255,255,0.1);
+        .filter-btn-new:hover:not(.active) {
+            border-color: #FF7E3D;
+            color: #FF7E3D;
         }
 
-        .section-divider span {
-            background: #000;
-            padding: 0 40px;
+        /* Unit Cards */
+        .unit-grid-new {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .unit-card-new {
+            background: #fdfdfd;
+            border-radius: 25px;
+            padding: 20px;
             position: relative;
-            top: -12px;
-            color: #666;
-            font-weight: 900;
-            letter-spacing: 6px;
+            transition: all 0.4s;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
         }
 
-        /* Mobile */
+        .unit-card-new:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+        }
+
+        .card-badges-new {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+        }
+
+        .badge-orange {
+            background: #FF7E3D;
+            color: #fff;
+            padding: 6px 15px;
+            border-radius: 12px;
+            font-weight: 800;
+            font-size: 0.75rem;
+        }
+
+        .badge-cyan {
+            background: #00D1FF;
+            color: #fff;
+            padding: 6px 15px;
+            border-radius: 12px;
+            font-weight: 800;
+            font-size: 0.75rem;
+        }
+
+        .card-img-new {
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .card-img-new img {
+            max-width: 90%;
+            max-height: 90%;
+            object-fit: contain;
+        }
+
+        .card-footer-new {
+            text-align: center;
+        }
+
+        .unit-name-new {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: #1a1a1a;
+            margin-bottom: 20px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-booking-new {
+            display: inline-block;
+            background: #fff;
+            border: 2px solid #eee;
+            color: #333;
+            padding: 10px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 800;
+            transition: all 0.3s;
+        }
+
+        .btn-booking-new:hover {
+            background: #FF7E3D;
+            color: #fff;
+            border-color: #FF7E3D;
+        }
+
+        /* Support Banner */
+        .support-banner-new {
+            background: #feca57;
+            padding: 40px 0;
+            margin-top: 60px;
+        }
+
+        .support-flex-new {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .support-title-new {
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+
+        .support-contacts-new {
+            font-size: 1.2rem;
+            color: #2c3e50;
+        }
+
+        .support-img-new {
+            width: 180px;
+        }
+
+        .support-img-new img {
+            width: 100%;
+        }
+
+        /* Reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
         @media (max-width: 1024px) {
-            .card-top, .card-bottom {
-                flex-direction: column;
-                height: auto;
-            }
-            .price-side, .image-side, .specs-side, .desc-side {
-                width: 100%;
-            }
-            .image-side { height: 400px; }
-            .price-val { font-size: 3.5rem; }
-            .main-title { font-size: 3.5rem; }
+            .unit-grid-new { grid-template-columns: repeat(2, 1fr); }
+            .hero-title-new { font-size: 2.5rem; }
         }
 
         @media (max-width: 768px) {
-            .rental-header { padding-top: 7rem; }
-            .main-title { font-size: 2.5rem; }
+            .unit-grid-new { grid-template-columns: 1fr; }
+            .attention-banner-new { flex-direction: column; text-align: center; }
+            .support-flex-new { flex-direction: column; text-align: center; }
+            .support-img-new { display: none; }
         }
     </style>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) entry.target.classList.add('active');
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+            const buttons = document.querySelectorAll('.filter-btn-new');
+            const items = document.querySelectorAll('.filter-item');
+
+            buttons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    buttons.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    const filter = btn.dataset.filter;
+
+                    items.forEach(item => {
+                        if (filter === 'all' || item.dataset.category === filter) {
+                            item.style.display = 'block';
+                        } else {
+                            item.style.display = 'none';
+                        }
+                    });
+                });
+            });
+        });
+    </script>
 @endsection
