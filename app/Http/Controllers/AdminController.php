@@ -64,11 +64,17 @@ class AdminController extends Controller
     public function updateOrderStatus(Request $request, $id)
     {
         $request->validate([
-            'status' => 'required|string|in:Diproses,Selesai,Dibatalkan,Menunggu Pembayaran'
+            'status' => 'required|string|in:Diproses,Selesai,Dibatalkan,Menunggu Pembayaran',
+            'reason' => 'nullable|string'
         ]);
 
         $order = \App\Models\Order::findOrFail($id);
         $order->status = $request->status;
+        
+        if ($request->status == 'Dibatalkan' && $request->has('reason')) {
+            $order->cancellation_reason = $request->reason;
+        }
+        
         $order->save();
 
         return response()->json(['success' => true]);

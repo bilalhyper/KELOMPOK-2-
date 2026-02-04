@@ -157,9 +157,9 @@ class ProfileController extends Controller
 
         $order = Order::where('id', $id)->where('user_id', $user->id)->firstOrFail();
         
-        // Only allow cancellation if status is 'Diproses'
-        if ($order->status !== 'Diproses') {
-            return back()->with('error', 'Pesanan tidak bisa dibatalkan.');
+        // Allowed to cancel regardless of status as requested by user
+        if ($order->status === 'Dibatalkan') {
+            return back()->with('error', 'Pesanan ini sudah dibatalkan.');
         }
 
         $order->update([

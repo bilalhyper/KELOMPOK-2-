@@ -160,9 +160,6 @@
                             <button class="btn-action dark-outline" onclick='openDetailModal(@json($order))'>
                                 <i data-lucide="eye"></i> Detail
                             </button>
-                            <button class="btn-action red-outline" onclick="openCancelModal({{ $order->id }})">
-                                <i data-lucide="x"></i> Batalkan
-                            </button>
                         @elseif($statusSlug == 'selesai')
                             <button class="btn-action orange-fill">
                                 <i data-lucide="refresh-cw"></i> Pesan Lagi
@@ -180,6 +177,13 @@
                             <button class="btn-action dark-outline" onclick='openDetailModal(@json($order))'>
                                 <i data-lucide="eye"></i> Detail
                             </button>
+                        @endif
+
+                        {{-- Cancellation is now available for all statuses as requested --}}
+                        @if($order->status !== 'Dibatalkan')
+                        <button class="btn-action red-outline" onclick="openCancelModal({{ $order->id }})">
+                            <i data-lucide="x" style="width: 14px;"></i> Batalkan
+                        </button>
                         @endif
                     </div>
                 </div>
@@ -244,6 +248,22 @@
                     </div>
                 </div>
             </div>
+        </div>
+    </div>
+
+    {{-- Cancellation Modal --}}
+    <div id="cancelOrderModal" class="cancel-modal">
+        <div class="modal-content-small">
+            <h3>Batalkan Pesanan</h3>
+            <p>Berikan alasan Anda membatalkan pesanan ini:</p>
+            <form id="cancelOrderForm" method="POST">
+                @csrf
+                <textarea name="reason" placeholder="Contoh: Perubahan rencana, salah pilih unit, dll..." required></textarea>
+                <div class="modal-actions">
+                    <button type="button" class="btn-cancel-modal" onclick="closeCancelModal()">Kembali</button>
+                    <button type="submit" class="btn-confirm-modal">Konfirmasi Batal</button>
+                </div>
+            </form>
         </div>
     </div>
 </div>
@@ -944,11 +964,10 @@
         });
     });
 
-    const cancelModal = document.getElementById('cancelOrderModal');
-    const cancelForm = document.getElementById('cancelOrderForm');
-    const detailModal = document.getElementById('orderDetailModal');
-
     function openDetailModal(order) {
+        const detailModal = document.getElementById('orderDetailModal');
+        if (!detailModal) return;
+
         document.getElementById('modalOrderId').textContent = '#' + order.order_id;
         document.getElementById('modalUnitName').textContent = order.unit_name;
         document.getElementById('modalCategory').textContent = order.category;
@@ -988,29 +1007,41 @@
             statusIcon.setAttribute('data-lucide', 'info');
         }
         
-        lucide.createIcons();
+        if (typeof lucide !== 'undefined') lucide.createIcons();
         detailModal.style.display = 'flex';
         document.body.style.overflow = 'hidden';
     }
 
     function closeDetailModal() {
-        detailModal.style.display = 'none';
-        document.body.style.overflow = 'auto';
+        const detailModal = document.getElementById('orderDetailModal');
+        if (detailModal) {
+            detailModal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
     }
 
     function openCancelModal(orderId) {
+        const cancelModal = document.getElementById('cancelOrderModal');
+        const cancelForm = document.getElementById('cancelOrderForm');
+        if (!cancelModal || !cancelForm) return;
+
         cancelForm.action = `/order/cancel/${orderId}`;
         cancelModal.style.display = 'flex';
         document.body.style.overflow = 'hidden';
     }
 
     function closeCancelModal() {
-        cancelModal.style.display = 'none';
-        document.body.style.overflow = 'auto';
+        const cancelModal = document.getElementById('cancelOrderModal');
+        if (cancelModal) {
+            cancelModal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
     }
 
     // Close on outside click
     window.onclick = function(event) {
+        const cancelModal = document.getElementById('cancelOrderModal');
+        const detailModal = document.getElementById('orderDetailModal');
         if (event.target == cancelModal) {
             closeCancelModal();
         }

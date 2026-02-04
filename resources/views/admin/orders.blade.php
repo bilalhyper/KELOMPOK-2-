@@ -344,8 +344,33 @@
                                     <h4 class="mb-0 fw-bold text-orange" id="detailTotal">-</h4>
                                 </div>
                             </div>
+                            <div id="detailReasonBox" style="display: none; margin-top: 15px; padding: 15px; background: #fff5f5; border-radius: 12px; border: 1px solid #fee2e2;">
+                                <span class="fw-bold text-danger d-block mb-1 small" style="text-transform: uppercase;">Alasan Pembatalan:</span>
+                                <p id="detailReasonText" class="mb-0 small text-dark"></p>
+                            </div>
                         </div>
                     </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {{-- Admin Cancellation Reason Modal --}}
+    <div class="modal fade" id="adminCancelModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered" style="max-width: 400px;">
+            <div class="modal-content" style="border-radius: 20px; border: none; overflow: hidden;">
+                <div class="modal-header bg-danger text-white border-0 px-4 py-3">
+                    <h5 class="modal-title fw-bold">Konfirmasi Pembatalan</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <p class="small text-muted mb-3">Berikan alasan mengapa pesanan ini dibatalkan:</p>
+                    <textarea id="adminCancelReason" class="form-control" rows="3" placeholder="Contoh: Unit tidak tersedia, data tidak valid..." style="border-radius: 12px; font-size: 0.9rem;"></textarea>
+                    <input type="hidden" id="pendingCancelId">
+                </div>
+                <div class="modal-footer border-0 px-4 pb-4">
+                    <button type="button" class="btn btn-light" data-bs-dismiss="modal" style="border-radius: 10px; font-weight: 600;">Batal</button>
+                    <button type="button" class="btn btn-danger" onclick="confirmAdminCancellation()" style="border-radius: 10px; font-weight: 700; padding-left: 20px; padding-right: 20px;">Ya, Batalkan</button>
                 </div>
             </div>
         </div>
@@ -371,20 +396,52 @@
         document.getElementById('detailStatusText').textContent = order.status;
         document.getElementById('detailTotal').textContent = 'Rp' + parseInt(order.total_price).toLocaleString('id-ID');
 
+        // Manage Cancellation Reason Box
+        const reasonBox = document.getElementById('detailReasonBox');
+        if (order.status === 'Dibatalkan' && order.cancellation_reason) {
+            reasonBox.style.display = 'block';
+            document.getElementById('detailReasonText').textContent = order.cancellation_reason;
+        } else {
+            reasonBox.style.display = 'none';
+        }
+
         const modal = new bootstrap.Modal(document.getElementById('orderDetailModal'));
         modal.show();
     }
 
     function updateStatus(id, status) {
-        if (!confirm(`Ubah status pesanan ke "${status}"?`)) return;
+        if (status === 'Dibatalkan') {
+            document.getElementById('pendingCancelId').value = id;
+            document.getElementById('adminCancelReason').value = '';
+            const cancelModal = new bootstrap.Modal(document.getElementById('adminCancelModal'));
+            cancelModal.show();
+            return;
+        }
 
+        if (!confirm(`Ubah status pesanan ke "${status}"?`)) return;
+        submitStatusUpdate(id, status);
+    }
+
+    function confirmAdminCancellation() {
+        const id = document.getElementById('pendingCancelId').value;
+        const reason = document.getElementById('adminCancelReason').value;
+        
+        if (!reason.trim()) {
+            alert('Silakan masukkan alasan pembatalan.');
+            return;
+        }
+
+        submitStatusUpdate(id, 'Dibatalkan', reason);
+    }
+
+    function submitStatusUpdate(id, status, reason = '') {
         fetch(`/admin/orders/${id}/status`, {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
                 'X-CSRF-TOKEN': '{{ csrf_token() }}'
             },
-            body: JSON.stringify({ status: status })
+            body: JSON.stringify({ status: status, reason: reason })
         })
         .then(response => response.json())
         .then(data => {
