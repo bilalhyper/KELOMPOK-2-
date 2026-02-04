@@ -194,4 +194,36 @@ class ProfileController extends Controller
 
         return back()->with('error', 'Gagal upload bukti pembayaran.');
     }
+
+    public function invoice($id)
+    {
+        $user = Auth::user();
+        if (!$user) return redirect('/login');
+
+        $order = Order::where('id', $id)->where('user_id', $user->id)->firstOrFail();
+        
+        return view('invoice', compact('order', 'user'));
+    }
+
+    public function storeReview(Request $request, $id)
+    {
+        $user = Auth::user();
+        if (!$user) return redirect('/login');
+
+        $request->validate([
+            'rating' => 'required|integer|min:1|max:5',
+            'comment' => 'nullable|string|max:1000',
+        ]);
+
+        $order = Order::where('id', $id)->where('user_id', $user->id)->firstOrFail();
+
+        \App\Models\Review::create([
+            'order_id' => $order->id,
+            'user_id' => $user->id,
+            'rating' => $request->rating,
+            'comment' => $request->comment,
+        ]);
+
+        return back()->with('success', 'Terima kasih atas ulasan Anda!');
+    }
 }

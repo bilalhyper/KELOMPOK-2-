@@ -167,10 +167,10 @@
 
                         {{-- Status Specific Actions --}}
                         @if($statusSlug == 'selesai')
-                            <button class="btn-action dark-outline">
+                            <a href="{{ route('order.invoice', $order->id) }}" class="btn-action dark-outline">
                                 <i data-lucide="file-text"></i> Invoice
-                            </button>
-                            <button class="btn-action dark-outline star-btn">
+                            </a>
+                            <button class="btn-action dark-outline star-btn" onclick="openReviewModal({{ $order->id }})">
                                 <i data-lucide="star" class="icon-yellow"></i> Review
                             </button>
                         @endif
@@ -285,6 +285,33 @@
                 <div class="modal-actions">
                     <button type="button" class="btn-cancel-modal" onclick="closeCancelModal()">Kembali</button>
                     <button type="submit" class="btn-confirm-modal">Konfirmasi Batal</button>
+                </div>
+            </form>
+        </div>
+    {{-- Review Modal --}}
+    <div id="reviewModal" class="cancel-modal">
+        <div class="modal-content-small">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+                <h3 style="margin: 0;">Berikan Ulasan</h3>
+                <button type="button" class="close-modal-btn" onclick="closeReviewModal()" style="width: 30px; height: 30px;">
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
+            <form id="reviewForm" method="POST">
+                @csrf
+                <div class="rating-input-wrapper" style="text-align: center; margin-bottom: 20px;">
+                    <p style="font-size: 0.85rem; color: #888; margin-bottom: 10px;">Bagaimana pengalaman Anda?</p>
+                    <div class="star-rating">
+                        @for($i = 5; $i >= 1; $i--)
+                            <input type="radio" id="star{{ $i }}" name="rating" value="{{ $i }}" required>
+                            <label for="star{{ $i }}"><i data-lucide="star"></i></label>
+                        @endfor
+                    </div>
+                </div>
+                <textarea name="comment" placeholder="Tuliskan ulasan Anda mengenai unit dan layanan kami..." style="width: 100%; height: 100px; background: #000; border: 1px solid #333; border-radius: 10px; padding: 12px; color: #fff; font-size: 0.85rem; resize: none; margin-bottom: 20px; outline: none;"></textarea>
+                <div class="modal-actions">
+                    <button type="button" class="btn-cancel-modal" onclick="closeReviewModal()">Batal</button>
+                    <button type="submit" class="btn-confirm-modal" style="background: #fbbf24; color: #000;">Kirim Ulasan</button>
                 </div>
             </form>
         </div>
@@ -491,6 +518,39 @@
         font-size: 0.85rem;
         font-weight: 600;
         cursor: pointer;
+    }
+
+    /* Star Rating Styling */
+    .star-rating {
+        display: flex;
+        flex-direction: row-reverse;
+        justify-content: center;
+        gap: 5px;
+    }
+
+    .star-rating input {
+        display: none;
+    }
+
+    .star-rating label {
+        cursor: pointer;
+        color: #333;
+        transition: 0.2s;
+    }
+
+    .star-rating label i {
+        width: 32px;
+        height: 32px;
+    }
+
+    .star-rating input:checked ~ label,
+    .star-rating label:hover,
+    .star-rating label:hover ~ label {
+        color: #fbbf24;
+    }
+
+    .star-rating label i {
+        fill: currentColor;
     }
 
     .btn-confirm-modal {
@@ -1111,15 +1171,36 @@
         document.getElementById('uploadFileName').textContent = fileName;
     });
 
+    function openReviewModal(orderId) {
+        const reviewModal = document.getElementById('reviewModal');
+        const reviewForm = document.getElementById('reviewForm');
+        if (!reviewModal || !reviewForm) return;
+
+        reviewForm.action = `/order/review/${orderId}`;
+        reviewModal.style.display = 'flex';
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeReviewModal() {
+        const reviewModal = document.getElementById('reviewModal');
+        if (reviewModal) {
+            reviewModal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+            document.getElementById('reviewForm').reset();
+        }
+    }
+
     // Close on outside click
     window.onclick = function(event) {
         const cancelModal = document.getElementById('cancelOrderModal');
         const detailModal = document.getElementById('orderDetailModal');
         const uploadModal = document.getElementById('uploadProofModal');
+        const reviewModal = document.getElementById('reviewModal');
 
         if (event.target == cancelModal) closeCancelModal();
         if (event.target == detailModal) closeDetailModal();
         if (event.target == uploadModal) closeUploadModal();
+        if (event.target == reviewModal) closeReviewModal();
     }
 </script>
 @endsection

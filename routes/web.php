@@ -30,6 +30,8 @@ Route::middleware(['auth'])->group(function () {
     Route::post('/order/store', [ProfileController::class, 'storeOrder'])->name('order.store');
     Route::post('/order/cancel/{id}', [ProfileController::class, 'cancelOrder'])->name('order.cancel');
     Route::post('/order/upload-proof/{id}', [ProfileController::class, 'uploadProof'])->name('order.upload-proof');
+    Route::get('/order/invoice/{id}', [ProfileController::class, 'invoice'])->name('order.invoice');
+    Route::post('/order/review/{id}', [ProfileController::class, 'storeReview'])->name('order.review');
 });
 
 Route::middleware(['guest'])->group(function () {
