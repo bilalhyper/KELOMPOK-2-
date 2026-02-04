@@ -379,18 +379,18 @@
         .features-title {
             font-size: 3rem;
             font-weight: 800;
-            margin-bottom: 4rem;
+            margin-bottom: 2.5rem;
         }
 
         .features-grid {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
-            gap: 2rem;
+            gap: 1rem;
         }
 
         .feature-card {
             background: #1a1a1a;
-            border-radius: 20px;
+            border-radius: 15px;
             overflow: hidden;
             transition: var(--transition);
             border: 1px solid rgba(255,255,255,0.05);
@@ -406,7 +406,7 @@
 
         .feature-image {
             width: 100%;
-            height: 150px;
+            height: 110px;
             overflow: hidden;
         }
 
@@ -422,17 +422,17 @@
         }
 
         .feature-content {
-            padding: 2rem 1.5rem;
+            padding: 1.2rem 1rem;
             flex-grow: 1;
             display: flex;
             flex-direction: column;
             align-items: flex-start;
             text-align: left;
-            gap: 0.8rem;
+            gap: 0.4rem;
         }
 
         .feature-content h3 {
-            font-size: 1.4rem;
+            font-size: 1.1rem;
             font-weight: 700;
             margin: 0;
             color: white;
@@ -440,7 +440,7 @@
         }
 
         .feature-content p {
-            font-size: 0.85rem;
+            font-size: 0.75rem;
             color: rgba(255, 255, 255, 0.6);
             line-height: 1.5;
             margin: 0;
@@ -770,10 +770,10 @@
         .product-new-features {
             list-style: none;
             padding: 0;
-            margin: 0.1rem 0 0.4rem 0;
+            margin: 0.1rem 0 0.3rem 0;
             display: flex;
             flex-direction: column;
-            gap: 0.2rem;
+            gap: 0.1rem;
         }
 
         .product-new-features li {
@@ -787,7 +787,7 @@
         .product-new-desc {
             color: #ffffff;
             font-size: 0.85rem;
-            line-height: 1.5;
+            line-height: 1.3;
             margin: 0;
         }
 
@@ -803,7 +803,7 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding-top: 0.4rem;
+            padding-top: 0.3rem;
             border-top: 1px solid rgba(255, 255, 255, 0.05);
         }
 
