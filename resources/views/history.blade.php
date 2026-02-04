@@ -79,6 +79,13 @@
             <h2 class="dashboard-title">Riwayat Pesanan</h2>
             <p class="dashboard-subtitle">Lihat dan kelola semua pemesanan Anda</p>
 
+            @if(session('success'))
+                <div class="alert-success-new">
+                    <i data-lucide="check-circle"></i>
+                    <span>{{ session('success') }}</span>
+                </div>
+            @endif
+
             {{-- Filter Tabs --}}
             <div class="history-filter-tabs">
                 <button class="filter-tab active" data-filter="semua">
@@ -204,6 +211,27 @@
         font-family: 'Poppins', sans-serif;
         padding-top: 0; /* Space to navbar removed */
         padding-bottom: 80px;
+    }
+
+    .alert-success-new {
+        background: rgba(52, 211, 153, 0.1);
+        border: 1px solid rgba(52, 211, 153, 0.2);
+        color: #34d399;
+        padding: 15px 20px;
+        border-radius: 12px;
+        margin-bottom: 25px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-weight: 500;
+        animation: slideDown 0.4s ease;
+    }
+
+    .alert-success-new i { width: 20px; height: 20px; }
+
+    @keyframes slideDown {
+        from { opacity: 0; transform: translateY(-10px); }
+        to { opacity: 1; transform: translateY(0); }
     }
 
     /* Hero Section matching Profile */

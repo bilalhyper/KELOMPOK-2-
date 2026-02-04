@@ -36,244 +36,239 @@
             <p class="page-subtitle">Lengkapi data pemesanan Anda untuk melanjutkan</p>
         </header>
 
-        <div class="booking-layout-grid">
-            {{-- TOP ROW: Item Pesanan (Left) | Data Pemesanan (Right) --}}
-            <div class="col-left">
-                <section class="booking-box">
-                    <h2 class="box-title">Item Pesanan</h2>
-                    <div class="order-items-list">
-                        {{-- Repeating the item to match image style (usually dynamic) --}}
-                        <div class="order-item-card">
-                            <div class="item-img-box">
-                                <img src="{{ $product['image'] ?? asset('images/crf-150.jpg') }}" alt="{{ $product['name'] }}">
-                            </div>
-                            <div class="item-details">
-                                <h3 class="item-name">{{ $product['name'] ?? 'CRF 150L' }}</h3>
-                                <ul class="item-specs">
-                                    <li><i data-lucide="check" class="check-icon"></i> Manual</li>
-                                    <li><i data-lucide="check" class="check-icon"></i> Include Helm</li>
-                                    <li><i data-lucide="check" class="check-icon"></i> Durasi 24 Jam</li>
-                                </ul>
-                                <div class="item-price-row">
-                                    <span class="price-val">Rp{{ number_format($price ?? 150000, 0, ',', '.') }}</span>
-                                    <a href="#" class="btn-remove">Hapus</a>
+        <form action="{{ route('order.store') }}" method="POST" id="mainBookingForm">
+            @csrf
+            {{-- Hidden Product Info --}}
+            <input type="hidden" name="unit_name" value="{{ $product['name'] }}">
+            <input type="hidden" name="category" value="{{ $product['category'] }}">
+            <input type="hidden" name="total_price" id="hidden_total_price" value="{{ $price }}">
+            <input type="hidden" name="payment_method" id="hidden_payment_method" value="">
+
+            <div class="booking-layout-grid">
+                {{-- TOP ROW: Item Pesanan (Left) | Data Pemesanan (Right) --}}
+                <div class="col-left">
+                    <section class="booking-box">
+                        <h2 class="box-title">Item Pesanan</h2>
+                        <div class="order-items-list">
+                            <div class="order-item-card">
+                                <div class="item-img-box">
+                                    <img src="{{ $product['image'] ?? asset('images/crf-150.jpg') }}" alt="{{ $product['name'] }}">
+                                </div>
+                                <div class="item-details">
+                                    <h3 class="item-name">{{ $product['name'] ?? 'CRF 150L' }}</h3>
+                                    <ul class="item-specs">
+                                        <li><i data-lucide="check" class="check-icon"></i> 
+                                            {{ $product['category'] === 'paket-trip' ? 'Paket Petualangan' : 'Unit Sehat 100%' }}
+                                        </li>
+                                        <li><i data-lucide="check" class="check-icon"></i> 
+                                            {{ $product['category'] === 'paket-trip' ? 'Include Guide & Makan' : 'Include Helm & Glove' }}
+                                        </li>
+                                        <li><i data-lucide="check" class="check-icon"></i> 
+                                            {{ $product['category'] === 'paket-trip' ? 'Durasi Itinerary' : 'Durasi 24 Jam' }}
+                                        </li>
+                                    </ul>
+                                    <div class="item-price-row">
+                                        <span class="price-val">Rp{{ number_format($price ?? 150000, 0, ',', '.') }}</span>
+                                        <a href="#" class="btn-remove">Hapus</a>
+                                    </div>
                                 </div>
                             </div>
                         </div>
+                    </section>
+                </div>
 
-                        {{-- Second item if multiple --}}
-                        <div class="order-item-card">
-                            <div class="item-img-box">
-                                <img src="{{ $product['image'] ?? asset('images/crf-150.jpg') }}" alt="{{ $product['name'] }}">
-                            </div>
-                            <div class="item-details">
-                                <h3 class="item-name">{{ $product['name'] ?? 'CRF 150L' }}</h3>
-                                <ul class="item-specs">
-                                    <li><i data-lucide="check" class="check-icon"></i> Manual</li>
-                                    <li><i data-lucide="check" class="check-icon"></i> Include Helm</li>
-                                    <li><i data-lucide="check" class="check-icon"></i> Durasi 24 Jam</li>
-                                </ul>
-                                <div class="item-price-row">
-                                    <span class="price-val">Rp{{ number_format($price ?? 150000, 0, ',', '.') }}</span>
-                                    <a href="#" class="btn-remove">Hapus</a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-            </div>
-
-            <div class="col-right">
-                <section class="booking-box">
-                    <h2 class="box-title">Lengkapi Data Pemesanan</h2>
-                    <form action="/history" method="GET" class="booking-form">
-                        <div class="form-row">
-                            <label>Masukkan Nama Lengkap</label>
-                            <div class="input-icon-group">
-                                <i data-lucide="user"></i>
-                                <input type="text" name="name" placeholder="Masukkan Nama Sesuai KTP" value="{{ Auth::user()->name ?? '' }}" required>
-                            </div>
-                        </div>
-
-                        <div class="form-row">
-                            <label>Nomor Identitas (KTP/SIM)</label>
-                            <div class="input-icon-group">
-                                <i data-lucide="credit-card"></i>
-                                <input type="text" name="id_number" placeholder="Masukkan Nomor KTP/SIM" value="{{ Auth::user()->id_number ?? '' }}" required>
-                            </div>
-                        </div>
-
-                        <div class="form-row">
-                            <label>Nomor HP / WhatsApp</label>
-                            <div class="input-icon-group">
-                                <i data-lucide="phone"></i>
-                                <input type="tel" name="phone" placeholder="Contoh: 081234567890" value="{{ Auth::user()->phone ?? '' }}" required>
-                            </div>
-                        </div>
-
-                        <div class="form-row">
-                            <label>Email</label>
-                            <div class="input-icon-group">
-                                <i data-lucide="mail"></i>
-                                <input type="email" name="email" placeholder="Email@example.com" value="{{ Auth::user()->email ?? '' }}" required>
-                            </div>
-                        </div>
-
-                        <div class="form-row">
-                            <label>Alamat Lengkap</label>
-                            <div class="input-icon-group">
-                                <i data-lucide="map-pin"></i>
-                                <input type="text" name="address" placeholder="Masukkan Alamat Lengkap Pengiriman/Jemput" value="{{ Auth::user()->address ?? '' }}" required>
-                            </div>
-                        </div>
-
-                        <div class="form-row-grid">
+                <div class="col-right">
+                    <section class="booking-box">
+                        <h2 class="box-title">Lengkapi Data Pemesanan</h2>
+                        <div class="booking-form-static">
                             <div class="form-row">
-                                <label>Tanggal Sewa</label>
+                                <label>Masukkan Nama Lengkap</label>
                                 <div class="input-icon-group">
-                                    <i data-lucide="calendar"></i>
-                                    <input type="date" value="{{ date('Y-m-d') }}">
+                                    <i data-lucide="user"></i>
+                                    <input type="text" name="name" placeholder="Masukkan Nama Sesuai KTP" value="{{ Auth::user()->name ?? '' }}" required>
                                 </div>
                             </div>
+
                             <div class="form-row">
-                                <label>Tanggal Selesai Sewa</label>
+                                <label>Nomor Identitas (KTP/SIM)</label>
                                 <div class="input-icon-group">
-                                    <i data-lucide="calendar"></i>
-                                    <input type="date" value="{{ date('Y-m-d', strtotime('+1 day')) }}">
+                                    <i data-lucide="credit-card"></i>
+                                    <input type="text" name="id_number" placeholder="Masukkan Nomor KTP/SIM" value="{{ Auth::user()->id_number ?? '' }}" required>
                                 </div>
+                            </div>
+
+                            <div class="form-row">
+                                <label>Nomor HP / WhatsApp</label>
+                                <div class="input-icon-group">
+                                    <i data-lucide="phone"></i>
+                                    <input type="tel" name="phone" placeholder="Contoh: 081234567890" value="{{ Auth::user()->phone ?? '' }}" required>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <label>Email</label>
+                                <div class="input-icon-group">
+                                    <i data-lucide="mail"></i>
+                                    <input type="email" name="email" placeholder="Email@example.com" value="{{ Auth::user()->email ?? '' }}" required>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <label>Alamat Lengkap</label>
+                                <div class="input-icon-group">
+                                    <i data-lucide="map-pin"></i>
+                                    <input type="text" name="address" placeholder="Masukkan Alamat Lengkap Pengiriman/Jemput" value="{{ Auth::user()->address ?? '' }}" required>
+                                </div>
+                            </div>
+
+                            <div class="form-row-grid">
+                                <div class="form-row">
+                                    <label>Tanggal Sewa</label>
+                                    <div class="input-icon-group">
+                                        <i data-lucide="calendar"></i>
+                                        <input type="date" name="start_date" value="{{ date('Y-m-d') }}" required>
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <label>Tanggal Selesai Sewa</label>
+                                    <div class="input-icon-group">
+                                        <i data-lucide="calendar"></i>
+                                        <input type="date" name="end_date" value="{{ date('Y-m-d', strtotime('+1 day')) }}" required>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <label>Metode Pengambilan</label>
+                                <div class="radio-group-new">
+                                    <label class="radio-box-new active">
+                                        <input type="radio" name="pickup" value="garasi" checked>
+                                        <div class="radio-content">
+                                            <span class="dot"></span>
+                                            <div class="txt">
+                                                <strong>Ambil di Garasi</strong>
+                                            </div>
+                                        </div>
+                                    </label>
+                                    <label class="radio-box-new">
+                                        <input type="radio" name="pickup" value="lokasi">
+                                        <div class="radio-content">
+                                            <span class="dot"></span>
+                                            <div class="txt">
+                                                <strong>Diantar ke Lokasi</strong>
+                                                <small>+ Biaya antar</small>
+                                            </div>
+                                        </div>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <label>Catatan Tambahan</label>
+                                <textarea name="notes" rows="5" placeholder=""></textarea>
                             </div>
                         </div>
+                    </section>
+                </div>
 
-                        <div class="form-row">
-                            <label>Metode Pengambilan</label>
-                            <div class="radio-group-new">
-                                <label class="radio-box-new">
-                                    <input type="radio" name="pickup" value="garasi" checked>
-                                    <div class="radio-content">
-                                        <span class="dot"></span>
-                                        <div class="txt">
-                                            <strong>Ambil di Garasi</strong>
+                {{-- BOTTOM ROW: Metode Pembayaran (Left) | Ringkasan Harga (Right) --}}
+                <div class="col-left">
+                    <section class="booking-box">
+                        <h2 class="box-title">Metode Pembayaran</h2>
+                        <div class="payment-accordion">
+                            {{-- Transfer Bank --}}
+                            <div class="accordion-item">
+                                <div class="acc-header" data-method="Transfer Bank">
+                                    <div class="acc-title">
+                                        <i data-lucide="landmark"></i>
+                                        <span>Transfer Bank</span>
+                                    </div>
+                                    <div class="acc-radio">
+                                        <span class="radio-inner empty"></span>
+                                        <i data-lucide="chevron-down"></i>
+                                    </div>
+                                </div>
+                                <div class="acc-content">
+                                    <div class="sub-option" data-sub="Mandiri">
+                                        <span>Bank Mandiri</span>
+                                    </div>
+                                    <div class="sub-option" data-sub="BRI">
+                                        <span>Bank BRI</span>
+                                    </div>
+                                    <div class="sub-option" data-sub="BCA">
+                                        <span>Bank BCA</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            {{-- E-Wallet --}}
+                            <div class="accordion-item">
+                                <div class="acc-header" data-method="E-Wallet">
+                                    <div class="acc-title">
+                                        <i data-lucide="wallet"></i>
+                                        <span>E-Wallet</span>
+                                    </div>
+                                    <div class="acc-radio">
+                                        <span class="radio-inner empty"></span>
+                                        <i data-lucide="chevron-down"></i>
+                                    </div>
+                                </div>
+                                <div class="acc-content">
+                                    <div class="sub-option" data-sub="OVO">OVO</div>
+                                    <div class="sub-option" data-sub="GoPay">GoPay</div>
+                                    <div class="sub-option" data-sub="Dana">Dana</div>
+                                </div>
+                            </div>
+
+                            {{-- Cash --}}
+                            <div class="accordion-item">
+                                <div class="acc-header no-chevron" data-method="Bayar di Tempat (Cash)">
+                                    <div class="acc-title">
+                                        <i data-lucide="banknote"></i>
+                                        <div class="acc-text-info">
+                                            <span>Bayar di Tempat</span>
+                                            <small>Cash saat pengambilan unit</small>
                                         </div>
                                     </div>
-                                </label>
-                                <label class="radio-box-new active">
-                                    <input type="radio" name="pickup" value="lokasi">
-                                    <div class="radio-content">
-                                        <span class="dot"></span>
-                                        <div class="txt">
-                                            <strong>Diantar ke Lokasi</strong>
-                                            <small>+ Biaya antar</small>
-                                        </div>
-                                    </div>
-                                </label>
-                            </div>
-                        </div>
-
-                        <div class="form-row">
-                            <label>Catatan Tambahan</label>
-                            <textarea rows="5" placeholder=""></textarea>
-                        </div>
-                    </form>
-                </section>
-            </div>
-
-            {{-- BOTTOM ROW: Metode Pembayaran (Left) | Ringkasan Harga (Right) --}}
-            <div class="col-left">
-                <section class="booking-box">
-                    <h2 class="box-title">Metode Pembayaran</h2>
-                    <div class="payment-accordion">
-                        {{-- Transfer Bank --}}
-                        <div class="accordion-item">
-                            <div class="acc-header">
-                                <div class="acc-title">
-                                    <i data-lucide="landmark"></i>
-                                    <span>Transfer Bank</span>
-                                </div>
-                                <div class="acc-radio">
-                                    <span class="radio-inner empty"></span>
-                                    <i data-lucide="chevron-down"></i>
-                                </div>
-                            </div>
-                            <div class="acc-content">
-                                <div class="sub-option">
-                                    <span>Bank Mandiri</span>
-                                </div>
-                                <div class="sub-option">
-                                    <span>Bank BRI</span>
-                                </div>
-                                <div class="sub-option">
-                                    <span>Bank BCA</span>
-                                </div>
-                            </div>
-                        </div>
-
-                        {{-- E-Wallet --}}
-                        <div class="accordion-item">
-                            <div class="acc-header">
-                                <div class="acc-title">
-                                    <i data-lucide="wallet"></i>
-                                    <span>E-Wallet</span>
-                                </div>
-                                <div class="acc-radio">
-                                    <span class="radio-inner empty"></span>
-                                    <i data-lucide="chevron-down"></i>
-                                </div>
-                            </div>
-                            <div class="acc-content">
-                                <div class="sub-option">OVO</div>
-                                <div class="sub-option">GoPay</div>
-                                <div class="sub-option">Dana</div>
-                            </div>
-                        </div>
-
-                        {{-- Cash --}}
-                        <div class="accordion-item">
-                            <div class="acc-header no-chevron">
-                                <div class="acc-title">
-                                    <i data-lucide="banknote"></i>
-                                    <div class="acc-text-info">
-                                        <span>Bayar di Tempat</span>
-                                        <small>Cash saat pengambilan unit</small>
+                                    <div class="acc-radio">
+                                        <span class="radio-inner empty"></span>
                                     </div>
                                 </div>
-                                <div class="acc-radio">
-                                    <span class="radio-inner empty"></span>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+                <div class="col-right">
+                    <section class="booking-box">
+                        <h2 class="box-title">Ringkasan Harga</h2>
+                        <div class="price-summary-box">
+                            <div class="summary-row">
+                                <span id="summary-unit-label">Harga Sewa (1 unit)</span>
+                                <span id="summary-unit-price">{{ number_format($price, 0, ',', '.') }}</span>
+                            </div>
+                            <div class="summary-row">
+                                <span>Biaya Tambahan</span>
+                                <span id="summary-addon-price">0</span>
+                            </div>
+                            <div class="summary-total-row">
+                                <div class="total-label">
+                                    <h3>Total Harga</h3>
+                                    <p class="secure-txt">
+                                        <i data-lucide="shield-check"></i>
+                                        Data Anda aman dan tidak akan disebarluaskan
+                                    </p>
+                                </div>
+                                <div class="total-val">
+                                    <span id="display-total-price">Rp{{ number_format($price, 0, ',', '.') }}</span>
                                 </div>
                             </div>
+                            <button type="button" class="btn-pay-now" id="submitBookingBtn">Lanjut Pembayaran</button>
                         </div>
-                    </div>
-                </section>
+                    </section>
+                </div>
             </div>
-
-            <div class="col-right">
-                <section class="booking-box">
-                    <h2 class="box-title">Ringkasan Harga</h2>
-                    <div class="price-summary-box">
-                        <div class="summary-row">
-                            <span>Harga Sewa (2 unit)</span>
-                            <span>300.000</span>
-                        </div>
-                        <div class="summary-row">
-                            <span>Biaya Antar</span>
-                            <span>50.000</span>
-                        </div>
-                        <div class="summary-total-row">
-                            <div class="total-label">
-                                <h3>Total Harga</h3>
-                                <p class="secure-txt">
-                                    <i data-lucide="shield-check"></i>
-                                    Data Anda aman dan tidak akan disebarluaskan
-                                </p>
-                            </div>
-                            <div class="total-val">
-                                <span>Rp350.000</span>
-                            </div>
-                        </div>
-                        <button class="btn-pay-now">Lanjut Pembayaran</button>
-                    </div>
-                </section>
-            </div>
-        </div>
+        </form>
     </div>
 </main>
 @endsection
@@ -812,6 +807,8 @@
                     }
                 }
             });
+            // Update the actual hidden form input
+            updatePaymentHidden(activeItem);
         }
 
         // --- Remove Item Logic ---
@@ -834,7 +831,7 @@
 
         function updateTotal() {
             const items = document.querySelectorAll('.order-item-card');
-            const unitPrice = 150000;
+            const unitPrice = {{ $price }};
             const subtotal = items.length * unitPrice;
             
             const isDeliverySelected = document.querySelector('input[name="pickup"]:checked')?.value === 'lokasi';
@@ -842,17 +839,21 @@
             
             const total = subtotal + deliveryFee;
 
-            const priceLabel = document.querySelector('.summary-row:nth-child(1) span:first-child');
+            const priceLabel = document.querySelector('#summary-unit-label');
             if (priceLabel) priceLabel.textContent = `Harga Sewa (${items.length} unit)`;
 
-            const priceVal = document.querySelector('.summary-row:nth-child(1) span:last-child');
+            const priceVal = document.querySelector('#summary-unit-price');
             if (priceVal) priceVal.textContent = subtotal.toLocaleString('id-ID');
 
-            const deliveryVal = document.querySelector('.summary-row:nth-child(2) span:last-child');
+            const deliveryVal = document.querySelector('#summary-addon-price');
             if (deliveryVal) deliveryVal.textContent = deliveryFee.toLocaleString('id-ID');
 
-            const totalVal = document.querySelector('.total-val span');
+            const totalVal = document.querySelector('#display-total-price');
             if (totalVal) totalVal.textContent = 'Rp' + total.toLocaleString('id-ID');
+
+            // Update hidden input for form submission
+            const hiddenTotal = document.getElementById('hidden_total_price');
+            if (hiddenTotal) hiddenTotal.value = total;
         }
 
         function checkEmptyCart() {
@@ -863,34 +864,49 @@
             }
         }
 
-        // --- Form Submission Simulation ---
-        const payBtn = document.querySelector('.btn-pay-now');
-        if (payBtn) {
-            payBtn.addEventListener('click', () => {
-                const nameInput = document.querySelector('input[placeholder="Masukkan Nama Sesuai KTP"]');
-                const phoneInput = document.querySelector('input[placeholder="Contoh: 081234567890"]');
-                const name = nameInput ? nameInput.value : '';
-                const phone = phoneInput ? phoneInput.value : '';
-                const paymentSelected = document.querySelector('.accordion-item.active');
+        // --- Form Submission ---
+        const submitBtn = document.getElementById('submitBookingBtn');
+        const mainForm = document.getElementById('mainBookingForm');
+        
+        if (submitBtn && mainForm) {
+            submitBtn.addEventListener('click', () => {
+                // Validation
+                const nameInput = mainForm.querySelector('input[name="name"]');
+                const phoneInput = mainForm.querySelector('input[name="phone"]');
+                const paymentHidden = document.getElementById('hidden_payment_method');
                 
-                if (!name || !phone) {
+                if (!nameInput.value || !phoneInput.value) {
                     alert('Mohon lengkapi Data Pemesanan terlebih dahulu.');
                     return;
                 }
 
-                if (!paymentSelected) {
+                if (!paymentHidden.value) {
                     alert('Silakan pilih Metode Pembayaran terlebih dahulu.');
                     return;
                 }
 
-                payBtn.innerHTML = '<i class="loading-spin"></i> Memproses...';
-                payBtn.style.opacity = '0.7';
-                payBtn.disabled = true;
+                submitBtn.innerHTML = '<i class="loading-spin"></i> Memproses...';
+                submitBtn.style.opacity = '0.7';
+                submitBtn.disabled = true;
                 
-                setTimeout(() => {
-                    window.location.href = '/history?status=success';
-                }, 1500);
+                mainForm.submit();
             });
+        }
+
+        // --- Helper: Update Payment Method Hidden Input ---
+        function updatePaymentHidden(item) {
+            const header = item.querySelector('.acc-header');
+            const method = header.dataset.method;
+            const subSelected = item.querySelector('.sub-option.selected');
+            
+            const hiddenInput = document.getElementById('hidden_payment_method');
+            if (hiddenInput) {
+                if (subSelected) {
+                    hiddenInput.value = method + ' (' + subSelected.dataset.sub + ')';
+                } else {
+                    hiddenInput.value = method;
+                }
+            }
         }
     });
 </script>

@@ -102,4 +102,51 @@ class ProfileController extends Controller
 
         return back()->with('success', 'Profil berhasil diperbarui!');
     }
+
+    public function storeOrder(Request $request)
+    {
+        $user = Auth::user();
+        if (!$user) return redirect('/login');
+
+        $request->validate([
+            'unit_name' => 'required|string',
+            'category' => 'required|string',
+            'total_price' => 'required|numeric',
+            'start_date' => 'required|date',
+            'end_date' => 'required|date',
+            'payment_method' => 'required|string',
+            // User details might be updated during checkout
+            'name' => 'required|string|max:255',
+            'id_number' => 'required|string|max:50',
+            'phone' => 'required|string|max:20',
+            'email' => 'required|email|max:255',
+            'address' => 'required|string',
+        ]);
+
+        // Update user profile if changed
+        $user->update([
+            'name' => $request->name,
+            'id_number' => $request->id_number,
+            'phone' => $request->phone,
+            'email' => $request->email,
+            'address' => $request->address,
+        ]);
+
+        // Generate a random Order ID like ORD-XXXXXX
+        $orderId = 'ORD-' . strtoupper(substr(md5(time() . rand()), 0, 8));
+
+        Order::create([
+            'order_id' => $orderId,
+            'user_id' => $user->id,
+            'unit_name' => $request->unit_name,
+            'category' => $request->category,
+            'total_price' => $request->total_price,
+            'status' => 'Diproses',
+            'start_date' => $request->start_date,
+            'end_date' => $request->end_date,
+            'payment_method' => $request->payment_method
+        ]);
+
+        return redirect()->route('history')->with('success', 'Pemesanan berhasil! Pesanan Anda sedang diproses.');
+    }
 }

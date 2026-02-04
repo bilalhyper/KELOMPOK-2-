@@ -61,9 +61,34 @@ class AdminController extends Controller
         return view('admin.orders', compact('orders'));
     }
 
+    public function updateOrderStatus(Request $request, $id)
+    {
+        $request->validate([
+            'status' => 'required|string|in:Diproses,Selesai,Dibatalkan,Menunggu Pembayaran'
+        ]);
+
+        $order = \App\Models\Order::findOrFail($id);
+        $order->status = $request->status;
+        $order->save();
+
+        return response()->json(['success' => true]);
+    }
+
     public function reports()
     {
-        return view('admin.reports');
+        $monthlyReports = \App\Models\Order::selectRaw("
+                strftime('%Y', created_at) as year, 
+                strftime('%m', created_at) as month, 
+                SUM(total_price) as total_income, 
+                COUNT(*) as total_orders
+            ")
+            ->where('status', 'Selesai')
+            ->groupBy('year', 'month')
+            ->orderBy('year', 'desc')
+            ->orderBy('month', 'desc')
+            ->get();
+
+        return view('admin.reports', compact('monthlyReports'));
     }
 
     public function users()
