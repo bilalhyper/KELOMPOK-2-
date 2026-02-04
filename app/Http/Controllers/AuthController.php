@@ -29,10 +29,10 @@ class AuthController extends Controller
             $request->session()->regenerate();
             
             if (auth()->user()->is_admin) {
-                return redirect('/admin/dashboard');
+                return redirect()->intended('/admin/dashboard');
             }
             
-            return redirect('/');
+            return redirect()->intended('/');
         }
 
         return back()->withErrors([

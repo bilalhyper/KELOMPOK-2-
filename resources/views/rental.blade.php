@@ -9,7 +9,7 @@
             <h1 class="hero-title-new">UNIT RENTAL</h1>
             <p class="hero-subtitle-new">Petualangan Dimulai Dari Sini</p>
             <div class="breadcrumb-new">
-                <a href="{{ url('/') }}">Home</a> » <span>Unit Rental</span>
+                <a href="{{ url('/') }}">Home</a> » <a href="{{ request()->fullUrl() }}">Unit Rental</a>
             </div>
         </div>
     </section>

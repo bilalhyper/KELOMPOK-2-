@@ -8,9 +8,23 @@
     <nav class="breadcrumb-nav">
         <a href="/" class="home-link">Home</a>
         <i data-lucide="chevron-right"></i>
-        <a href="/#products-section">{{ $product['category'] === 'paket-trip' ? 'Paket Trip' : 'Unit Rental' }}</a>
+        <a href="{{ 
+            $product['category'] === 'paket-trip' ? '/#paket-trip-section' : 
+            ($product['category'] === 'trail' ? '/#products-section' : 
+            ($product['category'] === 'jeep' ? '/#jeep-container' : '/#products-section'))
+        }}">
+            @if($product['category'] === 'paket-trip')
+                Paket Trip
+            @elseif($product['category'] === 'trail')
+                Trail
+            @elseif($product['category'] === 'jeep')
+                Jeep
+            @else
+                Unit Rental
+            @endif
+        </a>
         <i data-lucide="chevron-right"></i>
-        <span class="current-page">{{ $product['name'] }}</span>
+        <a href="{{ request()->fullUrl() }}" class="current-page">{{ $product['name'] }}</a>
     </nav>
 
     <!-- Main Product Detail -->
@@ -58,7 +72,7 @@
                     </div>
                 </div>
 
-                <button class="btn-buy-now" onclick="handleBooking()">Beli Sekarang</button>
+                <button class="btn-buy-now" onclick="handleBooking()">Pesan Sekarang</button>
             </div>
         </div>
     </main>
@@ -74,8 +88,9 @@
                 <p>Silakan masuk ke akun Anda untuk melanjutkan pemesanan unit trail atau trip.</p>
             </div>
             <div class="modal-footer">
-                <button class="btn-secondary" onclick="closeModal()">Nanti Saja</button>
-                <a href="{{ route('login') }}" class="btn-primary">Masuk Sekarang</a>
+                <a href="{{ route('login') }}" class="btn-primary login-link-modal">Masuk Sekarang</a>
+                <a href="{{ route('register') }}" class="btn-secondary register-link-modal" style="text-decoration: none; text-align: center;">Daftar Akun</a>
+                <button class="btn-text" onclick="closeModal()" style="background: none; border: none; color: #777; cursor: pointer; margin-top: 0.5rem;">Nanti Saja</button>
             </div>
         </div>
     </div>
@@ -708,6 +723,14 @@
 
     function openModal() {
         const modal = document.getElementById('loginModal');
+        const loginBtn = modal.querySelector('.login-link-modal');
+        const registerBtn = modal.querySelector('.register-link-modal');
+        const product = @json($product);
+        const checkoutUrl = `/checkout/${product.id}?type=${selectedType}&qty=${currentQty}`;
+        
+        loginBtn.href = checkoutUrl;
+        registerBtn.href = checkoutUrl;
+        
         modal.classList.add('active');
         document.body.style.overflow = 'hidden';
     }

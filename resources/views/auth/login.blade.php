@@ -262,7 +262,11 @@
 
             <div class="header-content">
                 <h1>Masuk Akun</h1>
-                <p>Pastikan Anda menggunakan email dan password yang benar untuk masuk ke HNY.</p>
+                @if(request()->query('redirect') || session()->has('url.intended'))
+                    <p style="color: var(--accent-orange); font-weight: 600;">Silakan masuk atau daftar terlebih dahulu untuk melakukan pemesanan.</p>
+                @else
+                    <p>Pastikan Anda menggunakan email dan password yang benar untuk masuk ke HNY.</p>
+                @endif
             </div>
 
             <div class="login-form">

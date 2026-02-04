@@ -218,6 +218,11 @@
         border-bottom: 1px solid rgba(255,255,255,0.03);
     }
 
+    .profile-hero-section .container-custom {
+        margin-left: 0;
+        margin-right: auto;
+    }
+
     .hero-flex {
         display: flex;
         align-items: center;

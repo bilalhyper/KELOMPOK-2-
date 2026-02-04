@@ -9,11 +9,25 @@
         <nav class="booking-breadcrumbs-new">
             <a href="/">Home</a>
             <i data-lucide="chevron-right"></i>
-            <a href="/unit-rental" class="breadcrumb-item-orange">Unit Rental</a>
+            <a href="{{ 
+                $product['category'] === 'paket-trip' ? '/#paket-trip-section' : 
+                ($product['category'] === 'trail' ? '/#products-section' : 
+                ($product['category'] === 'jeep' ? '/#jeep-container' : '/#products-section'))
+            }}" class="breadcrumb-item-orange">
+                @if($product['category'] === 'paket-trip')
+                    Paket Trip
+                @elseif($product['category'] === 'trail')
+                    Trail
+                @elseif($product['category'] === 'jeep')
+                    Jeep
+                @else
+                    Unit Rental
+                @endif
+            </a>
             <i data-lucide="chevron-right"></i>
-            <a href="#" class="breadcrumb-item-orange">{{ $product['name'] ?? 'CRF 150L' }}</a>
+            <a href="/product/{{ $product['id'] }}{{ $product['category'] === 'paket-trip' ? '?type=trip' : '' }}" class="breadcrumb-item-orange">{{ $product['name'] ?? 'CRF 150L' }}</a>
             <i data-lucide="chevron-right"></i>
-            <span>Pemesanan</span>
+            <a href="{{ request()->fullUrl() }}" class="breadcrumb-item-orange">Pemesanan</a>
         </nav>
 
         {{-- Page Header --}}

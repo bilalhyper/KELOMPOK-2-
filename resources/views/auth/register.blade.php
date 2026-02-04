@@ -257,7 +257,11 @@
 
             <div class="header-content">
                 <h1>Daftar Akun</h1>
-                <p>Mulai petualangan Anda bersama Trans19 Adventure dengan membuat akun baru.</p>
+                @if(request()->query('redirect') || session()->has('url.intended'))
+                    <p style="color: var(--accent-orange); font-weight: 600;">Silakan daftar atau masuk terlebih dahulu untuk melakukan pemesanan.</p>
+                @else
+                    <p>Mulai petualangan Anda bersama Trans19 Adventure dengan membuat akun baru.</p>
+                @endif
             </div>
 
             <div class="login-form">

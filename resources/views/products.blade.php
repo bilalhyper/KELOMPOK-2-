@@ -6,7 +6,7 @@
     <div class="breadcrumbs">
         <a href="/">HOME</a>
         <i data-lucide="chevron-right"></i>
-        <span class="breadcrumb-current">SEMUA PRODUK</span>
+        <a href="{{ request()->fullUrl() }}" class="breadcrumb-current">SEMUA PRODUK</a>
     </div>
 
     <main>

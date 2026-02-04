@@ -199,6 +199,11 @@
         border-bottom: 1px solid rgba(255,255,255,0.03);
     }
     
+    .profile-hero-section .container-custom {
+        margin-left: 0;
+        margin-right: auto;
+    }
+    
     /* Ensure cards match sidebar color */
     .sidebar-dashboard-card,
     .dash-stat-box,
@@ -612,11 +617,13 @@
     @media (max-width: 768px) {
         .hero-flex {
             flex-direction: column;
-            text-align: center;
-            gap: 30px;
+            text-align: left;
+            align-items: flex-start;
+            gap: 20px;
         }
         .hero-stats-row {
-            justify-content: center;
+            justify-content: flex-start;
+            gap: 20px;
         }
     }
 </style>

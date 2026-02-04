@@ -6,7 +6,7 @@
     <div class="breadcrumbs">
         <a href="/">HOME</a>
         <i data-lucide="chevron-right"></i>
-        <span class="breadcrumb-current">{{ strtoupper($categoryName) }}</span>
+        <a href="{{ request()->fullUrl() }}" class="breadcrumb-current">{{ strtoupper($categoryName) }}</a>
     </div>
 
     <main>

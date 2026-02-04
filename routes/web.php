@@ -16,7 +16,6 @@ Route::get('/product/{id}', [ProductController::class, 'show']);
 Route::get('/unit-rental', [ProductController::class, 'unitRental']);
 Route::get('/paket-trip', [ProductController::class, 'paketTrip']);
 Route::get('/videos', [ProductController::class, 'videos']);
-Route::get('/checkout/{id}', [ProductController::class, 'checkout']);
 Route::get('/category/{slug}', [ProductController::class, 'category']);
 Route::get('/contact', function() {
     return view('contact');
@@ -27,6 +26,7 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/history', [ProfileController::class, 'history'])->name('history');
     Route::get('/profile/edit', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::post('/profile/update', [ProfileController::class, 'update'])->name('profile.update');
+    Route::get('/checkout/{id}', [ProductController::class, 'checkout'])->name('checkout');
 });
 
 Route::middleware(['guest'])->group(function () {

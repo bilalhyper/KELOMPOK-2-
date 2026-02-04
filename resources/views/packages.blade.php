@@ -8,7 +8,7 @@
         <div class="container text-center">
             <h1 class="hero-title-new">Trip Wisata</h1>
             <div class="breadcrumb-new">
-                <a href="{{ url('/') }}">Home</a> » Tour » <span>Trip Wisata</span>
+                <a href="{{ url('/') }}">Home</a> » <a href="{{ request()->fullUrl() }}">Trip Wisata</a>
             </div>
         </div>
     </section>
