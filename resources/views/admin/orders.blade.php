@@ -17,8 +17,8 @@
     .status-badge-custom {
         padding: 0.4rem 0.8rem;
         border-radius: 8px;
-        font-size: 0.8rem;
-        font-weight: 600;
+        font-size: 14px;
+        font-weight: 400;
         display: inline-flex;
         align-items: center;
         gap: 6px;
@@ -44,8 +44,8 @@
 
     .admin-table th {
         padding: 1.25rem 1.5rem;
-        font-size: 15px;
-        font-weight: 700;
+        font-size: 14px;
+        font-weight: 400;
         color: var(--text-dark);
         text-transform: capitalize;
         border-bottom: 2px solid var(--bg-light);
@@ -66,29 +66,29 @@
 
     .order-id-label {
         font-family: 'Monaco', 'Consolas', monospace;
-        font-weight: 700;
+        font-weight: 400;
         color: #1e293b;
-        font-size: 0.85rem;
+        font-size: 14px;
     }
 
     .customer-name {
-        font-weight: 600;
+        font-weight: 400;
         color: var(--text-dark);
         margin-bottom: 2px;
     }
 
     .customer-info-sub {
-        font-size: 0.8rem;
+        font-size: 14px;
         color: var(--text-muted);
     }
 
     .unit-display-name {
-        font-weight: 600;
+        font-weight: 400;
         color: var(--text-dark);
     }
 
     .unit-display-cat {
-        font-size: 0.8rem;
+        font-size: 14px;
         color: var(--primary-orange);
     }
 
@@ -125,7 +125,7 @@
         border-radius: 10px;
         color: var(--text-dark);
         font-size: 14px;
-        font-weight: 500;
+        font-weight: 400;
         text-decoration: none;
         transition: all 0.2s;
     }
@@ -134,7 +134,7 @@
 
     .btn-reset-custom {
         color: var(--primary-orange);
-        font-weight: 600;
+        font-weight: 400;
         display: flex;
         align-items: center;
         gap: 0.4rem;

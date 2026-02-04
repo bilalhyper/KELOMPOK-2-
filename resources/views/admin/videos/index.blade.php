@@ -19,7 +19,7 @@
         padding: 0.3rem 0.6rem;
         border-radius: 6px;
         font-size: 14px;
-        font-weight: 600;
+        font-weight: 400;
     }
     .status-active { background: #E7F9F0; color: #20C997; }
     .status-inactive { background: #F8F9FA; color: #ADB5BD; }
@@ -66,12 +66,12 @@
                 <input type="hidden" name="sort" id="sortInput" value="{{ request('sort') }}">
             </div>
 
-            <a href="{{ route('admin.videos.index') }}" class="text-primary text-decoration-none fw-bold small">
+            <a href="{{ route('admin.videos.index') }}" class="text-primary text-decoration-none small">
                 <i data-lucide="rotate-ccw" style="width: 14px; display: inline-block;"></i> Reset
             </a>
         </form>
 
-        <a href="{{ route('admin.videos.create') }}" class="btn btn-primary ms-3" style="background: var(--primary-orange); border: none; border-radius: 10px; padding: 0.6rem 1.2rem; font-weight: 600;">
+        <a href="{{ route('admin.videos.create') }}" class="btn btn-primary ms-3" style="background: var(--primary-orange); border: none; border-radius: 10px; padding: 0.6rem 1.2rem; font-weight: 400;">
             <i data-lucide="plus" style="width: 18px; margin-right: 5px;"></i> Tambah Video
         </a>
     </div>
@@ -89,12 +89,12 @@
         <table class="table align-middle mb-0" style="min-width: 800px;">
             <thead class="bg-light">
                 <tr>
-                    <th style="padding: 1.25rem; font-size: 15px; font-weight: 700;">Thumbnail</th>
-                    <th style="font-size: 15px; font-weight: 700;">Judul Video</th>
-                    <th style="text-align: center; font-size: 15px; font-weight: 700;">Featured</th>
-                    <th style="text-align: center; font-size: 15px; font-weight: 700;">Highlight</th>
-                    <th style="text-align: center; font-size: 15px; font-weight: 700;">Order</th>
-                    <th style="text-align: center; font-size: 15px; font-weight: 700;">Aksi</th>
+                    <th style="padding: 1.25rem; font-size: 14px; font-weight: 400;">Thumbnail</th>
+                    <th style="font-size: 14px; font-weight: 400;">Judul Video</th>
+                    <th style="text-align: center; font-size: 14px; font-weight: 400;">Featured</th>
+                    <th style="text-align: center; font-size: 14px; font-weight: 400;">Highlight</th>
+                    <th style="text-align: center; font-size: 14px; font-weight: 400;">Order</th>
+                    <th style="text-align: center; font-size: 14px; font-weight: 400;">Aksi</th>
                 </tr>
             </thead>
             <tbody>
@@ -110,7 +110,7 @@
                         @endif
                     </td>
                     <td>
-                        <div style="font-weight: 600;">{{ $video->title }}</div>
+                        <div style="font-weight: 400;">{{ $video->title }}</div>
                         <div style="font-size: 14px; color: #888; max-width: 300px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{ $video->video_url }}</div>
                     </td>
                     <td style="text-align: center;">
@@ -127,7 +127,7 @@
                             <span class="status-badge status-inactive">-</span>
                         @endif
                     </td>
-                    <td style="text-align: center; font-weight: 600;">{{ $video->order }}</td>
+                    <td style="text-align: center; font-weight: 400;">{{ $video->order }}</td>
                     <td>
                         <div class="d-flex gap-2 justify-content-center">
                             <a href="{{ route('admin.videos.edit', $video) }}" class="action-btn btn-edit-lite" title="Edit">

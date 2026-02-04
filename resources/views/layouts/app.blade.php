@@ -44,6 +44,8 @@
             padding: 0;
             box-sizing: border-box;
             font-family: 'Poppins', sans-serif;
+            font-weight: 400 !important;
+            font-size: 14px !important;
         }
 
         /* Global Scroll Reveal Animations */
@@ -120,8 +122,8 @@
         .nav-link {
             color: #a0a0a0;
             text-decoration: none;
-            font-weight: 600;
-            font-size: 1rem;
+            font-weight: 400 !important;
+            font-size: 14px !important;
             padding: 4px 0;
             transition: var(--transition);
             white-space: nowrap;
@@ -203,8 +205,8 @@
             padding: 1rem 1.2rem;
             text-decoration: none;
             color: #1a1a1a;
-            font-weight: 600;
-            font-size: 1.1rem;
+            font-weight: 400 !important;
+            font-size: 14px !important;
             border-radius: 12px;
             transition: var(--transition);
             display: flex;

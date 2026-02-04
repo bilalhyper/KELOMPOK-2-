@@ -37,11 +37,12 @@
             font-size: 14px;
         }
 
-        /* Table headers remain larger as requested */
-        th {
-            font-size: 15px !important;
-            font-weight: 700;
+        /* Font weight 400 and size 14px for everything */
+        * {
+            font-weight: 400 !important;
+            font-size: 14px !important;
         }
+
 
         .sidebar .nav-item .nav-link span {
             font-size: 14px;
@@ -86,7 +87,7 @@
             height: 4.375rem;
             text-decoration: none;
             font-size: 1rem;
-            font-weight: 800;
+            font-weight: 400;
             padding: 1.5rem 1rem;
             text-align: center;
             text-transform: uppercase;
@@ -114,7 +115,7 @@
             padding: 0.8rem 1rem;
             color: rgba(255,255,255,.55);
             text-decoration: none;
-            font-weight: 500;
+            font-weight: 400;
         }
 
         .sidebar .nav-item .nav-link:hover {
@@ -141,7 +142,7 @@
         }
 
         .sidebar .nav-item.active .nav-link {
-            font-weight: 600;
+            font-weight: 400;
             color: #fff;
         }
         
@@ -152,7 +153,7 @@
 
         .sidebar-heading {
             color: rgba(255, 255, 255, 0.4);
-            font-weight: 800;
+            font-weight: 400;
             font-size: 0.7rem;
             text-transform: uppercase;
             letter-spacing: 0.1rem;

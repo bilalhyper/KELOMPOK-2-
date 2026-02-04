@@ -290,9 +290,9 @@
         }
 
         .coban-talun {
-            font-size: 2.8rem;
-            font-weight: 900;
-            letter-spacing: 6px;
+            font-size: 14px;
+            font-weight: 400;
+            letter-spacing: 2px;
             margin: -5px 0 0 0;
             opacity: 0.8;
         }
@@ -309,9 +309,9 @@
         }
 
         .hero-description {
-            font-size: 1.1rem;
+            font-size: 14px;
             line-height: 1.6;
-            font-weight: 500;
+            font-weight: 400;
             max-width: 700px;
             margin: 0 auto;
             text-shadow: 0 2px 4px rgba(0,0,0,0.5);
@@ -328,8 +328,8 @@
             text-decoration: none;
             padding: 1rem 3rem;
             border-radius: 12px;
-            font-weight: 700;
-            font-size: 1.1rem;
+            font-weight: 400;
+            font-size: 14px;
             transition: var(--transition);
             box-shadow: 0 4px 15px rgba(245, 130, 32, 0.4);
         }
@@ -370,8 +370,8 @@
         }
 
         .features-title {
-            font-size: 35px;
-            font-weight: 800;
+            font-size: 14px;
+            font-weight: 400;
             margin-bottom: 2.5rem;
         }
 
@@ -425,8 +425,8 @@
         }
 
         .feature-content h3 {
-            font-size: 1.1rem;
-            font-weight: 700;
+            font-size: 14px;
+            font-weight: 400;
             margin: 0;
             color: white;
             line-height: 1.2;
@@ -471,9 +471,9 @@
         }
 
         .welcome-title {
-            text-align: left; /* Ubah ke left */
-            font-size: 3rem;
-            font-weight: 800;
+            text-align: left;
+            font-size: 14px;
+            font-weight: 400;
             margin-bottom: 2rem;
             width: 100%;
         }
@@ -539,8 +539,8 @@
         }
 
         .section-title {
-            font-size: 2.5rem;
-            font-weight: 800;
+            font-size: 14px;
+            font-weight: 400;
             color: #ffffff;
             margin-bottom: 2rem;
             letter-spacing: 1px;
@@ -637,8 +637,8 @@
         }
 
         .product-name {
-            font-size: 1.25rem;
-            font-weight: 700;
+            font-size: 14px;
+            font-weight: 400;
             margin-bottom: 0.5rem;
             color: #ffffff;
             text-transform: none;
@@ -657,8 +657,8 @@
         }
 
         .product-price {
-            font-weight: 800;
-            font-size: 1.2rem;
+            font-weight: 400;
+            font-size: 14px;
             color: var(--booking-orange);
         }
 
@@ -749,8 +749,8 @@
 
         .product-new-title {
             color: white;
-            font-size: 1.6rem;
-            font-weight: 700;
+            font-size: 14px;
+            font-weight: 400;
             margin: 0;
             letter-spacing: -0.5px;
         }
@@ -804,8 +804,8 @@
 
         .product-new-price {
             color: white;
-            font-size: 1.5rem;
-            font-weight: 700;
+            font-size: 14px;
+            font-weight: 400;
         }
 
         .product-new-btn {

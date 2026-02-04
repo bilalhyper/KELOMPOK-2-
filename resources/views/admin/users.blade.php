@@ -5,8 +5,8 @@
 @section('styles')
 <style>
     .table thead th {
-        font-size: 15px !important;
-        font-weight: 700;
+        font-size: 14px;
+        font-weight: 400;
         padding: 1rem;
     }
     .table tbody td {

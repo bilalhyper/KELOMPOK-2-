@@ -46,17 +46,17 @@
     .icon-avg { background: #FFF5F0; color: #FF922B; }
 
     .stat-info-box h3 {
-        font-size: 0.85rem;
+        font-size: 14px;
         color: var(--text-muted);
         margin-bottom: 4px;
-        font-weight: 600;
+        font-weight: 400;
         text-transform: uppercase;
         letter-spacing: 0.5px;
     }
 
     .stat-info-box .value {
-        font-size: 1.5rem;
-        font-weight: 800;
+        font-size: 14px;
+        font-weight: 400;
         color: var(--text-dark);
     }
 
@@ -75,8 +75,8 @@
 
     .admin-table th {
         padding: 1.25rem 1.5rem;
-        font-size: 15px;
-        font-weight: 700;
+        font-size: 14px;
+        font-weight: 400;
         color: var(--text-dark);
         text-transform: capitalize;
         border-bottom: 2px solid var(--bg-light);
@@ -92,17 +92,17 @@
     }
 
     .income-amount {
-        font-weight: 700;
+        font-weight: 400;
         color: var(--text-dark);
     }
 
     .order-count {
-        font-weight: 600;
+        font-weight: 400;
         color: var(--primary-orange);
     }
 
     .month-badge {
-        font-weight: 600;
+        font-weight: 400;
         color: var(--text-dark);
         display: flex;
         align-items: center;
@@ -125,7 +125,7 @@
         padding: 0.6rem 1.2rem;
         border-radius: 10px;
         font-size: 14px;
-        font-weight: 600;
+        font-weight: 400;
         display: flex;
         align-items: center;
         gap: 0.5rem;

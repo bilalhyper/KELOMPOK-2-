@@ -60,16 +60,16 @@
         }
 
         .product-info h3 {
-            font-size: 1.6rem;
-            font-weight: 700;
+            font-size: 14px;
+            font-weight: 400;
             margin-bottom: 0.5rem;
             color: white;
             letter-spacing: -0.5px;
         }
 
         .product-price {
-            font-weight: 700;
-            font-size: 1.1rem;
+            font-weight: 400;
+            font-size: 14px;
             color: var(--text);
         }
 

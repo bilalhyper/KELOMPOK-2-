@@ -109,7 +109,7 @@
         }
 
         .rental-hero-new {
-            height: 70vh;
+            height: calc(100vh - 80px);
             background: linear-gradient(rgba(10, 10, 10, 0.7), rgba(10, 10, 10, 0.7)), url('{{ asset('images/hero-bg.jpg') }}');
             background-size: cover;
             background-position: center;
@@ -122,17 +122,17 @@
         }
 
         .hero-title-new {
-            font-size: 3.5rem;
-            font-weight: 800;
+            font-size: 25px !important;
+            font-weight: 400 !important;
             margin-bottom: 10px;
             letter-spacing: 2px;
         }
 
         .hero-subtitle-new {
             color: var(--booking-orange);
-            font-size: 1.4rem;
+            font-size: 14px;
             margin-bottom: 15px;
-            font-weight: 500;
+            font-weight: 400;
         }
 
         .breadcrumb-new {
@@ -175,8 +175,8 @@
         }
 
         .banner-title-new {
-            font-size: 1.4rem;
-            font-weight: 800;
+            font-size: 14px;
+            font-weight: 400;
             margin-bottom: 5px;
             color: var(--booking-orange);
         }
@@ -276,8 +276,8 @@
             color: white;
             padding: 4px 12px;
             border-radius: 8px;
-            font-size: 0.7rem;
-            font-weight: 800;
+            font-size: 14px;
+            font-weight: 400;
             text-transform: uppercase;
         }
 
@@ -291,8 +291,8 @@
 
         .product-new-title {
             color: white;
-            font-size: 1.6rem;
-            font-weight: 700;
+            font-size: 14px;
+            font-weight: 400;
             margin: 0;
             letter-spacing: -0.5px;
         }
@@ -300,7 +300,7 @@
         .product-new-subtitle {
             color: rgba(255, 255, 255, 0.8);
             font-size: 14px;
-            font-weight: 600;
+            font-weight: 400;
             margin-bottom: 10px;
         }
 
@@ -315,8 +315,8 @@
 
         .product-new-price {
             color: white;
-            font-size: 1.4rem;
-            font-weight: 800;
+            font-size: 14px;
+            font-weight: 400;
         }
 
         .product-new-btn {
@@ -325,7 +325,7 @@
             border: none;
             padding: 0.6rem 1.5rem;
             border-radius: 12px;
-            font-weight: 700;
+            font-weight: 400;
             font-size: 14px;
             cursor: pointer;
             transition: var(--transition);
@@ -352,16 +352,16 @@
         }
 
         .support-title-new {
-            font-size: 2.8rem;
-            font-weight: 900;
+            font-size: 14px;
+            font-weight: 400;
             color: #1a1a1a;
             margin-bottom: 10px;
         }
 
         .support-contacts-new {
-            font-size: 1.2rem;
+            font-size: 14px;
             color: #1a1a1a;
-            font-weight: 600;
+            font-weight: 400;
         }
 
         .support-img-new {

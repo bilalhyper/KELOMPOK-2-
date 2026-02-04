@@ -240,8 +240,8 @@
     }
 
     .product-title-big {
-        font-size: 3.5rem;
-        font-weight: 800;
+        font-size: 14px;
+        font-weight: 400;
         line-height: 1.1;
         margin-bottom: 1.5rem;
         text-transform: uppercase;
@@ -291,8 +291,8 @@
     }
 
     .price-box label {
-        font-size: 0.9rem;
-        font-weight: 600;
+        font-size: 14px;
+        font-weight: 400;
         margin-bottom: 4px;
         display: block;
         color: rgba(255, 255, 255, 0.6);
@@ -307,8 +307,8 @@
     }
 
     .price-text {
-        font-size: 2.2rem;
-        font-weight: 800;
+        font-size: 14px;
+        font-weight: 400;
         color: #fcfcfc;
         letter-spacing: -1px;
     }
@@ -348,8 +348,8 @@
         border: none;
         padding: 1.2rem;
         border-radius: 12px;
-        font-size: 1.1rem;
-        font-weight: 700;
+        font-size: 14px;
+        font-weight: 400;
         cursor: pointer;
         margin-top: 1rem;
         transition: 0.3s;
@@ -411,8 +411,8 @@
     }
 
     .tab-title {
-        font-size: 2.5rem;
-        font-weight: 800;
+        font-size: 14px;
+        font-weight: 400;
         color: var(--accent-orange);
         margin-bottom: 2.5rem;
     }
@@ -459,8 +459,8 @@
     }
 
     .related-header h2 {
-        font-size: 3rem;
-        font-weight: 800;
+        font-size: 14px;
+        font-weight: 400;
     }
 
     .related-header .highlight {
@@ -521,8 +521,8 @@
     }
 
     .card-price {
-        font-size: 1.3rem;
-        font-weight: 700;
+        font-size: 14px;
+        font-weight: 400;
         margin-bottom: 1rem;
     }
 
@@ -642,8 +642,8 @@
     }
 
     .modal-body h2 {
-        font-size: 1.8rem;
-        font-weight: 800;
+        font-size: 14px;
+        font-weight: 400;
         margin-bottom: 1rem;
         color: white;
     }

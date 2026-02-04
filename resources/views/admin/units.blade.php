@@ -18,8 +18,8 @@
     }
 
     .page-title-custom {
-        font-size: 1.5rem;
-        font-weight: 700;
+        font-size: 14px;
+        font-weight: 400;
         color: var(--text-dark);
         margin-bottom: 1.5rem;
     }
@@ -49,7 +49,7 @@
         border-radius: 10px;
         color: var(--text-dark);
         font-size: 14px;
-        font-weight: 500;
+        font-weight: 400;
         text-decoration: none;
         transition: all 0.2s;
     }
@@ -65,7 +65,7 @@
 
     .btn-reset {
         color: var(--primary-orange);
-        font-weight: 600;
+        font-weight: 400;
         display: flex;
         align-items: center;
         gap: 0.4rem;
@@ -79,7 +79,7 @@
         border: none;
         padding: 0.75rem 1.5rem;
         border-radius: 12px;
-        font-weight: 600;
+        font-weight: 400;
         display: flex;
         align-items: center;
         gap: 0.6rem;
@@ -109,8 +109,8 @@
 
     .unit-table th {
         padding: 1.25rem 1.5rem;
-        font-size: 15px;
-        font-weight: 700;
+        font-size: 14px;
+        font-weight: 400;
         color: var(--text-dark);
         text-transform: capitalize;
         border-bottom: 2px solid var(--bg-light);
@@ -143,17 +143,17 @@
     }
 
     .unit-name {
-        font-weight: 600;
+        font-weight: 400;
         color: var(--text-dark);
     }
 
     .unit-category {
         color: var(--text-muted);
-        font-size: 0.85rem;
+        font-size: 14px;
     }
 
     .unit-price {
-        font-weight: 700;
+        font-weight: 400;
         color: var(--text-dark);
     }
 
@@ -196,8 +196,8 @@
     .status-badge-custom {
         padding: 0.4rem 0.8rem;
         border-radius: 8px;
-        font-size: 0.8rem;
-        font-weight: 600;
+        font-size: 14px;
+        font-weight: 400;
     }
 
     .status-ready { background: #E7F9F0; color: #20C997; }

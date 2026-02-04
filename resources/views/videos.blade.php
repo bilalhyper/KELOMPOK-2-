@@ -113,10 +113,10 @@
         }
 
         .cinema-title {
-            font-size: 5.5rem;
-            font-weight: 950;
+            font-size: 25px !important;
+            font-weight: 400 !important;
             text-transform: uppercase;
-            letter-spacing: -3px;
+            letter-spacing: 2px;
             line-height: 1;
             margin-bottom: 2rem;
         }

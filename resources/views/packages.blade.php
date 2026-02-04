@@ -80,10 +80,10 @@
         }
 
         .hero-title-new {
-            font-size: 2.8rem;
-            font-weight: 700;
-            margin-bottom: 10px;
-        }
+        font-size: 25px !important;
+        font-weight: 400 !important;
+        margin-bottom: 10px;
+    }
 
         .breadcrumb-new {
             font-size: 14px;
