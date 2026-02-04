@@ -19,6 +19,7 @@ class Order extends Model
         'start_date',
         'end_date',
         'payment_method',
+        'payment_proof',
         'cancellation_reason'
     ];
 

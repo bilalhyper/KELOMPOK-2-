@@ -169,4 +169,29 @@ class ProfileController extends Controller
 
         return back()->with('success', 'Pesanan telah dibatalkan.');
     }
+
+    public function uploadProof(Request $request, $id)
+    {
+        $user = Auth::user();
+        if (!$user) return redirect('/login');
+
+        $request->validate([
+            'payment_proof' => 'required|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
+        ]);
+
+        $order = Order::where('id', $id)->where('user_id', $user->id)->firstOrFail();
+
+        if ($request->hasFile('payment_proof')) {
+            $imageName = time() . '.' . $request->payment_proof->extension();
+            $request->payment_proof->move(public_path('images/proofs'), $imageName);
+            
+            $order->update([
+                'payment_proof' => 'images/proofs/' . $imageName
+            ]);
+
+            return back()->with('success', 'Bukti pembayaran berhasil diupload! Admin akan segera memverifikasi pesanan Anda.');
+        }
+
+        return back()->with('error', 'Gagal upload bukti pembayaran.');
+    }
 }

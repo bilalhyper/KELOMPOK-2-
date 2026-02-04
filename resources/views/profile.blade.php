@@ -136,16 +136,16 @@
             <div class="quick-actions-card">
                 <h3 class="card-title-with-emoji">🎯 Quick Actions</h3>
                 <div class="quick-actions-flex">
-                    <a href="/unit-rental?filter=trail" class="qa-btn orange-fill">
+                    <a href="/unit-rental?filter=trail" class="qa-btn">
                         <span>🏍️</span> Rental Trail
                     </a>
-                    <a href="/unit-rental?filter=jeep" class="qa-btn orange-fill">
+                    <a href="/unit-rental?filter=jeep" class="qa-btn">
                         <span>🚙</span> Rental Jeep
                     </a>
-                    <a href="/paket-trip" class="qa-btn dark-outline">
+                    <a href="/paket-trip" class="qa-btn">
                         <span>🎒</span> Paket Wisata
                     </a>
-                    <a href="/history" class="qa-btn dark-outline">
+                    <a href="/history" class="qa-btn">
                         <span>📦</span> Lihat Semua Pesanan
                     </a>
                 </div>
@@ -587,22 +587,15 @@
         gap: 10px;
         font-size: 1rem;
         transition: 0.3s;
-    }
-
-    .qa-btn.orange-fill {
-        background: #FF7E3D;
-        color: #fff;
-    }
-
-    .qa-btn.dark-outline {
-        background: #111;
-        border: 1px solid #333;
+        background: transparent;
+        border: 1px solid rgba(255, 255, 255, 0.1);
         color: #fff;
     }
 
     .qa-btn:hover {
         transform: translateY(-3px);
-        filter: brightness(1.1);
+        background: rgba(255, 255, 255, 0.05);
+        border-color: rgba(255, 255, 255, 0.2);
     }
 
     @media (max-width: 1024px) {

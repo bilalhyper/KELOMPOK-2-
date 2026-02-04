@@ -29,6 +29,7 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/checkout/{id}', [ProductController::class, 'checkout'])->name('checkout');
     Route::post('/order/store', [ProfileController::class, 'storeOrder'])->name('order.store');
     Route::post('/order/cancel/{id}', [ProfileController::class, 'cancelOrder'])->name('order.cancel');
+    Route::post('/order/upload-proof/{id}', [ProfileController::class, 'uploadProof'])->name('order.upload-proof');
 });
 
 Route::middleware(['guest'])->group(function () {

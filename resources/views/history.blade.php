@@ -153,33 +153,29 @@
                     </div>
                     
                     <div class="order-actions-row">
-                        @if($statusSlug == 'diproses')
-                            <button class="btn-action orange-fill">
-                                <i data-lucide="upload-cloud"></i> Upload Bukti
-                            </button>
-                            <button class="btn-action dark-outline" onclick='openDetailModal(@json($order))'>
-                                <i data-lucide="eye"></i> Detail
-                            </button>
-                        @elseif($statusSlug == 'selesai')
-                            <button class="btn-action orange-fill">
-                                <i data-lucide="refresh-cw"></i> Pesan Lagi
-                            </button>
+                        {{-- Common Actions --}}
+                        <button class="btn-action dark-outline" onclick='openDetailModal(@json($order))'>
+                            <i data-lucide="eye"></i> Detail
+                        </button>
+
+                        {{-- Upload Proof - Always available for active/non-cancelled orders --}}
+                        @if($order->status !== 'Dibatalkan')
+                        <button class="btn-action orange-fill" onclick="openUploadModal({{ $order->id }})">
+                            <i data-lucide="upload-cloud"></i> Upload Bukti
+                        </button>
+                        @endif
+
+                        {{-- Status Specific Actions --}}
+                        @if($statusSlug == 'selesai')
                             <button class="btn-action dark-outline">
                                 <i data-lucide="file-text"></i> Invoice
-                            </button>
-                            <button class="btn-action dark-outline" onclick='openDetailModal(@json($order))'>
-                                <i data-lucide="eye"></i> Detail
                             </button>
                             <button class="btn-action dark-outline star-btn">
                                 <i data-lucide="star" class="icon-yellow"></i> Review
                             </button>
-                        @else
-                            <button class="btn-action dark-outline" onclick='openDetailModal(@json($order))'>
-                                <i data-lucide="eye"></i> Detail
-                            </button>
                         @endif
 
-                        {{-- Cancellation is now available for all statuses as requested --}}
+                        {{-- Cancellation - Always available for all non-cancelled statuses --}}
                         @if($order->status !== 'Dibatalkan')
                         <button class="btn-action red-outline" onclick="openCancelModal({{ $order->id }})">
                             <i data-lucide="x" style="width: 14px;"></i> Batalkan
@@ -248,6 +244,33 @@
                     </div>
                 </div>
             </div>
+        </div>
+    </div>
+
+    {{-- Upload Proof Modal --}}
+    <div id="uploadProofModal" class="cancel-modal">
+        <div class="modal-content-small">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+                <h3 style="margin: 0;">Upload Bukti Bayar</h3>
+                <button type="button" class="close-modal-btn" onclick="closeUploadModal()" style="width: 30px; height: 30px;">
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
+            <p>Silakan upload foto bukti transfer (JPG/PNG, max 2MB).</p>
+            <form id="uploadProofForm" method="POST" enctype="multipart/form-data">
+                @csrf
+                <div class="upload-area" id="uploadArea">
+                    <input type="file" name="payment_proof" id="proofInput" hidden accept="image/*" required>
+                    <div class="upload-placeholder" onclick="document.getElementById('proofInput').click()">
+                        <i data-lucide="image" style="width: 32px; height: 32px; margin-bottom: 10px; color: #666;"></i>
+                        <span id="uploadFileName">Klik untuk pilih gambar</span>
+                    </div>
+                </div>
+                <div class="modal-actions" style="margin-top: 20px;">
+                    <button type="button" class="btn-cancel-modal" onclick="closeUploadModal()">Batal</button>
+                    <button type="submit" class="btn-confirm-modal" style="background: #FF7E3D;">Simpan</button>
+                </div>
+            </form>
         </div>
     </div>
 
@@ -480,6 +503,30 @@
         font-size: 0.85rem;
         font-weight: 700;
         cursor: pointer;
+    }
+
+    /* Upload Area Styling */
+    .upload-area {
+        background: #000;
+        border: 2px dashed #333;
+        border-radius: 12px;
+        padding: 30px 20px;
+        text-align: center;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .upload-area:hover {
+        border-color: #FF7E3D;
+        background: rgba(255, 126, 61, 0.05);
+    }
+
+    .upload-placeholder {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        color: #888;
+        font-size: 0.85rem;
     }
 
     /* Force Body Background */
@@ -1038,16 +1085,41 @@
         }
     }
 
+    function openUploadModal(orderId) {
+        const uploadModal = document.getElementById('uploadProofModal');
+        const uploadForm = document.getElementById('uploadProofForm');
+        if (!uploadModal || !uploadForm) return;
+
+        uploadForm.action = `/order/upload-proof/${orderId}`;
+        uploadModal.style.display = 'flex';
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeUploadModal() {
+        const uploadModal = document.getElementById('uploadProofModal');
+        if (uploadModal) {
+            uploadModal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+            document.getElementById('uploadFileName').textContent = 'Klik untuk pilih gambar';
+            document.getElementById('uploadProofForm').reset();
+        }
+    }
+
+    // Handle file input change
+    document.getElementById('proofInput')?.addEventListener('change', function(e) {
+        const fileName = e.target.files[0]?.name || 'Klik untuk pilih gambar';
+        document.getElementById('uploadFileName').textContent = fileName;
+    });
+
     // Close on outside click
     window.onclick = function(event) {
         const cancelModal = document.getElementById('cancelOrderModal');
         const detailModal = document.getElementById('orderDetailModal');
-        if (event.target == cancelModal) {
-            closeCancelModal();
-        }
-        if (event.target == detailModal) {
-            closeDetailModal();
-        }
+        const uploadModal = document.getElementById('uploadProofModal');
+
+        if (event.target == cancelModal) closeCancelModal();
+        if (event.target == detailModal) closeDetailModal();
+        if (event.target == uploadModal) closeUploadModal();
     }
 </script>
 @endsection
