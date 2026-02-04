@@ -102,6 +102,14 @@ class AdminController extends Controller
             'is_admin' => 'boolean'
         ]);
 
+        // Explicitly set is_admin to false if not present in request (checkbox unchecked)
+        $validated['is_admin'] = $request->has('is_admin');
+
+        // Safety: Prevent demoting self or ensuring there's at least one admin
+        if (auth()->id() == $user->id && !$validated['is_admin']) {
+            return back()->with('error', 'Anda tidak bisa menurunkan role Anda sendiri untuk alasan keamanan!');
+        }
+
         $user->update($validated);
 
         return back()->with('success', 'Data user berhasil diperbarui!');
