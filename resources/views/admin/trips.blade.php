@@ -294,9 +294,9 @@
                 <a href="{{ route('admin.trips.create') }}" class="btn-add-custom text-decoration-none">
                     <i data-lucide="plus" style="width: 20px;"></i> Tambah Paket Trip
                 </a>
-                <button class="filter-btn">
+                <a href="{{ route('admin.trips.export') }}" class="filter-btn text-decoration-none">
                     <i data-lucide="download" style="width: 16px;"></i> Export
-                </button>
+                </a>
             </div>
         </div>
     </div>

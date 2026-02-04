@@ -179,10 +179,10 @@
     </div>
 
     <div class="action-bar-reports">
-        <button class="btn-export-report">
+        <a href="{{ route('admin.reports.export') }}" class="btn-export-report text-decoration-none">
             <i data-lucide="download" style="width: 18px;"></i>
             Export PDF Laporan
-        </button>
+        </a>
     </div>
 
     <div class="admin-card">
@@ -212,7 +212,7 @@
                             <span class="income-amount">Rp{{ number_format($report->total_income, 0, ',', '.') }}</span>
                         </td>
                         <td style="text-align: right;">
-                            <a href="#" class="text-primary text-decoration-none fw-600 small">
+                            <a href="{{ route('admin.reports.details', ['year' => $report->year, 'month' => $report->month]) }}" class="text-primary text-decoration-none fw-600 small">
                                 Lihat Transaksi <i data-lucide="chevron-right" style="width: 14px; display: inline-block;"></i>
                             </a>
                         </td>

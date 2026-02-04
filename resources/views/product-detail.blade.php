@@ -44,30 +44,20 @@
             </p>
 
             <div class="booking-options">
-                <div class="price-box active" onclick="selectBookingType('weekend')">
+                <div class="price-box active" onclick="selectBookingType('weekend', this)">
                     <div class="price-row">
                         <div class="price-info">
                             <label>Weekend</label>
                             <span class="price-text">Rp{{ number_format($product['price_weekend'], 0, ',', '.') }}</span>
                         </div>
-                        <div class="qty-control" onclick="event.stopPropagation()">
-                            <button onclick="changeQty(-1)">-</button>
-                            <span id="qty-val">1</span>
-                            <button onclick="changeQty(1)">+</button>
-                        </div>
                     </div>
                 </div>
 
-                <div class="price-box" onclick="selectBookingType('weekday')">
+                <div class="price-box" onclick="selectBookingType('weekday', this)">
                     <div class="price-row">
                         <div class="price-info">
                             <label>Weekday</label>
                             <span class="price-text">Rp{{ number_format($product['price_weekday'] ?? $product['price'], 0, ',', '.') }}</span>
-                        </div>
-                        <div class="qty-control" onclick="event.stopPropagation()">
-                            <button onclick="changeQty(-1, 'weekday')">-</button>
-                            <span id="qty-val-weekday">1</span>
-                            <button onclick="changeQty(1, 'weekday')">+</button>
                         </div>
                     </div>
                 </div>
@@ -277,17 +267,22 @@
     }
 
     .price-box {
-        background: #eef2f3;
-        border-radius: 12px;
-        padding: 0.8rem 1.5rem;
+        background: rgba(255, 255, 255, 0.02);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border-radius: 20px;
+        padding: 1.2rem 2rem;
         cursor: pointer;
-        transition: 0.3s;
-        border: 2px solid transparent;
-        color: #333;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        border: 2.5px solid rgba(255, 255, 255, 0.05);
+        color: white;
+        position: relative;
     }
 
     .price-box.active {
         border-color: var(--accent-orange);
+        background: rgba(245, 124, 0, 0.05);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
     }
 
     .price-info {
@@ -296,11 +291,12 @@
     }
 
     .price-box label {
-        font-size: 1rem;
+        font-size: 0.9rem;
         font-weight: 600;
-        margin-bottom: 0rem;
+        margin-bottom: 4px;
         display: block;
-        color: #4a5568;
+        color: rgba(255, 255, 255, 0.6);
+        text-transform: capitalize;
     }
 
     .price-row {
@@ -311,31 +307,39 @@
     }
 
     .price-text {
-        font-size: 2rem;
-        font-weight: 700;
-        color: #0A424D;
+        font-size: 2.2rem;
+        font-weight: 800;
+        color: #fcfcfc;
+        letter-spacing: -1px;
     }
 
     .qty-control {
         display: flex;
         align-items: center;
-        gap: 1.2rem;
-        background: #cbd5e0;
-        padding: 0.5rem 1.2rem;
-        border-radius: 12px;
-        color: #1a1a1a;
+        gap: 1rem;
+        background: rgba(255, 255, 255, 0.08);
+        padding: 0.6rem 1.4rem;
+        border-radius: 100px;
+        color: white;
         font-weight: 700;
-        min-width: 120px;
+        min-width: 130px;
         justify-content: space-between;
+        border: 1px solid rgba(255, 255, 255, 0.05);
     }
 
     .qty-control button {
         background: none;
         border: none;
         font-size: 1.2rem;
-        font-weight: bold;
+        font-weight: 400;
         cursor: pointer;
-        color: #1a1a1a;
+        color: white;
+        padding: 0 5px;
+        transition: 0.2s;
+    }
+
+    .qty-control button:hover {
+        color: var(--accent-orange);
     }
 
     .btn-buy-now {
@@ -684,19 +688,18 @@
 
 @section('scripts')
 <script>
-    let currentQty = 1;
     let selectedType = 'weekend';
 
-    function changeQty(amt) {
-        currentQty = Math.max(1, currentQty + amt);
-        document.getElementById('qty-val').innerText = currentQty;
-        document.getElementById('qty-val-weekday').innerText = currentQty;
-    }
-
-    function selectBookingType(type) {
+    function selectBookingType(type, element) {
         selectedType = type;
         document.querySelectorAll('.price-box').forEach(el => el.classList.remove('active'));
-        event.currentTarget.classList.add('active');
+        if (element) {
+            element.classList.add('active');
+        } else {
+            // Fallback for direct calls if any
+            const target = type === 'weekend' ? 0 : 1;
+            document.querySelectorAll('.price-box')[target].classList.add('active');
+        }
     }
 
     function openTab(evt, tabName) {
@@ -715,7 +718,7 @@
     function handleBooking() {
         @auth
             const product = @json($product);
-            window.location.href = `/checkout/${product.id}?type=${selectedType}&qty=${currentQty}`;
+            window.location.href = `/checkout/${product.id}?type=${selectedType}&qty=1`;
         @else
             openModal();
         @endauth
@@ -726,7 +729,7 @@
         const loginBtn = modal.querySelector('.login-link-modal');
         const registerBtn = modal.querySelector('.register-link-modal');
         const product = @json($product);
-        const checkoutUrl = `/checkout/${product.id}?type=${selectedType}&qty=${currentQty}`;
+        const checkoutUrl = `/checkout/${product.id}?type=${selectedType}&qty=1`;
         
         loginBtn.href = checkoutUrl;
         registerBtn.href = checkoutUrl;

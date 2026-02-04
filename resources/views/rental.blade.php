@@ -43,34 +43,36 @@
             <div class="unit-grid-new">
                 {{-- Trail Units --}}
                 @foreach($trailUnits as $unit)
-                <div class="unit-card-new reveal filter-item" data-category="trail">
-                    <div class="card-badges-new">
-                        <span class="badge-orange">TRAIL</span>
-                        <span class="badge-cyan">{{ $unit->status ?? 'Best Seller' }}</span>
-                    </div>
-                    <div class="card-img-new">
+                <div class="product-new-card reveal filter-item" data-category="trail" onclick="window.location='/product/{{ $unit->id }}'">
+                    <div class="product-new-image">
+                        <div class="card-badge-top">Trail</div>
                         <img src="{{ $unit->image_path ? asset('storage/' . $unit->image_path) : asset('images/trail-unit.jpg') }}" alt="{{ $unit->name }}">
                     </div>
-                    <div class="card-footer-new">
-                        <h3 class="unit-name-new">{{ $unit->name }}</h3>
-                        <a href="/product/{{ $unit->id }}" class="btn-booking-new">Booking Now</a>
+                    <div class="product-new-content">
+                        <h3 class="product-new-title">{{ $unit->name }}</h3>
+                        <p class="product-new-subtitle">Kawasaki KLX 150cc</p>
+                        <div class="product-new-footer">
+                            <span class="product-new-price">Rp{{ number_format($unit->price, 0, ',', '.') }}</span>
+                            <button class="product-new-btn">Booking</button>
+                        </div>
                     </div>
                 </div>
                 @endforeach
 
                 {{-- Jeep Units --}}
                 @foreach($jeepUnits as $unit)
-                <div class="unit-card-new reveal filter-item" data-category="jeep">
-                    <div class="card-badges-new">
-                        <span class="badge-orange" style="background: #FF7E3D;">JEEP</span>
-                        <span class="badge-cyan" style="background: #00D1FF;">Popular</span>
-                    </div>
-                    <div class="card-img-new">
+                <div class="product-new-card reveal filter-item" data-category="jeep" onclick="window.location='/product/{{ $unit->id }}'">
+                    <div class="product-new-image">
+                        <div class="card-badge-top">Jeep</div>
                         <img src="{{ $unit->image_path ? asset('storage/' . $unit->image_path) : asset('images/jeep-unit.jpg') }}" alt="{{ $unit->name }}">
                     </div>
-                    <div class="card-footer-new">
-                        <h3 class="unit-name-new">{{ $unit->name }}</h3>
-                        <a href="/product/{{ $unit->id }}" class="btn-booking-new">Booking Now</a>
+                    <div class="product-new-content">
+                        <h3 class="product-new-title">{{ $unit->name }}</h3>
+                        <p class="product-new-subtitle">Toyota Hardtop 4x4</p>
+                        <div class="product-new-footer">
+                            <span class="product-new-price">Rp{{ number_format($unit->price, 0, ',', '.') }}</span>
+                            <button class="product-new-btn">Booking</button>
+                        </div>
                     </div>
                 </div>
                 @endforeach
@@ -101,21 +103,21 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         body {
-            background-color: #0f172a !important; /* Dark theme as in image */
+            background-color: #0A0A0A !important;
             margin: 0;
             padding: 0;
         }
 
         .rental-hero-new {
-            height: calc(100vh - 80px);
-            background: linear-gradient(rgba(15, 23, 42, 0.7), rgba(15, 23, 42, 0.7)), url('{{ asset('images/hero-bg.jpg') }}');
+            height: 70vh;
+            background: linear-gradient(rgba(10, 10, 10, 0.7), rgba(10, 10, 10, 0.7)), url('{{ asset('images/hero-bg.jpg') }}');
             background-size: cover;
             background-position: center;
             display: flex;
             align-items: center;
             justify-content: center;
             color: #fff;
-            border-bottom: 2px solid #FF7E3D;
+            border-bottom: 2px solid var(--booking-orange);
             text-align: center;
         }
 
@@ -127,7 +129,7 @@
         }
 
         .hero-subtitle-new {
-            color: #00D1FF;
+            color: var(--booking-orange);
             font-size: 1.4rem;
             margin-bottom: 15px;
             font-weight: 500;
@@ -138,59 +140,51 @@
         }
 
         .breadcrumb-new a {
-            color: #FF7E3D;
+            color: var(--booking-orange);
             text-decoration: none;
         }
 
-        .breadcrumb-new span {
-            color: #888;
-        }
-
         .rental-body-new {
-            padding: 60px 0;
+            padding: 80px 10%;
             background-color: #0A0A0A;
-        }
-
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 20px;
         }
 
         /* Attention Banner */
         .attention-banner-new {
-            background: #FF7E3D;
+            background: rgba(255, 93, 2, 0.1);
             color: #fff;
             padding: 30px 40px;
-            border-radius: 20px;
+            border-radius: 24px;
             display: flex;
             align-items: center;
             gap: 30px;
-            margin-bottom: 50px;
-            box-shadow: 0 20px 40px rgba(255, 126, 61, 0.2);
+            margin-bottom: 60px;
+            border: 1px solid rgba(255, 93, 2, 0.2);
         }
 
         .banner-icon-new .icon-circle {
             width: 60px;
             height: 60px;
-            background: rgba(255,255,255,0.3);
+            background: var(--booking-orange);
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 2rem;
+            font-size: 1.5rem;
+            color: white;
         }
 
         .banner-title-new {
-            font-size: 1.6rem;
+            font-size: 1.4rem;
             font-weight: 800;
             margin-bottom: 5px;
+            color: var(--booking-orange);
         }
 
         .banner-desc-new {
-            font-size: 1rem;
+            font-size: 0.95rem;
             line-height: 1.6;
-            font-weight: 400;
+            color: rgba(255, 255, 255, 0.8);
         }
 
         /* Filter Bar */
@@ -198,152 +192,172 @@
             display: flex;
             justify-content: center;
             gap: 15px;
-            margin-bottom: 50px;
+            margin-bottom: 60px;
         }
 
         .filter-btn-new {
             background: transparent;
-            border: 2px solid #334155;
-            color: #fff;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.6);
             padding: 12px 35px;
             border-radius: 50px;
             font-weight: 700;
             cursor: pointer;
             transition: all 0.3s;
             text-transform: uppercase;
-            font-size: 0.9rem;
+            font-size: 0.85rem;
         }
 
         .filter-btn-new.active {
-            background: #FF7E3D;
-            border-color: #FF7E3D;
-            box-shadow: 0 8px 20px rgba(255, 126, 61, 0.3);
+            background: var(--booking-orange);
+            border-color: var(--booking-orange);
+            color: white;
+            box-shadow: 0 8px 20px rgba(255, 93, 2, 0.3);
         }
 
         .filter-btn-new:hover:not(.active) {
-            border-color: #FF7E3D;
-            color: #FF7E3D;
+            border-color: var(--booking-orange);
+            color: var(--booking-orange);
         }
 
-        /* Unit Cards */
+        /* Unit Grid */
         .unit-grid-new {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 30px;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2.5rem;
         }
 
-        .unit-card-new {
-            background: #fdfdfd;
-            border-radius: 25px;
-            padding: 20px;
+        /* Same Card Style as Welcome */
+        .product-new-card {
+            background: #1e1e1e;
+            border-radius: 20px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            height: 100%;
+        }
+
+        .product-new-card:hover {
+            transform: translateY(-8px);
+            background: #252525;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+            border-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .product-new-image {
+            width: 100%;
+            height: 140px;
+            overflow: hidden;
             position: relative;
-            transition: all 0.4s;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
         }
 
-        .unit-card-new:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+        .product-new-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
         }
 
-        .card-badges-new {
+        .product-new-card:hover .product-new-image img {
+            transform: scale(1.05);
+        }
+
+        .card-badge-top {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            z-index: 2;
+            background: var(--booking-orange);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 8px;
+            font-size: 0.7rem;
+            font-weight: 800;
+            text-transform: uppercase;
+        }
+
+        .product-new-content {
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.2rem;
+            flex: 1;
+        }
+
+        .product-new-title {
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .product-new-subtitle {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .product-new-footer {
+            margin-top: auto;
             display: flex;
             justify-content: space-between;
-            margin-bottom: 15px;
-        }
-
-        .badge-orange {
-            background: #FF7E3D;
-            color: #fff;
-            padding: 6px 15px;
-            border-radius: 12px;
-            font-weight: 800;
-            font-size: 0.75rem;
-        }
-
-        .badge-cyan {
-            background: #00D1FF;
-            color: #fff;
-            padding: 6px 15px;
-            border-radius: 12px;
-            font-weight: 800;
-            font-size: 0.75rem;
-        }
-
-        .card-img-new {
-            height: 180px;
-            display: flex;
             align-items: center;
-            justify-content: center;
-            margin-bottom: 12px;
+            padding-top: 1.2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
         }
 
-        .card-img-new img {
-            max-width: 90%;
-            max-height: 90%;
-            object-fit: contain;
-        }
-
-        .card-footer-new {
-            text-align: center;
-        }
-
-        .unit-name-new {
+        .product-new-price {
+            color: white;
             font-size: 1.4rem;
             font-weight: 800;
-            color: #1a1a1a;
-            margin-bottom: 12px;
-            height: 50px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
         }
 
-        .btn-booking-new {
-            display: inline-block;
-            background: #fff;
-            border: 2px solid #eee;
-            color: #333;
-            padding: 10px 30px;
-            border-radius: 50px;
-            text-decoration: none;
-            font-weight: 800;
-            transition: all 0.3s;
-        }
-
-        .btn-booking-new:hover {
-            background: #FF7E3D;
-            color: #fff;
-            border-color: #FF7E3D;
+        .product-new-btn {
+            background: var(--booking-orange);
+            color: white;
+            border: none;
+            padding: 0.6rem 1.5rem;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: var(--transition);
         }
 
         /* Support Banner */
         .support-banner-new {
-            background: #feca57;
-            padding: 40px 0;
-            margin-top: 60px;
+            background: #FFB302;
+            padding: 50px 10%;
+            margin-top: 80px;
         }
 
         .support-flex-new {
             display: flex;
             align-items: center;
             justify-content: space-between;
+            max-width: 1400px;
+            margin: 0 auto;
         }
 
         .support-title-new {
-            font-size: 2.5rem;
+            font-size: 2.8rem;
             font-weight: 900;
-            color: #2c3e50;
+            color: #1a1a1a;
             margin-bottom: 10px;
         }
 
         .support-contacts-new {
             font-size: 1.2rem;
-            color: #2c3e50;
+            color: #1a1a1a;
+            font-weight: 600;
         }
 
         .support-img-new {
-            width: 180px;
+            width: 250px;
         }
 
         .support-img-new img {
@@ -363,14 +377,14 @@
         }
 
         @media (max-width: 1024px) {
-            .unit-grid-new { grid-template-columns: repeat(2, 1fr); }
             .hero-title-new { font-size: 2.5rem; }
+            .rental-body-new { padding: 60px 5%; }
         }
 
         @media (max-width: 768px) {
             .unit-grid-new { grid-template-columns: 1fr; }
             .attention-banner-new { flex-direction: column; text-align: center; }
-            .support-flex-new { flex-direction: column; text-align: center; }
+            .support-flex-new { flex-direction: column; text-align: center; gap: 2rem; }
             .support-img-new { display: none; }
         }
     </style>

@@ -82,58 +82,44 @@
     <section class="highlight-section reveal">
         <div class="highlight-container">
             <h2 class="section-title centered">Video Highlight</h2>
-            <div class="product-container" id="highlight-slider-container">
-                <button class="nav-arrow left" onclick="sideScroll('highlight-grid', 'left')"><i data-lucide="chevron-left"></i></button>
-                <button class="nav-arrow right" onclick="sideScroll('highlight-grid', 'right')"><i data-lucide="chevron-right"></i></button>
-                <div class="product-grid" id="highlight-grid">
-                    @forelse($highlightVideos as $video)
-                        <div class="video-card reveal reveal-delay-{{ $loop->iteration }}">
-                            <div class="video-thumbnail">
-                                <img src="{{ $video->thumbnail_path ? asset('storage/' . $video->thumbnail_path) : asset('images/highlights/large.png') }}" alt="{{ $video->title }}">
-                                <div class="play-button" onclick="window.open('{{ $video->video_url }}', '_blank')">
-                                    <i data-lucide="play" fill="currentColor"></i>
-                                </div>
+            <div class="highlight-grid-bento">
+                @php
+                    $videos = $highlightVideos->take(3);
+                    if ($videos->isEmpty()) {
+                        // Fallback data if DB is empty
+                        $videos = collect([
+                            (object)[
+                                'title' => 'Paket Trip ke Coban Talun',
+                                'video_url' => '#',
+                                'thumbnail_path' => 'highlights/large.png'
+                            ],
+                            (object)[
+                                'title' => 'Jeep Offroad Experience',
+                                'video_url' => '#',
+                                'thumbnail_path' => 'highlights/small1.png'
+                            ],
+                            (object)[
+                                'title' => 'Adventure Trail Riding',
+                                'video_url' => '#',
+                                'thumbnail_path' => 'highlights/small2.png'
+                            ]
+                        ]);
+                    }
+                @endphp
+
+                @foreach($videos as $index => $video)
+                    <div class="video-card-bento {{ $index == 0 ? 'large-frame' : 'small-frame' }} reveal reveal-delay-{{ $index + 1 }}">
+                        <div class="video-thumbnail">
+                            <img src="{{ (isset($video->thumbnail_path) && str_contains($video->thumbnail_path, '/')) ? asset('storage/' . $video->thumbnail_path) : asset('images/highlights/large.png') }}" alt="{{ $video->title }}">
+                            <div class="play-button" onclick="window.open('{{ $video->video_url }}', '_blank')">
+                                <i data-lucide="play" fill="currentColor"></i>
                             </div>
-                            <div class="video-info">
+                            <div class="video-overlay-info">
                                 <h3>{{ $video->title }}</h3>
                             </div>
                         </div>
-                    @empty
-                        <div class="video-card reveal reveal-delay-1">
-                            <div class="video-thumbnail">
-                                <img src="{{ asset('images/highlights/small1.png') }}" alt="Video 1">
-                                <div class="play-button">
-                                    <i data-lucide="play" fill="currentColor"></i>
-                                </div>
-                            </div>
-                            <div class="video-info">
-                                <h3>Paket Trip ke Coban Talun</h3>
-                            </div>
-                        </div>
-                        <div class="video-card reveal reveal-delay-2">
-                            <div class="video-thumbnail">
-                                <img src="{{ asset('images/highlights/small2.png') }}" alt="Video 2">
-                                <div class="play-button">
-                                    <i data-lucide="play" fill="currentColor"></i>
-                                </div>
-                            </div>
-                            <div class="video-info">
-                                <h3>Jeep Offroad Experience</h3>
-                            </div>
-                        </div>
-                        <div class="video-card reveal reveal-delay-3">
-                            <div class="video-thumbnail">
-                                <img src="{{ asset('images/highlights/large.png') }}" alt="Video 3">
-                                <div class="play-button">
-                                    <i data-lucide="play" fill="currentColor"></i>
-                                </div>
-                            </div>
-                            <div class="video-info">
-                                <h3>Paket Trip ke Coban Talun</h3>
-                            </div>
-                        </div>
-                    @endforelse
-                </div>
+                    </div>
+                @endforeach
             </div>
         </div>
     </section>
@@ -473,11 +459,12 @@
         .welcome-content {
             display: flex;
             flex-direction: column;
-            align-items: center;
+            align-items: flex-start; /* Ubah ke flex-start agar semua konten di dalamnya rata kiri */
+            text-align: left;
         }
 
         .welcome-title {
-            text-align: center;
+            text-align: left; /* Ubah ke left */
             font-size: 3rem;
             font-weight: 800;
             margin-bottom: 2rem;
@@ -485,12 +472,12 @@
         }
 
         .welcome-desc {
-            text-align: left; /* Rata kiri sesuai permintaan */
+            text-align: left;
             font-size: 1.1rem;
             line-height: 1.8;
             opacity: 0.9;
             margin-bottom: 3rem;
-            max-width: 600px;
+            max-width: 650px; /* Sedikit diperlebar agar seimbang dengan rata kiri */
         }
 
         .welcome-booking-btn {
@@ -498,10 +485,10 @@
             background-color: var(--booking-orange);
             color: white;
             text-decoration: none;
-            padding: 1.2rem 2.5rem;
+            padding: 0.8rem 1.8rem;
             border-radius: 4px;
             font-weight: 700;
-            font-size: 1.1rem;
+            font-size: 0.95rem;
             transition: var(--transition);
         }
 
@@ -729,7 +716,7 @@
 
         .product-new-image {
             width: 100%;
-            height: 180px;
+            height: 140px; /* Diperkecil dari 180px */
             overflow: hidden;
         }
 
@@ -840,121 +827,84 @@
             }
         }
 
-        /* Highlight Section */
+        /* Highlight Section Redesign */
         .highlight-section {
-            background-color: #000000;
-            padding: 5rem 10% 2rem 10%;
+            background-color: #0A0A0A;
+            padding: 80px 10%;
             color: white;
         }
 
-        .highlight-container {
+        .highlight-grid-bento {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            grid-template-rows: repeat(2, 300px);
+            gap: 1.5rem;
             max-width: 1400px;
             margin: 0 auto;
         }
 
-        .video-card {
-            background: #2A2A2A;
-            width: 450px;
-            min-width: 450px;
-            border-radius: 20px;
-            overflow: hidden;
-            flex-shrink: 0;
-            transition: var(--transition);
-            border: 1px solid rgba(255, 255, 255, 0.05);
-        }
-
-        .video-card:hover {
-            transform: translateY(-5px);
-            border-color: rgba(255, 255, 255, 0.2);
-            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-        }
-
-        .video-thumbnail {
+        .video-card-bento {
             position: relative;
-            width: 100%;
-            aspect-ratio: 16/10;
+            border-radius: 24px;
             overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: var(--transition);
         }
 
-        .video-thumbnail img {
+        .video-card-bento.large-frame {
+            grid-row: span 2;
+        }
+
+        .video-card-bento:hover {
+            transform: scale(1.02);
+            border-color: var(--booking-orange);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        }
+
+        .video-card-bento .video-thumbnail {
+            width: 100%;
+            height: 100%;
+            aspect-ratio: unset;
+        }
+
+        .video-card-bento img {
             width: 100%;
             height: 100%;
             object-fit: cover;
-            transition: transform 0.5s ease;
         }
 
-        .video-card:hover .video-thumbnail img {
-            transform: scale(1.05);
-        }
-
-        .play-button {
+        .video-overlay-info {
             position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            width: 80px;
-            height: 80px;
-            background: rgba(255, 255, 255, 0.4);
-            backdrop-filter: blur(5px);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: black;
-            transition: all 0.3s ease;
-            z-index: 2;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 2rem;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+            z-index: 3;
         }
 
-        .video-card:hover .play-button {
-            background: rgba(255, 255, 255, 0.8);
-            transform: translate(-50%, -50%) scale(1.1);
-        }
-
-        .play-button i {
-            width: 32px;
-            height: 32px;
-            margin-left: 5px;
-        }
-
-        .video-info {
-            padding: 2rem 1.5rem;
-            background: #2A2A2A;
-        }
-
-        .video-info h3 {
-            font-size: 1.25rem;
-            font-weight: 700;
+        .video-overlay-info h3 {
             margin: 0;
             color: white;
-            letter-spacing: 0.5px;
+            font-size: 1.4rem;
+            font-weight: 700;
         }
 
-        @media (max-width: 768px) {
-            .video-card {
-                width: 320px;
-                min-width: 320px;
-            }
-            .video-info h3 {
-                font-size: 1.1rem;
-            }
-            .play-button {
-                width: 60px;
-                height: 60px;
-            }
-            .play-button i {
-                width: 24px;
-                height: 24px;
-            }
-        }
-        #highlight-grid {
-            padding-left: 4rem; /* Geser sedikit slider ke kanan agar ada offset */
-            padding-right: 4rem;
+        .large-frame .video-overlay-info h3 {
+            font-size: 2rem;
         }
 
-        @media (max-width: 768px) {
-            #highlight-grid {
-                padding-left: 1.5rem;
-                padding-right: 1.5rem;
+        @media (max-width: 992px) {
+            .highlight-grid-bento {
+                grid-template-columns: 1fr;
+                grid-template-rows: auto;
+            }
+            .video-card-bento.large-frame {
+                grid-row: span 1;
+                height: 400px;
+            }
+            .video-card-bento.small-frame {
+                height: 250px;
             }
         }
     </style>

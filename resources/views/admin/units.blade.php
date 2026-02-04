@@ -291,9 +291,9 @@
                 <a href="{{ route('admin.units.create') }}" class="btn-add-custom text-decoration-none">
                     <i data-lucide="plus" style="width: 20px;"></i> Tambah Unit
                 </a>
-                <button class="filter-btn">
+                <a href="{{ route('admin.units.export') }}" class="filter-btn text-decoration-none">
                     <i data-lucide="download" style="width: 16px;"></i> Export
-                </button>
+                </a>
             </div>
         </div>
     </div>

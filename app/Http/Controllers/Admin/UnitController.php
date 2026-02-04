@@ -133,4 +133,10 @@ class UnitController extends Controller
         $unit->delete();
         return redirect()->route('admin.units.index')->with('success', 'Unit deleted successfully.');
     }
+
+    public function export()
+    {
+        $units = Unit::all();
+        return view('admin.units-export', compact('units'));
+    }
 }

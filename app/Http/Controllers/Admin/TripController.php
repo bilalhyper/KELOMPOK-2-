@@ -143,4 +143,10 @@ class TripController extends Controller
         $trip->delete();
         return redirect()->route('admin.trips.index')->with('success', 'Trip deleted successfully.');
     }
+
+    public function export()
+    {
+        $trips = Trip::all();
+        return view('admin.trips-export', compact('trips'));
+    }
 }

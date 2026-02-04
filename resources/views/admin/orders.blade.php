@@ -185,6 +185,10 @@
                 <a href="/admin/orders" class="btn-reset-custom">
                     <i data-lucide="rotate-ccw" style="width: 16px;"></i> Reset
                 </a>
+
+                <a href="{{ route('admin.orders.export') }}" class="filter-btn-custom text-decoration-none ms-auto">
+                    <i data-lucide="download" style="width: 16px;"></i> Export Data
+                </a>
             </form>
         </div>
     </div>

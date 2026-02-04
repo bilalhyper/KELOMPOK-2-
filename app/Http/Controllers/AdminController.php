@@ -97,6 +97,42 @@ class AdminController extends Controller
         return view('admin.reports', compact('monthlyReports'));
     }
 
+    public function exportReports()
+    {
+        $monthlyReports = \App\Models\Order::selectRaw("
+                strftime('%Y', created_at) as year, 
+                strftime('%m', created_at) as month, 
+                SUM(total_price) as total_income, 
+                COUNT(*) as total_orders
+            ")
+            ->where('status', 'Selesai')
+            ->groupBy('year', 'month')
+            ->orderBy('year', 'desc')
+            ->orderBy('month', 'desc')
+            ->get();
+
+        return view('admin.reports-export', compact('monthlyReports'));
+    }
+
+    public function exportOrders()
+    {
+        $orders = \App\Models\Order::with('user')->latest()->get();
+        return view('admin.orders-export', compact('orders'));
+    }
+
+    public function reportDetails($year, $month)
+    {
+        $orders = \App\Models\Order::whereYear('created_at', $year)
+            ->whereMonth('created_at', $month)
+            ->where('status', 'Selesai')
+            ->latest()
+            ->get();
+
+        $monthName = \Carbon\Carbon::create($year, $month, 1)->translatedFormat('F Y');
+
+        return view('admin.report-details', compact('orders', 'monthName'));
+    }
+
     public function users()
     {
         $admins = \App\Models\User::where('is_admin', true)->get();
