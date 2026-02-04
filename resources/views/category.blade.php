@@ -18,13 +18,24 @@
 
 @section('styles')
     <style>
+        .product-grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            justify-content: center;
+            gap: 2rem;
+            width: 100%;
+        }
+
         .product-card {
-            background: white;
-            border-radius: var(--radius-sm);
+            background: #1e1e1e;
+            width: 260px;
+            min-width: 260px;
+            border-radius: 16px;
+            overflow: hidden;
             padding: 1.5rem;
             transition: var(--transition);
             cursor: pointer;
-            border: 1px solid rgba(0,0,0,0.05);
+            border: 1px solid rgba(255, 255, 255, 0.05);
             display: flex;
             flex-direction: column;
         }
@@ -49,10 +60,11 @@
         }
 
         .product-info h3 {
-            font-size: 1.1rem;
-            font-weight: 600;
+            font-size: 1.6rem;
+            font-weight: 700;
             margin-bottom: 0.5rem;
-            color: var(--text);
+            color: white;
+            letter-spacing: -0.5px;
         }
 
         .product-price {
@@ -66,7 +78,7 @@
             align-items: center;
             justify-content: space-between;
             margin-top: 0.5rem;
-            font-size: 0.75rem;
+            font-size: 14px;
             color: var(--text-muted);
         }
 

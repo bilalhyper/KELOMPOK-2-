@@ -44,7 +44,7 @@
 
     .admin-table th {
         padding: 1.25rem 1.5rem;
-        font-size: 0.85rem;
+        font-size: 15px;
         font-weight: 700;
         color: var(--text-dark);
         text-transform: capitalize;
@@ -57,7 +57,7 @@
         vertical-align: middle;
         border-bottom: 1px solid var(--bg-light);
         color: var(--text-dark);
-        font-size: 0.95rem;
+        font-size: 14px;
     }
 
     .admin-table tr:last-child td {
@@ -97,7 +97,7 @@
         gap: 0.5rem;
     }
 
-    .action-btn-custom {
+    .action-btn {
         width: 38px;
         height: 38px;
         border-radius: 10px;
@@ -124,7 +124,7 @@
         border: 1px solid var(--border-color);
         border-radius: 10px;
         color: var(--text-dark);
-        font-size: 0.9rem;
+        font-size: 14px;
         font-weight: 500;
         text-decoration: none;
         transition: all 0.2s;
@@ -139,7 +139,7 @@
         align-items: center;
         gap: 0.4rem;
         text-decoration: none;
-        font-size: 0.9rem;
+        font-size: 14px;
     }
 </style>
 @endsection
@@ -254,13 +254,13 @@
                         </td>
                         <td>
                             <div class="action-buttons justify-content-center">
-                                <button class="action-btn-custom btn-view-lite" title="Detail Pesanan" 
+                                <button class="action-btn btn-view-lite" title="Detail Pesanan" 
                                     onclick="showOrderDetail({{ json_encode($order->load('user')) }})">
                                     <i data-lucide="eye" style="width: 18px;"></i>
                                 </button>
                                 
                                 <div class="dropdown">
-                                    <button class="action-btn-custom btn-status-lite" data-bs-toggle="dropdown" title="Ubah Status">
+                                    <button class="action-btn btn-status-lite" data-bs-toggle="dropdown" title="Ubah Status">
                                         <i data-lucide="edit-3" style="width: 18px;"></i>
                                     </button>
                                     <ul class="dropdown-menu dropdown-menu-end border-0 shadow-sm" style="border-radius: 12px;">

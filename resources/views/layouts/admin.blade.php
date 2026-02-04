@@ -34,6 +34,21 @@
             font-family: 'Poppins', sans-serif;
             background-color: var(--light);
             overflow-x: hidden;
+            font-size: 14px;
+        }
+
+        /* Table headers remain larger as requested */
+        th {
+            font-size: 15px !important;
+            font-weight: 700;
+        }
+
+        .sidebar .nav-item .nav-link span {
+            font-size: 14px;
+        }
+
+        .topbar .nav-link span {
+            font-size: 14px;
         }
 
         #wrapper {

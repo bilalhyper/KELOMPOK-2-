@@ -334,8 +334,17 @@
 <style>
     /* Additional tweak for font-weight classes that might be missing in default bootstrap 5 if not using SCSS but using CDN */
     .font-weight-bold { font-weight: 700 !important; }
-    .text-xs { font-size: .7rem; }
+    .text-xs { font-size: 14px; }
     .no-gutters { margin-right: 0; margin-left: 0; }
     .no-gutters > .col, .no-gutters > [class*="col-"] { padding-right: 0; padding-left: 0; }
+    
+    .table thead th {
+        font-size: 15px !important;
+        font-weight: 700;
+    }
+    .table tbody td {
+        font-size: 14px;
+    }
+    .h5 { font-size: 1.25rem; } /* Keep stats slightly larger than 14px */
 </style>
 @endsection

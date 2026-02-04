@@ -86,7 +86,7 @@
         }
 
         .breadcrumb-new {
-            font-size: 0.9rem;
+            font-size: 14px;
             opacity: 0.9;
         }
 
@@ -114,13 +114,16 @@
 
         .trip-grid-new {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            justify-content: center;
             gap: 30px;
             margin-bottom: 40px;
         }
 
         .trip-card-new {
             background: transparent;
+            width: 260px;
+            min-width: 260px;
             transition: transform 0.3s;
         }
 
@@ -131,8 +134,8 @@
 
         .trip-img-wrapper-new {
             width: 100%;
-            height: 180px;
-            border-radius: 15px;
+            height: 140px;
+            border-radius: 16px;
             overflow: hidden;
             margin-bottom: 15px;
             box-shadow: 0 10px 20px rgba(0,0,0,0.1);
@@ -150,11 +153,12 @@
         }
 
         .trip-name-new {
-            font-size: 1.1rem;
+            font-size: 1.6rem;
             color: #fff;
-            font-weight: 600;
-            line-height: 1.4;
+            font-weight: 700;
+            line-height: 1.2;
             padding: 0 5px;
+            letter-spacing: -0.5px;
         }
 
         /* Pagination */
@@ -168,7 +172,7 @@
 
         .page-link-new {
             color: #888;
-            font-size: 0.9rem;
+            font-size: 14px;
             cursor: pointer;
             transition: color 0.3s;
         }

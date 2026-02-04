@@ -2,6 +2,41 @@
 
 @section('title', 'Manajemen User')
 
+@section('styles')
+<style>
+    .table thead th {
+        font-size: 15px !important;
+        font-weight: 700;
+        padding: 1rem;
+    }
+    .table tbody td {
+        font-size: 14px;
+        padding: 1rem;
+    }
+
+    .action-btn {
+        width: 38px;
+        height: 38px;
+        border-radius: 10px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.2s;
+        border: none;
+        text-decoration: none;
+    }
+
+    .btn-edit-lite { background: #F0F4FF; color: #5C7CFA; }
+    .btn-edit-lite:hover { background: #5C7CFA; color: white; }
+
+    .btn-delete-lite { background: #FFF0F0; color: #FF6B6B; }
+    .btn-delete-lite:hover { background: #FF6B6B; color: white; }
+
+    .btn-warning-lite { background: #FFF5F0; color: #FF922B; }
+    .btn-warning-lite:hover { background: #FF922B; color: white; }
+</style>
+@endsection
+
 @section('admin_content')
     <!-- Page Heading -->
     <div class="d-sm-flex align-items-center justify-content-between mb-4">
@@ -56,18 +91,18 @@
                                 <span class="badge bg-primary">Admin</span>
                             </td>
                             <td class="text-center">
-                                <div class="d-flex justify-content-center gap-1">
-                                    <button class="btn btn-sm btn-info text-white" 
+                                <div class="d-flex justify-content-center gap-2">
+                                    <button class="action-btn btn-edit-lite" 
                                             onclick="editUser({{ json_encode($admin) }})" 
                                             title="Edit">
-                                        <i data-lucide="edit-3" style="width: 14px;"></i>
+                                        <i data-lucide="edit-3" style="width: 18px;"></i>
                                     </button>
                                     @if(auth()->id() != $admin->id)
                                     <form action="{{ route('admin.users.delete', $admin->id) }}" method="POST" class="d-inline" onsubmit="return confirm('Yakin ingin menghapus admin ini?')">
                                         @csrf
                                         @method('DELETE')
-                                        <button type="submit" class="btn btn-sm btn-danger" title="Delete">
-                                            <i data-lucide="trash-2" style="width: 14px;"></i>
+                                        <button type="submit" class="action-btn btn-delete-lite" title="Delete">
+                                            <i data-lucide="trash-2" style="width: 18px;"></i>
                                         </button>
                                     </form>
                                     @endif
@@ -119,24 +154,24 @@
                                 <small class="text-muted text-truncate d-inline-block" style="max-width: 200px;">{{ $user->address ?? '-' }}</small>
                             </td>
                             <td class="text-center">
-                                <div class="d-flex justify-content-center gap-1">
-                                    <button class="btn btn-sm btn-info text-white" 
+                                <div class="d-flex justify-content-center gap-2">
+                                    <button class="action-btn btn-edit-lite" 
                                             onclick="editUser({{ json_encode($user) }})" 
                                             title="Edit/View">
-                                        <i data-lucide="edit-3" style="width: 14px;"></i>
+                                        <i data-lucide="edit-3" style="width: 18px;"></i>
                                     </button>
                                     <form action="{{ route('admin.users.reset', $user->id) }}" method="POST" class="d-inline" onsubmit="return confirm('Reset password user ini?')">
                                         @csrf
                                         @method('PATCH')
-                                        <button type="submit" class="btn btn-sm btn-warning text-white" title="Reset Password">
-                                            <i data-lucide="key" style="width: 14px;"></i>
+                                        <button type="submit" class="action-btn btn-warning-lite" title="Reset Password">
+                                            <i data-lucide="key" style="width: 18px;"></i>
                                         </button>
                                     </form>
                                     <form action="{{ route('admin.users.delete', $user->id) }}" method="POST" class="d-inline" onsubmit="return confirm('Yakin ingin menghapus user ini?')">
                                         @csrf
                                         @method('DELETE')
-                                        <button type="submit" class="btn btn-sm btn-danger" title="Delete">
-                                            <i data-lucide="trash-2" style="width: 14px;"></i>
+                                        <button type="submit" class="action-btn btn-delete-lite" title="Delete">
+                                            <i data-lucide="trash-2" style="width: 18px;"></i>
                                         </button>
                                     </form>
                                 </div>

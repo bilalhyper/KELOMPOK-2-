@@ -136,7 +136,7 @@
         }
 
         .breadcrumb-new {
-            font-size: 0.95rem;
+            font-size: 14px;
         }
 
         .breadcrumb-new a {
@@ -182,7 +182,7 @@
         }
 
         .banner-desc-new {
-            font-size: 0.95rem;
+            font-size: 14px;
             line-height: 1.6;
             color: rgba(255, 255, 255, 0.8);
         }
@@ -205,7 +205,7 @@
             cursor: pointer;
             transition: all 0.3s;
             text-transform: uppercase;
-            font-size: 0.85rem;
+            font-size: 14px;
         }
 
         .filter-btn-new.active {
@@ -223,21 +223,23 @@
         /* Unit Grid */
         .unit-grid-new {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            justify-content: center;
             gap: 2.5rem;
         }
 
         /* Same Card Style as Welcome */
         .product-new-card {
             background: #1e1e1e;
-            border-radius: 20px;
+            width: 260px;
+            min-width: 260px;
+            border-radius: 16px;
             overflow: hidden;
             cursor: pointer;
             transition: var(--transition);
             display: flex;
             flex-direction: column;
             border: 1px solid rgba(255, 255, 255, 0.05);
-            height: 100%;
         }
 
         .product-new-card:hover {
@@ -289,14 +291,15 @@
 
         .product-new-title {
             color: white;
-            font-size: 1.5rem;
+            font-size: 1.6rem;
             font-weight: 700;
-            margin-bottom: 5px;
+            margin: 0;
+            letter-spacing: -0.5px;
         }
 
         .product-new-subtitle {
             color: rgba(255, 255, 255, 0.8);
-            font-size: 0.9rem;
+            font-size: 14px;
             font-weight: 600;
             margin-bottom: 10px;
         }
@@ -323,9 +326,14 @@
             padding: 0.6rem 1.5rem;
             border-radius: 12px;
             font-weight: 700;
-            font-size: 0.9rem;
+            font-size: 14px;
             cursor: pointer;
             transition: var(--transition);
+        }
+
+        .product-new-btn:hover {
+            filter: brightness(1.1);
+            transform: scale(1.05);
         }
 
         /* Support Banner */

@@ -30,7 +30,7 @@
             display: flex;
             align-items: center;
             gap: 10px;
-            font-size: 0.85rem;
+            font-size: 14px;
             font-weight: 600;
         }
 
@@ -41,7 +41,8 @@
 
         .product-grid-3 {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            justify-content: center;
             gap: 2rem;
             width: 100%;
         }
@@ -49,6 +50,8 @@
         /* Universal Modern Card Styles from Homepage */
         .product-new-card {
             background: #1e1e1e;
+            width: 260px;
+            min-width: 260px;
             border-radius: 16px;
             overflow: hidden;
             cursor: pointer;
@@ -56,7 +59,6 @@
             display: flex;
             flex-direction: column;
             border: 1px solid rgba(255, 255, 255, 0.05);
-            height: 100%;
         }
 
         .product-new-card:hover {
@@ -93,7 +95,7 @@
 
         .product-new-title {
             color: white;
-            font-size: 1.4rem;
+            font-size: 1.6rem;
             font-weight: 700;
             margin: 0;
             letter-spacing: -0.5px;
@@ -101,14 +103,14 @@
 
         .product-new-subtitle {
             color: rgba(255, 255, 255, 0.8);
-            font-size: 0.9rem;
+            font-size: 14px;
             font-weight: 600;
             margin: 0;
         }
 
         .product-new-desc {
             color: rgba(255, 255, 255, 0.6);
-            font-size: 0.8rem;
+            font-size: 14px;
             line-height: 1.4;
             margin: 0.5rem 0;
             display: -webkit-box;
@@ -139,9 +141,14 @@
             padding: 0.5rem 1.2rem;
             border-radius: 10px;
             font-weight: 700;
-            font-size: 0.85rem;
+            font-size: 14px;
             cursor: pointer;
             transition: var(--transition);
+        }
+
+        .product-new-btn:hover {
+            filter: brightness(1.1);
+            transform: scale(1.05);
         }
 
         @media (max-width: 768px) {

@@ -15,7 +15,7 @@
     
     <style>
         :root {
-            --primary-teal: #0a4044;
+            --primary-teal: #0A0A0A;
             --accent-orange: #ff7e1a;
             --bg-gray: #e5e5e5;
             --text-white: #ffffff;
@@ -55,11 +55,16 @@
         }
 
         .logo-box {
-            width: 35px;
-            height: 35px;
-            background-color: var(--accent-orange);
-            border-radius: 4px;
+            width: auto;
+            height: 45px;
             margin-bottom: 2.5rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-box img {
+            height: 100%;
+            object-fit: contain;
         }
 
         .header-content {
@@ -210,7 +215,7 @@
             content: '';
             position: absolute;
             inset: 0;
-            background: linear-gradient(135deg, rgba(10, 64, 68, 0.4) 0%, rgba(255, 126, 26, 0.1) 100%);
+            background: linear-gradient(135deg, rgba(10, 10, 10, 0.4) 0%, rgba(255, 126, 26, 0.1) 100%);
             pointer-events: none;
             z-index: 1;
         }
@@ -258,7 +263,9 @@
     <div class="login-wrapper">
         <!-- Form Section -->
         <div class="form-section">
-            <div class="logo-box"></div>
+            <div class="logo-box">
+                <img src="/images/logo.png" alt="Logo">
+            </div>
 
             <div class="header-content">
                 <h1>Masuk Akun</h1>

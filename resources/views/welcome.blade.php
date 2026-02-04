@@ -121,6 +121,13 @@
                     </div>
                 @endforeach
             </div>
+
+            <div class="highlight-actions reveal reveal-delay-4" style="margin-top: 3rem; text-align: center;">
+                <a href="/videos" class="btn-lihat-semua">
+                    Lihat Selengkapnya
+                    <i data-lucide="arrow-right" style="width: 18px; margin-left: 8px;"></i>
+                </a>
+            </div>
         </div>
     </section>
 
@@ -363,7 +370,7 @@
         }
 
         .features-title {
-            font-size: 3rem;
+            font-size: 35px;
             font-weight: 800;
             margin-bottom: 2.5rem;
         }
@@ -426,7 +433,7 @@
         }
 
         .feature-content p {
-            font-size: 0.75rem;
+            font-size: 14px;
             color: rgba(255, 255, 255, 0.6);
             line-height: 1.5;
             margin: 0;
@@ -473,7 +480,7 @@
 
         .welcome-desc {
             text-align: left;
-            font-size: 1.1rem;
+            font-size: 14px;
             line-height: 1.8;
             opacity: 0.9;
             margin-bottom: 3rem;
@@ -562,6 +569,7 @@
 
         .product-grid {
             display: flex;
+            justify-content: center;
             gap: 1.5rem;
             overflow-x: auto;
             scroll-behavior: smooth;
@@ -579,9 +587,9 @@
             backdrop-filter: blur(10px);
             -webkit-backdrop-filter: blur(10px);
             border: 1px solid rgba(255, 255, 255, 0.1);
-            width: 300px;
-            min-width: 300px;
-            max-width: 300px;
+            width: 260px;
+            min-width: 260px;
+            max-width: 260px;
             flex-shrink: 0;
             cursor: pointer;
             transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
@@ -695,8 +703,8 @@
         /* Universal Modern Card Styles */
         .product-new-card {
             background: #1e1e1e;
-            width: 300px;
-            min-width: 300px;
+            width: 260px;
+            min-width: 260px;
             border-radius: 16px;
             overflow: hidden;
             cursor: pointer;
@@ -749,7 +757,7 @@
 
         .product-new-subtitle {
             color: rgba(255, 255, 255, 0.8);
-            font-size: 0.95rem;
+            font-size: 14px;
             font-weight: 600;
             margin: 0;
         }
@@ -768,12 +776,12 @@
             align-items: center;
             gap: 8px;
             color: #ffffff;
-            font-size: 0.85rem;
+            font-size: 14px;
         }
 
         .product-new-desc {
             color: #ffffff;
-            font-size: 0.85rem;
+            font-size: 14px;
             line-height: 1.3;
             margin: 0;
         }
@@ -819,8 +827,8 @@
 
         @media (max-width: 768px) {
             .product-new-card {
-                width: 260px;
-                min-width: 260px;
+                width: 220px;
+                min-width: 220px;
             }
             .product-new-title {
                 font-size: 1.3rem;
@@ -906,6 +914,28 @@
             .video-card-bento.small-frame {
                 height: 250px;
             }
+        }
+
+        .btn-lihat-semua {
+            display: inline-flex;
+            align-items: center;
+            background-color: var(--booking-orange);
+            color: white;
+            text-decoration: none;
+            padding: 1rem 3rem;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 1rem;
+            border: none;
+            transition: var(--transition);
+            box-shadow: 0 4px 15px rgba(255, 140, 0, 0.4);
+        }
+
+        .btn-lihat-semua:hover {
+            background-color: var(--booking-orange);
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(255, 140, 0, 0.3);
         }
     </style>
 @endsection

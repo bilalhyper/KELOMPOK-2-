@@ -18,15 +18,15 @@
     .status-badge {
         padding: 0.3rem 0.6rem;
         border-radius: 6px;
-        font-size: 0.75rem;
+        font-size: 14px;
         font-weight: 600;
     }
     .status-active { background: #E7F9F0; color: #20C997; }
     .status-inactive { background: #F8F9FA; color: #ADB5BD; }
     .action-btn {
-        width: 32px;
-        height: 32px;
-        border-radius: 8px;
+        width: 38px;
+        height: 38px;
+        border-radius: 10px;
         display: inline-flex;
         align-items: center;
         justify-content: center;
@@ -34,10 +34,10 @@
         border: none;
         text-decoration: none;
     }
-    .btn-edit { background: #F0F4FF; color: #5C7CFA; }
-    .btn-edit:hover { background: #5C7CFA; color: white; }
-    .btn-delete { background: #FFF0F0; color: #FF6B6B; }
-    .btn-delete:hover { background: #FF6B6B; color: white; }
+    .btn-edit-lite { background: #F0F4FF; color: #5C7CFA; }
+    .btn-edit-lite:hover { background: #5C7CFA; color: white; }
+    .btn-delete-lite { background: #FFF0F0; color: #FF6B6B; }
+    .btn-delete-lite:hover { background: #FF6B6B; color: white; }
 </style>
 @endsection
 
@@ -89,12 +89,12 @@
         <table class="table align-middle mb-0" style="min-width: 800px;">
             <thead class="bg-light">
                 <tr>
-                    <th style="padding: 1.25rem;">Thumbnail</th>
-                    <th>Judul Video</th>
-                    <th style="text-align: center;">Featured</th>
-                    <th style="text-align: center;">Highlight</th>
-                    <th style="text-align: center;">Order</th>
-                    <th style="text-align: center;">Aksi</th>
+                    <th style="padding: 1.25rem; font-size: 15px; font-weight: 700;">Thumbnail</th>
+                    <th style="font-size: 15px; font-weight: 700;">Judul Video</th>
+                    <th style="text-align: center; font-size: 15px; font-weight: 700;">Featured</th>
+                    <th style="text-align: center; font-size: 15px; font-weight: 700;">Highlight</th>
+                    <th style="text-align: center; font-size: 15px; font-weight: 700;">Order</th>
+                    <th style="text-align: center; font-size: 15px; font-weight: 700;">Aksi</th>
                 </tr>
             </thead>
             <tbody>
@@ -111,7 +111,7 @@
                     </td>
                     <td>
                         <div style="font-weight: 600;">{{ $video->title }}</div>
-                        <div style="font-size: 0.8rem; color: #888; max-width: 300px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{ $video->video_url }}</div>
+                        <div style="font-size: 14px; color: #888; max-width: 300px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{ $video->video_url }}</div>
                     </td>
                     <td style="text-align: center;">
                         @if($video->is_featured)
@@ -130,13 +130,13 @@
                     <td style="text-align: center; font-weight: 600;">{{ $video->order }}</td>
                     <td>
                         <div class="d-flex gap-2 justify-content-center">
-                            <a href="{{ route('admin.videos.edit', $video) }}" class="action-btn btn-edit" title="Edit">
+                            <a href="{{ route('admin.videos.edit', $video) }}" class="action-btn btn-edit-lite" title="Edit">
                                 <i data-lucide="pencil" style="width: 16px;"></i>
                             </a>
                             <form action="{{ route('admin.videos.destroy', $video) }}" method="POST" onsubmit="return confirm('Hapus video ini?')">
                                 @csrf
                                 @method('DELETE')
-                                <button type="submit" class="action-btn btn-delete" title="Hapus">
+                                <button type="submit" class="action-btn btn-delete-lite" title="Hapus">
                                     <i data-lucide="trash-2" style="width: 16px;"></i>
                                 </button>
                             </form>

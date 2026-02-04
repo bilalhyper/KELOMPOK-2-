@@ -75,7 +75,7 @@
 
     .admin-table th {
         padding: 1.25rem 1.5rem;
-        font-size: 0.85rem;
+        font-size: 15px;
         font-weight: 700;
         color: var(--text-dark);
         text-transform: capitalize;
@@ -88,7 +88,7 @@
         vertical-align: middle;
         border-bottom: 1px solid var(--bg-light);
         color: var(--text-dark);
-        font-size: 0.95rem;
+        font-size: 14px;
     }
 
     .income-amount {
@@ -124,7 +124,7 @@
         border: 1px solid var(--border-color);
         padding: 0.6rem 1.2rem;
         border-radius: 10px;
-        font-size: 0.9rem;
+        font-size: 14px;
         font-weight: 600;
         display: flex;
         align-items: center;
