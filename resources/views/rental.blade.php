@@ -175,8 +175,8 @@
         }
 
         .banner-title-new {
-            font-size: 14px;
-            font-weight: 400;
+            font-size: 25px;
+            font-weight: 700;
             margin-bottom: 5px;
             color: var(--booking-orange);
         }
@@ -352,8 +352,8 @@
         }
 
         .support-title-new {
-            font-size: 14px;
-            font-weight: 400;
+            font-size: 25px;
+            font-weight: 700;
             color: #1a1a1a;
             margin-bottom: 10px;
         }
@@ -385,7 +385,7 @@
         }
 
         @media (max-width: 1024px) {
-            .hero-title-new { font-size: 2.5rem; }
+            .hero-title-new { font-size: 25px; }
             .rental-body-new { padding: 60px 5%; }
         }
 

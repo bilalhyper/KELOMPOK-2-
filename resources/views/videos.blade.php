@@ -122,7 +122,7 @@
         }
 
         .cinema-subtitle {
-            font-size: 1.4rem;
+            font-size: 25px;
             color: #ccc;
             max-width: 600px;
             margin: 0 auto;
@@ -204,7 +204,7 @@
         }
 
         .video-caption h2 {
-            font-size: 3rem;
+            font-size: 25px;
             font-weight: 800;
             margin-bottom: 1rem;
         }
@@ -275,7 +275,7 @@
         }
 
         .v-info h3 {
-            font-size: 1.3rem;
+            font-size: 25px;
             font-weight: 700;
             margin-bottom: 0.5rem;
         }
@@ -287,7 +287,7 @@
 
         @media (max-width: 1024px) {
             .video-grid-premium { grid-template-columns: repeat(2, 1fr); }
-            .cinema-title { font-size: 3.5rem; }
+            .cinema-title { font-size: 25px; }
         }
 
         @media (max-width: 768px) {

@@ -153,7 +153,7 @@
         }
 
         .trip-name-new {
-            font-size: 1.6rem;
+            font-size: 25px;
             color: #fff;
             font-weight: 700;
             line-height: 1.2;
@@ -197,7 +197,7 @@
         }
 
         .support-heading-new {
-            font-size: 2.2rem;
+            font-size: 25px;
             font-weight: 800;
             color: #2c3e50;
             margin-bottom: 5px;

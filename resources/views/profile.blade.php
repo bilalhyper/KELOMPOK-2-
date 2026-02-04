@@ -263,7 +263,7 @@
     }
 
     .hero-text-box .user-display-name {
-        font-size: 2.5rem;
+        font-size: 25px;
         font-weight: 800;
         margin-bottom: 4px;
         letter-spacing: -0.5px;
@@ -415,7 +415,7 @@
     }
 
     .dashboard-title {
-        font-size: 2rem;
+        font-size: 25px;
         font-weight: 800;
         margin-bottom: 5px;
     }
@@ -478,7 +478,7 @@
     }
 
     .card-title-with-emoji {
-        font-size: 1.4rem;
+        font-size: 25px;
         font-weight: 800;
         margin-bottom: 25px;
         display: flex;

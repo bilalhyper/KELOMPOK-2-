@@ -240,8 +240,8 @@
     }
 
     .product-title-big {
-        font-size: 14px;
-        font-weight: 400;
+        font-size: 25px;
+        font-weight: 700;
         line-height: 1.1;
         margin-bottom: 1.5rem;
         text-transform: uppercase;
@@ -411,8 +411,8 @@
     }
 
     .tab-title {
-        font-size: 14px;
-        font-weight: 400;
+        font-size: 25px;
+        font-weight: 700;
         color: var(--accent-orange);
         margin-bottom: 2.5rem;
     }
@@ -459,8 +459,8 @@
     }
 
     .related-header h2 {
-        font-size: 14px;
-        font-weight: 400;
+        font-size: 25px;
+        font-weight: 700;
     }
 
     .related-header .highlight {
@@ -516,7 +516,7 @@
     }
 
     .related-card h3 {
-        font-size: 1.2rem;
+        font-size: 25px;
         margin-bottom: 0.5rem;
     }
 
@@ -568,7 +568,7 @@
             grid-template-columns: 1fr;
         }
         .product-title-big {
-            font-size: 2.5rem;
+            font-size: 25px;
         }
         .related-grid {
             grid-template-columns: repeat(2, 1fr);
@@ -642,8 +642,8 @@
     }
 
     .modal-body h2 {
-        font-size: 14px;
-        font-weight: 400;
+        font-size: 25px;
+        font-weight: 700;
         margin-bottom: 1rem;
         color: white;
     }

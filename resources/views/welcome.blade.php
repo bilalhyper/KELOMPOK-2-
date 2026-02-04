@@ -370,8 +370,8 @@
         }
 
         .features-title {
-            font-size: 14px;
-            font-weight: 400;
+            font-size: 25px;
+            font-weight: 700;
             margin-bottom: 2.5rem;
         }
 
@@ -472,8 +472,8 @@
 
         .welcome-title {
             text-align: left;
-            font-size: 14px;
-            font-weight: 400;
+            font-size: 25px;
+            font-weight: 700;
             margin-bottom: 2rem;
             width: 100%;
         }
@@ -539,8 +539,8 @@
         }
 
         .section-title {
-            font-size: 14px;
-            font-weight: 400;
+            font-size: 25px;
+            font-weight: 700;
             color: #ffffff;
             margin-bottom: 2rem;
             letter-spacing: 1px;
@@ -715,6 +715,16 @@
             margin-bottom: 1rem;
         }
 
+        /* Large card sizing for Paket Trip */
+        #paket-trip-section .product-new-card {
+            width: 400px;
+            min-width: 400px;
+        }
+
+        #paket-trip-section .product-grid {
+            gap: 2rem;
+        }
+
         .product-new-card:hover {
             transform: translateY(-8px);
             background: #252525;
@@ -726,6 +736,10 @@
             width: 100%;
             height: 140px; /* Diperkecil dari 180px */
             overflow: hidden;
+        }
+
+        #paket-trip-section .product-new-image {
+            height: 260px;
         }
 
         .product-new-image img {
@@ -745,6 +759,21 @@
             flex-direction: column;
             gap: 0.2rem;
             flex: 1;
+        }
+
+        #paket-trip-section .product-new-content {
+            padding: 2.5rem 1.8rem;
+            gap: 0.8rem;
+        }
+
+        #paket-trip-section .product-new-title {
+            font-size: 25px;
+            margin-bottom: 0.5rem;
+        }
+
+        #paket-trip-section .product-new-price {
+            font-size: 1.3rem;
+            font-weight: 700;
         }
 
         .product-new-title {
@@ -830,8 +859,12 @@
                 width: 220px;
                 min-width: 220px;
             }
+            #paket-trip-section .product-new-card {
+                width: 320px;
+                min-width: 320px;
+            }
             .product-new-title {
-                font-size: 1.3rem;
+                font-size: 25px;
             }
         }
 

@@ -45,7 +45,33 @@
             box-sizing: border-box;
             font-family: 'Poppins', sans-serif;
             font-weight: 400 !important;
-            font-size: 14px !important;
+            font-size: 14px;
+        }
+
+        /* Global Heading Styles */
+        h1, h2, h3, h4, h5, h6,
+        .hero-title-new,
+        .section-title,
+        .welcome-title,
+        .features-title,
+        .banner-title-new,
+        .support-title-new,
+        .cinema-title,
+        .product-title-big,
+        .card-title-with-emoji,
+        .support-heading-new,
+        .trip-title-gradient,
+        .user-display-name,
+        .dashboard-title {
+            font-size: 25px !important;
+            font-weight: 700 !important;
+        }
+
+        /* Ensure spans inside headings inherit the size */
+        h1 span, h2 span, h3 span, h4 span, h5 span, h6 span,
+        .features-title span {
+            font-size: inherit !important;
+            font-weight: inherit !important;
         }
 
         /* Global Scroll Reveal Animations */
