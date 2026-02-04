@@ -157,10 +157,10 @@
                             <button class="btn-action orange-fill">
                                 <i data-lucide="upload-cloud"></i> Upload Bukti
                             </button>
-                            <button class="btn-action dark-outline">
+                            <button class="btn-action dark-outline" onclick='openDetailModal(@json($order))'>
                                 <i data-lucide="eye"></i> Detail
                             </button>
-                            <button class="btn-action red-outline">
+                            <button class="btn-action red-outline" onclick="openCancelModal({{ $order->id }})">
                                 <i data-lucide="x"></i> Batalkan
                             </button>
                         @elseif($statusSlug == 'selesai')
@@ -170,14 +170,14 @@
                             <button class="btn-action dark-outline">
                                 <i data-lucide="file-text"></i> Invoice
                             </button>
-                            <button class="btn-action dark-outline">
+                            <button class="btn-action dark-outline" onclick='openDetailModal(@json($order))'>
                                 <i data-lucide="eye"></i> Detail
                             </button>
                             <button class="btn-action dark-outline star-btn">
                                 <i data-lucide="star" class="icon-yellow"></i> Review
                             </button>
                         @else
-                            <button class="btn-action dark-outline">
+                            <button class="btn-action dark-outline" onclick='openDetailModal(@json($order))'>
                                 <i data-lucide="eye"></i> Detail
                             </button>
                         @endif
@@ -190,10 +190,278 @@
                 @endforelse
             </div>
         </main>
+    {{-- Detail Modal --}}
+    <div id="orderDetailModal" class="detail-modal">
+        <div class="modal-content-premium">
+            <div class="modal-header-premium">
+                <div>
+                    <span class="detail-label">ID Pesanan</span>
+                    <h3 id="modalOrderId">#ORD-XXXXXX</h3>
+                </div>
+                <button type="button" class="close-modal-btn" onclick="closeDetailModal()">
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
+            
+            <div class="modal-body-premium">
+                <div class="detail-section">
+                    <h4 class="section-title">Informasi Unit</h4>
+                    <div class="detail-item">
+                        <span class="label">Unit/Trip</span>
+                        <span class="value" id="modalUnitName">-</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="label">Kategori</span>
+                        <span class="value text-orange" id="modalCategory">-</span>
+                    </div>
+                </div>
+
+                <div class="detail-section">
+                    <h4 class="section-title">Waktu & Pembayaran</h4>
+                    <div class="detail-item">
+                        <span class="label">Periode Sewa</span>
+                        <span class="value" id="modalPeriod">-</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="label">Metode Bayar</span>
+                        <span class="value" id="modalPayment">-</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="label">Total Harga</span>
+                        <span class="value fw-bold text-white" id="modalTotalPrice">-</span>
+                    </div>
+                </div>
+
+                <div class="detail-section">
+                    <h4 class="section-title">Status Pesanan</h4>
+                    <div class="detail-status-box" id="modalStatusBox">
+                        <i data-lucide="info" id="modalStatusIcon"></i>
+                        <span id="modalStatusText">-</span>
+                    </div>
+                    <div id="modalCancelReasonBox" style="display: none; margin-top: 12px; padding: 12px; background: rgba(239, 68, 68, 0.1); border-radius: 10px; border: 1px solid rgba(239, 68, 68, 0.2);">
+                        <span class="label" style="display: block; font-size: 0.7rem; color: #ef4444; margin-bottom: 4px; text-transform: uppercase;">Alasan Pembatalan:</span>
+                        <p id="modalCancelReasonText" style="font-size: 0.85rem; color: #fff; margin-bottom: 0;"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
     </div>
 </div>
 
 <style>
+    /* Detail Modal Premium Styling */
+    .detail-modal {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0,0,0,0.85);
+        backdrop-filter: blur(8px);
+        z-index: 9999;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .modal-content-premium {
+        background: #111;
+        width: 100%;
+        max-width: 450px;
+        border-radius: 24px;
+        border: 1px solid rgba(255,255,255,0.08);
+        overflow: hidden;
+        animation: modalFadeIn 0.3s ease-out;
+    }
+
+    @keyframes modalFadeIn {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    .modal-header-premium {
+        background: rgba(255,255,255,0.03);
+        padding: 24px;
+        border-bottom: 1px solid rgba(255,255,255,0.05);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .detail-label {
+        font-size: 0.7rem;
+        color: #888;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        display: block;
+        margin-bottom: 4px;
+    }
+
+    .modal-header-premium h3 {
+        margin: 0;
+        font-size: 1.25rem;
+        font-weight: 800;
+        color: #fff;
+    }
+
+    .close-modal-btn {
+        background: rgba(255,255,255,0.05);
+        border: none;
+        width: 36px;
+        height: 36px;
+        border-radius: 10px;
+        color: #888;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: 0.2s;
+    }
+
+    .close-modal-btn:hover {
+        background: rgba(239, 68, 68, 0.1);
+        color: #ef4444;
+    }
+
+    .modal-body-premium {
+        padding: 24px;
+    }
+
+    .detail-section {
+        margin-bottom: 24px;
+    }
+
+    .detail-section:last-child {
+        margin-bottom: 0;
+    }
+
+    .section-title {
+        font-size: 0.8rem;
+        font-weight: 700;
+        color: #555;
+        text-transform: uppercase;
+        margin-bottom: 12px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid rgba(255,255,255,0.03);
+    }
+
+    .detail-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 8px;
+    }
+
+    .detail-item .label {
+        font-size: 0.85rem;
+        color: #888;
+    }
+
+    .detail-item .value {
+        font-size: 0.85rem;
+        color: #ddd;
+        font-weight: 500;
+    }
+
+    .detail-status-box {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 12px 16px;
+        border-radius: 12px;
+        font-size: 0.9rem;
+        font-weight: 700;
+    }
+
+    .status-box-diproses { background: rgba(255, 126, 61, 0.1); color: #FF7E3D; border: 1px solid rgba(255, 126, 61, 0.2); }
+    .status-box-selesai { background: rgba(16, 185, 129, 0.1); color: #10B981; border: 1px solid rgba(16, 185, 129, 0.2); }
+    .status-box-dibatalkan { background: rgba(239, 68, 68, 0.1); color: #ef4444; border: 1px solid rgba(239, 68, 68, 0.2); }
+    .status-box-menunggu { background: rgba(59, 130, 246, 0.1); color: #3B82F6; border: 1px solid rgba(59, 130, 246, 0.2); }
+
+    /* Cancellation Modal Styling */
+    .cancel-modal {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0,0,0,0.8);
+        backdrop-filter: blur(4px);
+        z-index: 9999;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .modal-content-small {
+        background: #1A1A1A;
+        padding: 24px;
+        border-radius: 16px;
+        width: 100%;
+        max-width: 360px;
+        border: 1px solid rgba(255,255,255,0.1);
+        box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+    }
+
+    .modal-content-small h3 {
+        font-size: 1.1rem;
+        font-weight: 700;
+        color: #fff;
+        margin-bottom: 8px;
+    }
+
+    .modal-content-small p {
+        font-size: 0.85rem;
+        color: #888;
+        margin-bottom: 20px;
+    }
+
+    .modal-content-small textarea {
+        width: 100%;
+        height: 100px;
+        background: #000;
+        border: 1px solid #333;
+        border-radius: 10px;
+        padding: 12px;
+        color: #fff;
+        font-size: 0.85rem;
+        resize: none;
+        margin-bottom: 20px;
+        outline: none;
+    }
+
+    .modal-content-small textarea:focus {
+        border-color: #FF7E3D;
+    }
+
+    .modal-actions {
+        display: flex;
+        gap: 12px;
+    }
+
+    .btn-cancel-modal {
+        flex: 1;
+        padding: 10px;
+        border-radius: 8px;
+        background: transparent;
+        border: 1px solid #333;
+        color: #fff;
+        font-size: 0.85rem;
+        font-weight: 600;
+        cursor: pointer;
+    }
+
+    .btn-confirm-modal {
+        flex: 2;
+        padding: 10px;
+        border-radius: 8px;
+        background: #ef4444;
+        border: none;
+        color: #fff;
+        font-size: 0.85rem;
+        font-weight: 700;
+        cursor: pointer;
+    }
+
     /* Force Body Background */
     body {
         background-color: #0A0A0A !important;
@@ -675,5 +943,80 @@
             });
         });
     });
+
+    const cancelModal = document.getElementById('cancelOrderModal');
+    const cancelForm = document.getElementById('cancelOrderForm');
+    const detailModal = document.getElementById('orderDetailModal');
+
+    function openDetailModal(order) {
+        document.getElementById('modalOrderId').textContent = '#' + order.order_id;
+        document.getElementById('modalUnitName').textContent = order.unit_name;
+        document.getElementById('modalCategory').textContent = order.category;
+        
+        let period = order.start_date;
+        if (order.end_date) period += ' s/d ' + order.end_date;
+        document.getElementById('modalPeriod').textContent = period;
+        
+        document.getElementById('modalPayment').textContent = order.payment_method || 'Cash';
+        document.getElementById('modalTotalPrice').textContent = 'Rp ' + parseInt(order.total_price).toLocaleString('id-ID');
+        
+        const statusText = document.getElementById('modalStatusText');
+        const statusBox = document.getElementById('modalStatusBox');
+        const statusIcon = document.getElementById('modalStatusIcon');
+        const reasonBox = document.getElementById('modalCancelReasonBox');
+        
+        statusText.textContent = order.status;
+        statusBox.className = 'detail-status-box';
+        
+        reasonBox.style.display = 'none';
+
+        if (order.status.toLowerCase() === 'diproses') {
+            statusBox.classList.add('status-box-diproses');
+            statusIcon.setAttribute('data-lucide', 'hourglass');
+        } else if (order.status.toLowerCase() === 'selesai') {
+            statusBox.classList.add('status-box-selesai');
+            statusIcon.setAttribute('data-lucide', 'check-circle');
+        } else if (order.status.toLowerCase() === 'dibatalkan') {
+            statusBox.classList.add('status-box-dibatalkan');
+            statusIcon.setAttribute('data-lucide', 'x-circle');
+            if (order.cancellation_reason) {
+                reasonBox.style.display = 'block';
+                document.getElementById('modalCancelReasonText').textContent = order.cancellation_reason;
+            }
+        } else {
+            statusBox.classList.add('status-box-menunggu');
+            statusIcon.setAttribute('data-lucide', 'info');
+        }
+        
+        lucide.createIcons();
+        detailModal.style.display = 'flex';
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeDetailModal() {
+        detailModal.style.display = 'none';
+        document.body.style.overflow = 'auto';
+    }
+
+    function openCancelModal(orderId) {
+        cancelForm.action = `/order/cancel/${orderId}`;
+        cancelModal.style.display = 'flex';
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeCancelModal() {
+        cancelModal.style.display = 'none';
+        document.body.style.overflow = 'auto';
+    }
+
+    // Close on outside click
+    window.onclick = function(event) {
+        if (event.target == cancelModal) {
+            closeCancelModal();
+        }
+        if (event.target == detailModal) {
+            closeDetailModal();
+        }
+    }
 </script>
 @endsection

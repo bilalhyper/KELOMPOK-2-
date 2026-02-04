@@ -28,6 +28,7 @@ Route::middleware(['auth'])->group(function () {
     Route::post('/profile/update', [ProfileController::class, 'update'])->name('profile.update');
     Route::get('/checkout/{id}', [ProductController::class, 'checkout'])->name('checkout');
     Route::post('/order/store', [ProfileController::class, 'storeOrder'])->name('order.store');
+    Route::post('/order/cancel/{id}', [ProfileController::class, 'cancelOrder'])->name('order.cancel');
 });
 
 Route::middleware(['guest'])->group(function () {

@@ -18,7 +18,8 @@ class Order extends Model
         'status',
         'start_date',
         'end_date',
-        'payment_method'
+        'payment_method',
+        'cancellation_reason'
     ];
 
     public function user()

@@ -149,4 +149,24 @@ class ProfileController extends Controller
 
         return redirect()->route('history')->with('success', 'Pemesanan berhasil! Pesanan Anda sedang diproses.');
     }
+
+    public function cancelOrder(Request $request, $id)
+    {
+        $user = Auth::user();
+        if (!$user) return redirect('/login');
+
+        $order = Order::where('id', $id)->where('user_id', $user->id)->firstOrFail();
+        
+        // Only allow cancellation if status is 'Diproses'
+        if ($order->status !== 'Diproses') {
+            return back()->with('error', 'Pesanan tidak bisa dibatalkan.');
+        }
+
+        $order->update([
+            'status' => 'Dibatalkan',
+            'cancellation_reason' => $request->reason
+        ]);
+
+        return back()->with('success', 'Pesanan telah dibatalkan.');
+    }
 }
