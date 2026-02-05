@@ -470,33 +470,37 @@
     }
 
     .input-icon-group {
-        position: relative;
         display: flex;
         align-items: center;
+        gap: 20px; /* Jarak antara icon di luar dan kotak input */
+        transition: 0.3s;
     }
 
     .input-icon-group i {
-        position: absolute;
-        left: 20px;
-        width: 20px;
-        height: 20px;
-        color: #666;
+        width: 24px;
+        height: 24px;
+        color: #fff;
+        flex-shrink: 0;
+        opacity: 0.9;
     }
 
     .input-icon-group input {
-        width: 100%;
+        flex: 1;
         background: #1a1a1b;
         border: 1px solid #333;
         border-radius: 12px;
-        padding: 15px 15px 15px 55px;
+        padding: 15px 20px;
         color: #fff;
         font-family: inherit;
         outline: none;
+        font-size: 1rem;
         transition: 0.3s;
     }
 
     .input-icon-group input:focus {
         border-color: #FF7E3D;
+        background: rgba(255, 126, 61, 0.05);
+        box-shadow: 0 0 0 4px rgba(255, 126, 61, 0.1);
     }
 
     .form-row-grid {

@@ -76,18 +76,14 @@
                 </p>
             </div>
 
-            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; padding: 1.5rem; background: #f8fafc; border-radius: var(--radius-md); margin-bottom: 2rem;">
-                <div class="form-group" style="margin-bottom: 0;">
-                    <label class="form-label">Harga Dasar</label>
-                    <input type="number" name="price" class="form-control" required>
-                </div>
+            <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; padding: 1.5rem; background: #f8fafc; border-radius: var(--radius-md); margin-bottom: 2rem;">
                 <div class="form-group" style="margin-bottom: 0;">
                     <label class="form-label">Harga Weekday</label>
-                    <input type="number" name="price_weekday" class="form-control" placeholder="Opsional">
+                    <input type="number" name="price_weekday" class="form-control" placeholder="Rp" required>
                 </div>
                 <div class="form-group" style="margin-bottom: 0;">
                     <label class="form-label">Harga Weekend</label>
-                    <input type="number" name="price_weekend" class="form-control" placeholder="Opsional">
+                    <input type="number" name="price_weekend" class="form-control" placeholder="Rp" required>
                 </div>
             </div>
 

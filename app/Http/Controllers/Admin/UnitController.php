@@ -43,15 +43,19 @@ class UnitController extends Controller
             'name' => 'required',
             'category' => 'required|in:Trail,Jeep',
             'image' => 'nullable|image',
-            'price' => 'required|numeric',
-            'price_weekday' => 'nullable|numeric',
-            'price_weekend' => 'nullable|numeric',
+            'price' => 'nullable|numeric',
+            'price_weekday' => 'required|numeric',
+            'price_weekend' => 'required|numeric',
             'status' => 'required',
             'description' => 'nullable|string',
             'features' => 'nullable|string',
             'routes' => 'nullable|string',
             'specifications' => 'nullable|string',
         ]);
+
+        if (empty($validated['price'])) {
+            $validated['price'] = $validated['price_weekday'] ?? 0;
+        }
 
         if ($request->hasFile('image')) {
             $validated['image_path'] = $request->file('image')->store('units', 'public');
@@ -91,15 +95,19 @@ class UnitController extends Controller
             'name' => 'required',
             'category' => 'required|in:Trail,Jeep',
             'image' => 'nullable|image',
-            'price' => 'required|numeric',
-            'price_weekday' => 'nullable|numeric',
-            'price_weekend' => 'nullable|numeric',
+            'price' => 'nullable|numeric',
+            'price_weekday' => 'required|numeric',
+            'price_weekend' => 'required|numeric',
             'status' => 'required',
             'description' => 'nullable|string',
             'features' => 'nullable|string',
             'routes' => 'nullable|string',
             'specifications' => 'nullable|string',
         ]);
+
+        if (empty($validated['price'])) {
+            $validated['price'] = $validated['price_weekday'] ?? 0;
+        }
 
         if ($request->hasFile('image')) {
             $validated['image_path'] = $request->file('image')->store('units', 'public');

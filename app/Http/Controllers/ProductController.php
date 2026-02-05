@@ -213,7 +213,11 @@ class ProductController extends Controller
 
     public function checkout(Request $request, $id)
     {
-        if ($request->query('type') === 'trip') {
+        // Check if it's a trip (explicit type=trip OR category search)
+        $isTrip = $request->query('type') === 'trip';
+        
+        $product = null;
+        if ($isTrip) {
             $trip = Trip::find($id);
             if ($trip) {
                 $product = [
@@ -228,12 +232,12 @@ class ProductController extends Controller
                     'image' => $trip->banner_path ? asset('storage/' . $trip->banner_path) : asset('images/paket-trip.jpg'),
                 ];
             }
-        } else {
-            // Try to find unit in database first
+        }
+
+        // If not found as trip or not a trip, look in units
+        if (!$product) {
             $unit = Unit::find($id);
-            
             if ($unit) {
-                // Convert unit to product format for the view
                 $product = [
                     'id' => $unit->id,
                     'name' => $unit->name,
@@ -253,9 +257,19 @@ class ProductController extends Controller
             }
         }
 
-        $type = $request->query('type', 'weekday');
-        $price = $type === 'weekend' ? ($product['price_weekend'] ?? $product['price'] ?? 0) : ($product['price_weekday'] ?? $product['price'] ?? 0);
+        // Use day_type for weekend/weekday pricing, fallback to type if not 'trip'
+        $priceType = $request->query('day_type');
+        if (!$priceType && $request->query('type') !== 'trip') {
+            $priceType = $request->query('type');
+        }
+        $priceType = $priceType ?: 'weekday';
 
-        return view('checkout', compact('product', 'type', 'price'));
+        $price = $priceType === 'weekend' ? ($product['price_weekend'] ?? $product['price'] ?? 0) : ($product['price_weekday'] ?? $product['price'] ?? 0);
+
+        return view('checkout', [
+            'product' => $product,
+            'type' => $priceType,
+            'price' => $price
+        ]);
     }
 }

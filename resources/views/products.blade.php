@@ -4,9 +4,9 @@
 
 @section('content')
     <div class="breadcrumbs">
-        <a href="/">HOME</a>
+        <a href="/">Home</a>
         <i data-lucide="chevron-right"></i>
-        <a href="{{ request()->fullUrl() }}" class="breadcrumb-current">SEMUA PRODUK</a>
+        <a href="{{ request()->fullUrl() }}" class="breadcrumb-current">Semua Produk</a>
     </div>
 
     <main>
@@ -95,7 +95,7 @@
 
         .product-new-title {
             color: white;
-            font-size: 1.6rem;
+            font-size: 20px !important;
             font-weight: 700;
             margin: 0;
             letter-spacing: -0.5px;
@@ -163,7 +163,7 @@
 
 @section('scripts')
     <script>
-        const products = @json($products);
+        const products = @json($products ?? []);
 
         function renderProducts(filter = "") {
             const grid = document.getElementById('productGrid');

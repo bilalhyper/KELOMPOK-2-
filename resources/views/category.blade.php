@@ -4,9 +4,9 @@
 
 @section('content')
     <div class="breadcrumbs">
-        <a href="/">HOME</a>
+        <a href="/">Home</a>
         <i data-lucide="chevron-right"></i>
-        <a href="{{ request()->fullUrl() }}" class="breadcrumb-current">{{ strtoupper($categoryName) }}</a>
+        <a href="{{ request()->fullUrl() }}" class="breadcrumb-current">{{ ucwords($categoryName) }}</a>
     </div>
 
     <main>
@@ -60,7 +60,7 @@
         }
 
         .product-info h3 {
-            font-size: 14px;
+            font-size: 20px !important;
             font-weight: 400;
             margin-bottom: 0.5rem;
             color: white;
@@ -92,7 +92,7 @@
 
 @section('scripts')
     <script>
-        const products = @json($products);
+        const products = @json($products ?? []);
 
         function renderProducts(filter = "") {
             const grid = document.getElementById('productGrid');

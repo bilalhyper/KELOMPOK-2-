@@ -17,7 +17,7 @@
         <div class="container">
             {{-- Trip Grid in 3 columns --}}
             <div class="trip-grid-new">
-                @foreach($tripPackages as $trip)
+                @foreach($tripPackages ?? [] as $trip)
                 <div class="trip-card-new reveal">
                     <a href="/product/{{ $trip->id }}?type=trip" class="trip-link-new">
                         <div class="trip-img-wrapper-new">
@@ -153,7 +153,7 @@
         }
 
         .trip-name-new {
-            font-size: 25px;
+            font-size: 20px !important;
             color: #fff;
             font-weight: 700;
             line-height: 1.2;

@@ -139,7 +139,7 @@
         <div class="related-slider">
             <button class="slider-arrow prev" onclick="sideScrollRelated('prev')"><i data-lucide="chevron-left"></i></button>
             <div class="related-grid" id="relatedGrid">
-                @foreach($otherProducts as $other)
+                @foreach($otherProducts ?? [] as $other)
                 <div class="related-card">
                     <div class="card-img">
                         <img src="{{ $other['image'] }}" alt="{{ $other['name'] }}">
@@ -244,7 +244,7 @@
         font-weight: 700;
         line-height: 1.1;
         margin-bottom: 1.5rem;
-        text-transform: uppercase;
+        text-transform: none;
         color: white;
     }
 
@@ -717,8 +717,12 @@
 
     function handleBooking() {
         @auth
-            const product = @json($product);
-            window.location.href = `/checkout/${product.id}?type=${selectedType}&qty=1`;
+            const product = @json($product ?? []);
+            let url = `/checkout/${product.id}?day_type=${selectedType}&qty=1`;
+            if (product.category === 'paket-trip') {
+                url += '&type=trip';
+            }
+            window.location.href = url;
         @else
             openModal();
         @endauth
@@ -728,8 +732,13 @@
         const modal = document.getElementById('loginModal');
         const loginBtn = modal.querySelector('.login-link-modal');
         const registerBtn = modal.querySelector('.register-link-modal');
-        const product = @json($product);
-        const checkoutUrl = `/checkout/${product.id}?type=${selectedType}&qty=1`;
+        const product = @json($product ?? []);
+        
+        let url = `/checkout/${product.id}?day_type=${selectedType}&qty=1`;
+        if (product.category === 'paket-trip') {
+            url += '&type=trip';
+        }
+        const checkoutUrl = url;
         
         loginBtn.href = checkoutUrl;
         registerBtn.href = checkoutUrl;

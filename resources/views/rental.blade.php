@@ -6,7 +6,7 @@
     {{-- Hero Section --}}
     <section class="rental-hero-new">
         <div class="container text-center">
-            <h1 class="hero-title-new">UNIT RENTAL</h1>
+            <h1 class="hero-title-new">Unit Rental</h1>
             <p class="hero-subtitle-new">Petualangan Dimulai Dari Sini</p>
             <div class="breadcrumb-new">
                 <a href="{{ url('/') }}">Home</a> » <a href="{{ request()->fullUrl() }}">Unit Rental</a>
@@ -24,7 +24,7 @@
                     </div>
                 </div>
                 <div class="banner-text-new">
-                    <h2 class="banner-title-new">PERHATIAN:</h2>
+                    <h2 class="banner-title-new">Perhatian:</h2>
                     <p class="banner-desc-new">
                         Setiap pelanggaran hukum & penyalahgunaan kendaraan rental dengan alasan apapun (dipinjamkan, dijaminkan, digadaikan, dijual putus atau gagal bayar) akan kami proses secara HUKUM & akan kami share di sosmed.
                     </p>
@@ -33,16 +33,16 @@
 
             {{-- Filter Bar --}}
             <div class="filter-bar-new reveal">
-                <button class="filter-btn-new active" data-filter="all">SEMUA UNIT</button>
-                <button class="filter-btn-new" data-filter="trail">TRAIL</button>
-                <button class="filter-btn-new" data-filter="jeep">JEEP</button>
+                <button class="filter-btn-new active" data-filter="all">Semua Unit</button>
+                <button class="filter-btn-new" data-filter="trail">Trail</button>
+                <button class="filter-btn-new" data-filter="jeep">Jeep</button>
                 {{-- Paket Trip button removed as per initial request --}}
             </div>
 
             {{-- Unit Grid --}}
             <div class="unit-grid-new">
                 {{-- Trail Units --}}
-                @foreach($trailUnits as $unit)
+                @foreach($trailUnits ?? [] as $unit)
                 <div class="product-new-card reveal filter-item" data-category="trail" onclick="window.location='/product/{{ $unit->id }}'">
                     <div class="product-new-image">
                         <div class="card-badge-top">Trail</div>
@@ -60,7 +60,7 @@
                 @endforeach
 
                 {{-- Jeep Units --}}
-                @foreach($jeepUnits as $unit)
+                @foreach($jeepUnits ?? [] as $unit)
                 <div class="product-new-card reveal filter-item" data-category="jeep" onclick="window.location='/product/{{ $unit->id }}'">
                     <div class="product-new-image">
                         <div class="card-badge-top">Jeep</div>
@@ -204,7 +204,7 @@
             font-weight: 700;
             cursor: pointer;
             transition: all 0.3s;
-            text-transform: uppercase;
+            text-transform: none;
             font-size: 14px;
         }
 
@@ -278,7 +278,7 @@
             border-radius: 8px;
             font-size: 14px;
             font-weight: 400;
-            text-transform: uppercase;
+            text-transform: none;
         }
 
         .product-new-content {
@@ -291,8 +291,8 @@
 
         .product-new-title {
             color: white;
-            font-size: 14px;
-            font-weight: 400;
+            font-size: 20px !important;
+            font-weight: 700;
             margin: 0;
             letter-spacing: -0.5px;
         }
@@ -399,6 +399,7 @@
 
     <script>
         document.addEventListener('DOMContentLoaded', () => {
+            const products = @json($products ?? []);
             const observer = new IntersectionObserver((entries) => {
                 entries.forEach(entry => {
                     if (entry.isIntersecting) entry.target.classList.add('active');

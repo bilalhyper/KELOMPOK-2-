@@ -25,7 +25,7 @@
                 <p class="welcome-desc">
                     Lorem ipsum dolor sit amet, consectetur adipiscing elit. Curabitur sit amet eros nec sapien malesuada fermentum. Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia curae; Morbi non lorem vitae turpis facilisis pulvinar. Donec vehicula, justo at efficitur fermentum, erat sapien gravida nisl, nec bibendum odio elit non urna. Integer ac turpis a erat hendrerit consequat. Vivamus vel urna at elit facilisis tincidunt.
                 </p>
-                <a href="/products" class="welcome-booking-btn">BOOKING SEKARANG</a>
+                <a href="/products" class="welcome-booking-btn">Booking Sekarang</a>
             </div>
             <div class="welcome-image-box reveal reveal-delay-2">
                 <div class="image-placeholder-inner" style="background-image: url('{{ asset('images/about-image.png') }}'); background-size: cover; background-position: center;"></div>
@@ -134,12 +134,12 @@
     <main id="homepage-main">
         <!-- Trail Section -->
         <div class="section-container reveal" id="products-section">
-            <h2 class="section-title centered">TRAIL</h2>
+            <h2 class="section-title centered">Trail</h2>
             <div class="product-container" id="trail-container">
                 <button class="nav-arrow left" onclick="sideScroll('trail-grid', 'left')"><i data-lucide="chevron-left"></i></button>
                 <button class="nav-arrow right" onclick="sideScroll('trail-grid', 'right')"><i data-lucide="chevron-right"></i></button>
                 <div class="product-grid" id="trail-grid">
-                    @foreach($trailUnits as $unit)
+                    @foreach($trailUnits ?? [] as $unit)
                         <div class="product-new-card animate-fade" onclick="window.location='/product/{{ $unit->id }}'">
                             <div class="product-new-image">
                                 <img src="{{ $unit->image_path ? asset('storage/' . $unit->image_path) : asset('images/trail-unit.jpg') }}" alt="{{ $unit->name }}">
@@ -170,12 +170,12 @@
 
         <!-- Jeep Section -->
         <div class="section-container reveal" id="jeep-container">
-            <h2 class="section-title centered">JEEP</h2>
+            <h2 class="section-title centered">Jeep</h2>
             <div class="product-container" id="jeep-container">
                 <button class="nav-arrow left" onclick="sideScroll('jeep-grid', 'left')"><i data-lucide="chevron-left"></i></button>
                 <button class="nav-arrow right" onclick="sideScroll('jeep-grid', 'right')"><i data-lucide="chevron-right"></i></button>
                 <div class="product-grid" id="jeep-grid">
-                    @foreach($jeepUnits as $unit)
+                    @foreach($jeepUnits ?? [] as $unit)
                         <div class="product-new-card animate-fade" onclick="window.location='/product/{{ $unit->id }}'">
                             <div class="product-new-image">
                                 <img src="{{ $unit->image_path ? asset('storage/' . $unit->image_path) : asset('images/jeep-unit.jpg') }}" alt="{{ $unit->name }}">
@@ -211,7 +211,7 @@
                 <button class="nav-arrow left" onclick="sideScroll('trip-grid', 'left')"><i data-lucide="chevron-left"></i></button>
                 <button class="nav-arrow right" onclick="sideScroll('trip-grid', 'right')"><i data-lucide="chevron-right"></i></button>
                 <div class="product-grid" id="trip-grid">
-                    @foreach($tripPackages as $trip)
+                    @foreach($tripPackages ?? [] as $trip)
                         <div class="product-new-card animate-fade" onclick="window.location='/product/{{ $trip->id }}?type=trip'">
                             <div class="product-new-image">
                                 <img src="{{ $trip->banner_path ? asset('storage/' . $trip->banner_path) : asset('images/paket-trip.jpg') }}" alt="{{ $trip->name }}">
@@ -351,7 +351,7 @@
         /* Welcome Section */
         .welcome-section {
             background-color: #141414;
-            padding: 5rem 10% 2rem 10%;
+            padding: 5rem 10% 5rem 10%;
             color: white;
             margin: 0 !important;
         }
@@ -359,7 +359,7 @@
         /* Features Section */
         .features-section {
             background-color: #141414;
-            padding: 2rem 10% 5rem 10%;
+            padding: 5rem 10% 5rem 10%;
             color: white;
             text-align: center;
         }
@@ -370,7 +370,7 @@
         }
 
         .features-title {
-            font-size: 25px;
+            font-size: 30px;
             font-weight: 700;
             margin-bottom: 2.5rem;
         }
@@ -425,8 +425,8 @@
         }
 
         .feature-content h3 {
-            font-size: 14px;
-            font-weight: 400;
+            font-size: 20px !important;
+            font-weight: 700 !important;
             margin: 0;
             color: white;
             line-height: 1.2;
@@ -539,7 +539,7 @@
         }
 
         .section-title {
-            font-size: 25px;
+            font-size: 30px;
             font-weight: 700;
             color: #ffffff;
             margin-bottom: 2rem;
@@ -564,16 +564,22 @@
         /* Product Grid Slider */
         .product-container {
             position: relative;
-            margin-bottom: 2rem;
+            margin: 0 auto 2rem auto;
+            width: 100%;
+            max-width: 1200px; /* Lebar section agar tombol di pojok */
         }
 
         .product-grid {
             display: flex;
-            justify-content: center;
+            justify-content: flex-start;
             gap: 1.5rem;
+            padding: 1rem 0;
+            margin: 0 auto;
+            width: fit-content;
+            max-width: 828px; /* Tampilkan maks 3 card */
             overflow-x: auto;
             scroll-behavior: smooth;
-            padding: 0.5rem 0 1.5rem 0;
+            scroll-snap-type: x mandatory;
             -ms-overflow-style: none;
             scrollbar-width: none;
         }
@@ -637,7 +643,7 @@
         }
 
         .product-name {
-            font-size: 14px;
+            font-size: 20px !important;
             font-weight: 400;
             margin-bottom: 0.5rem;
             color: #ffffff;
@@ -697,8 +703,8 @@
             box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
         }
 
-        .nav-arrow.left { left: -25px; }
-        .nav-arrow.right { right: -25px; }
+        .nav-arrow.left { left: 0; }
+        .nav-arrow.right { right: 0; }
 
         /* Universal Modern Card Styles */
         .product-new-card {
@@ -713,16 +719,30 @@
             flex-direction: column;
             border: 1px solid rgba(255, 255, 255, 0.05);
             margin-bottom: 1rem;
+            scroll-snap-align: start;
+            flex-shrink: 0;
         }
 
         /* Large card sizing for Paket Trip */
         #paket-trip-section .product-new-card {
-            width: 400px;
-            min-width: 400px;
+            width: 320px;
+            min-width: 320px;
+        }
+
+        #paket-trip-section .product-container {
+            max-width: 1200px; 
+            margin: 0 auto;
         }
 
         #paket-trip-section .product-grid {
             gap: 2rem;
+            margin: 0 auto;
+            width: fit-content;
+            max-width: 1024px; /* Tampilkan maks 3 large card */
+            scroll-snap-type: x mandatory;
+            justify-content: flex-start;
+            overflow-x: auto; /* Ensure scroll is allowed */
+            scrollbar-width: none;
         }
 
         .product-new-card:hover {
@@ -767,7 +787,7 @@
         }
 
         #paket-trip-section .product-new-title {
-            font-size: 25px;
+            font-size: 20px !important;
             margin-bottom: 0.5rem;
         }
 
@@ -778,7 +798,7 @@
 
         .product-new-title {
             color: white;
-            font-size: 14px;
+            font-size: 20px !important;
             font-weight: 400;
             margin: 0;
             letter-spacing: -0.5px;
@@ -854,17 +874,33 @@
             transform: scale(1.05);
         }
 
+        @media (max-width: 992px) {
+            .features-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .welcome-container {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+        }
+
         @media (max-width: 768px) {
             .product-new-card {
-                width: 220px;
-                min-width: 220px;
+                width: 240px;
+                min-width: 240px;
             }
             #paket-trip-section .product-new-card {
-                width: 320px;
-                min-width: 320px;
+                width: 280px;
+                min-width: 280px;
             }
             .product-new-title {
-                font-size: 25px;
+                font-size: 18px !important;
+            }
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+            .section-title {
+                font-size: 22px !important;
             }
         }
 
@@ -878,7 +914,7 @@
         .highlight-grid-bento {
             display: grid;
             grid-template-columns: 1.5fr 1fr;
-            grid-template-rows: repeat(2, 300px);
+            grid-template-rows: repeat(2, 220px);
             gap: 1.5rem;
             max-width: 1400px;
             margin: 0 auto;
@@ -1079,9 +1115,18 @@
             `;
         }
 
+
+
         window.sideScroll = (elementId, direction) => {
             const grid = document.getElementById(elementId);
-            const scrollAmount = 300;
+            const card = grid.querySelector('.product-new-card');
+            if (!card) return;
+            
+            // Calculate scroll amount: card width + gap
+            const style = window.getComputedStyle(grid);
+            const gap = parseInt(style.gap) || 0;
+            const scrollAmount = card.offsetWidth + gap;
+            
             if (direction === 'left') {
                 grid.scrollBy({ left: -scrollAmount, behavior: 'smooth' });
             } else {

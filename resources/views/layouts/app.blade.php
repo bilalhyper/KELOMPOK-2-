@@ -49,7 +49,7 @@
         }
 
         /* Global Heading Styles */
-        h1, h2, h3, h4, h5, h6,
+        h1, h2, h4, h5, h6,
         .hero-title-new,
         .section-title,
         .welcome-title,
@@ -63,7 +63,7 @@
         .trip-title-gradient,
         .user-display-name,
         .dashboard-title {
-            font-size: 25px !important;
+            font-size: 30px !important;
             font-weight: 700 !important;
         }
 
@@ -121,7 +121,7 @@
             align-items: center;
             font-family: 'Outfit', sans-serif;
             font-weight: 900;
-            font-size: 2rem;
+            font-size: 2.8rem;
             font-style: italic;
             letter-spacing: -1px;
         }
@@ -140,9 +140,6 @@
             display: flex;
             gap: 2.5rem;
             align-items: center;
-            position: absolute;
-            left: 65%; /* Shifted further to the right as requested */
-            transform: translateX(-50%);
         }
 
         .nav-link {
@@ -167,6 +164,13 @@
         .nav-right {
             display: flex;
             align-items: center;
+            gap: 1.5rem;
+        }
+
+        .menu-toggle {
+            display: none;
+            cursor: pointer;
+            color: white;
         }
 
         /* Profile Dropdown */
@@ -381,7 +385,7 @@
             gap: 0.5rem;
             font-size: 0.8rem;
             font-weight: 700;
-            text-transform: uppercase;
+            text-transform: none;
             color: var(--text);
         }
 
@@ -749,13 +753,18 @@
             .footer-link {
                 justify-content: center;
             }
+            .nav-center {
+                display: none;
+            }
+            .menu-toggle {
+                display: block;
+            }
         }
 
         @media (max-width: 768px) {
             .drawer { width: 100%; }
             .menu-drawer { left: -100%; }
             .cart-sidebar { right: -100%; }
-            .nav-center .search-container { display: none; }
         }
     </style>
     @yield('styles')
@@ -790,6 +799,10 @@
                     <a href="{{ route('register') }}" class="auth-btn register-btn-nav">Daftar</a>
                 </div>
             @endauth
+            
+            <div class="menu-toggle" id="menuToggle">
+                <i data-lucide="menu" style="width: 28px; height: 28px;"></i>
+            </div>
         </div>
     </nav>
 
@@ -801,14 +814,14 @@
         </div>
         <ul class="menu-list">
             <li class="menu-item">
-                <a href="/" class="menu-link">BERANDA</a>
+                <a href="/" class="menu-link">Beranda</a>
             </li>
             <li class="menu-item">
-                <a href="/admin/dashboard" class="menu-link">DASHBOARD ADMIN</a>
+                <a href="/admin/dashboard" class="menu-link">Dashboard Admin</a>
             </li>
             <li class="menu-item">
                 <div class="menu-link has-submenu" data-target="product-submenu">
-                    PRODUK & TRIP
+                    Produk & Trip
                     <i data-lucide="chevron-down"></i>
                 </div>
                 <ul class="submenu active" id="product-submenu">
@@ -818,10 +831,10 @@
                 </ul>
             </li>
             <li class="menu-item">
-                <a href="/history" class="menu-link">RIWAYAT BOOKING</a>
+                <a href="/history" class="menu-link">Riwayat Booking</a>
             </li>
             <li class="menu-item">
-                <a href="/contact" class="menu-link">KONTAK</a>
+                <a href="/contact" class="menu-link">Kontak</a>
             </li>
         </ul>
     </div>

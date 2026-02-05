@@ -45,10 +45,10 @@ class TripController extends Controller
         $validated = $request->validate([
             'name' => 'required',
             'destination' => 'required',
-            'price' => 'required|numeric',
+            'price' => 'nullable|numeric',
             'category' => 'nullable|string',
-            'price_weekend' => 'nullable|numeric',
-            'price_weekday' => 'nullable|numeric',
+            'price_weekday' => 'required|numeric',
+            'price_weekend' => 'required|numeric',
             'status' => 'required',
             'banner' => 'nullable|image',
             'includes' => 'nullable|string',
@@ -56,6 +56,10 @@ class TripController extends Controller
             'routes' => 'nullable|string',
             'specifications' => 'nullable|string',
         ]);
+
+        if (empty($validated['price'])) {
+            $validated['price'] = $validated['price_weekday'] ?? 0;
+        }
 
         if ($request->hasFile('banner')) {
             $validated['banner_path'] = $request->file('banner')->store('banners', 'public');
@@ -97,10 +101,10 @@ class TripController extends Controller
         $validated = $request->validate([
             'name' => 'required',
             'destination' => 'required',
-            'price' => 'required|numeric',
+            'price' => 'nullable|numeric',
             'category' => 'nullable|string',
-            'price_weekend' => 'nullable|numeric',
-            'price_weekday' => 'nullable|numeric',
+            'price_weekday' => 'required|numeric',
+            'price_weekend' => 'required|numeric',
             'status' => 'required',
             'banner' => 'nullable|image',
             'includes' => 'nullable|string',
@@ -108,6 +112,10 @@ class TripController extends Controller
             'routes' => 'nullable|string',
             'specifications' => 'nullable|string',
         ]);
+
+        if (empty($validated['price'])) {
+            $validated['price'] = $validated['price_weekday'] ?? 0;
+        }
 
         if ($request->hasFile('banner')) {
             $validated['banner_path'] = $request->file('banner')->store('banners', 'public');
