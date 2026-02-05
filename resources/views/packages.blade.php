@@ -13,7 +13,7 @@
         </div>
     </section>
 
-    <main class="trip-body-new">
+    <main class="trip-body-new" id="trip-list">
         <div class="container">
             {{-- Trip Grid in 3 columns --}}
             <div class="trip-grid-new">

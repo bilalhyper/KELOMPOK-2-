@@ -14,7 +14,7 @@
         </div>
     </section>
 
-    <div class="rental-body-new">
+    <div class="rental-body-new" id="rental-list">
         <div class="container">
             {{-- Attention Banner --}}
             <div class="attention-banner-new reveal">

@@ -5,6 +5,11 @@
 @section('content')
     <section class="hero">
         <div class="hero-box">
+            <div class="hero-bg-slideshow">
+                <div class="hero-slide active" style="background-image: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('{{ asset('images/hero-bg.jpg') }}');"></div>
+                <div class="hero-slide" style="background-image: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('{{ asset('images/trail-unit.jpg') }}');"></div>
+                <div class="hero-slide" style="background-image: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('{{ asset('images/jeep-unit.jpg') }}');"></div>
+            </div>
             <div class="hero-content-overlay">
                 <div class="hero-logo">
                     <img src="{{ asset('images/logo.png') }}" alt="Trans19 Adventure Logo">
@@ -25,7 +30,7 @@
                 <p class="welcome-desc">
                     Lorem ipsum dolor sit amet, consectetur adipiscing elit. Curabitur sit amet eros nec sapien malesuada fermentum. Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia curae; Morbi non lorem vitae turpis facilisis pulvinar. Donec vehicula, justo at efficitur fermentum, erat sapien gravida nisl, nec bibendum odio elit non urna. Integer ac turpis a erat hendrerit consequat. Vivamus vel urna at elit facilisis tincidunt.
                 </p>
-                <a href="/products" class="welcome-booking-btn">Booking Sekarang</a>
+                <a href="/products#product-list" class="welcome-booking-btn">Booking Sekarang</a>
             </div>
             <div class="welcome-image-box reveal reveal-delay-2">
                 <div class="image-placeholder-inner" style="background-image: url('{{ asset('images/about-image.png') }}'); background-size: cover; background-position: center;"></div>
@@ -172,7 +177,7 @@
             </div>
 
             <div class="rental-actions reveal reveal-delay-4" style="margin-top: 3rem; text-align: center;">
-                <a href="/unit-rental" class="btn-lihat-semua">
+                <a href="/unit-rental#rental-list" class="btn-lihat-semua">
                     Lihat Selengkapnya
                     <i data-lucide="arrow-right" style="width: 18px; margin-left: 8px;"></i>
                 </a>
@@ -206,6 +211,13 @@
                     @endforeach
                 </div>
             </div>
+
+            <div class="trip-actions reveal reveal-delay-4" style="margin-top: 3rem; text-align: center;">
+                <a href="/paket-trip#trip-list" class="btn-lihat-semua">
+                    Lihat Selengkapnya
+                    <i data-lucide="arrow-right" style="width: 18px; margin-left: 8px;"></i>
+                </a>
+            </div>
         </div>
     </main>
 @endsection
@@ -231,9 +243,8 @@
         .hero-box {
             width: 100%;
             height: calc(100vh - 80px); /* Subtracting navbar height if necessary, or just 100vh */
-            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('{{ asset('images/hero-bg.jpg') }}');
-            background-size: cover;
-            background-position: center;
+            position: relative;
+            overflow: hidden;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -242,7 +253,34 @@
             margin: 0 !important;
         }
 
+        .hero-bg-slideshow {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        .hero-slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            opacity: 0;
+            transition: opacity 1.5s ease-in-out;
+        }
+
+        .hero-slide.active {
+            opacity: 1;
+        }
+
         .hero-content-overlay {
+            position: relative;
+            z-index: 2;
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -505,7 +543,7 @@
 
         /* Main Content */
         main#homepage-main {
-            padding: 0 !important;
+            padding: 60px 0 0 0 !important;
             background-color: #141414 !important;
         }
 
@@ -901,7 +939,7 @@
         /* Highlight Section Redesign */
         .highlight-section {
             background-color: #0A0A0A;
-            padding: 80px 10%;
+            padding: 80px 10% 140px 10%;
             color: white;
         }
 
@@ -1128,8 +1166,21 @@
             }
         };
 
+        const initHeroSlideshow = () => {
+            const slides = document.querySelectorAll('.hero-slide');
+            if (slides.length === 0) return;
+            
+            let currentSlide = 0;
+            setInterval(() => {
+                slides[currentSlide].classList.remove('active');
+                currentSlide = (currentSlide + 1) % slides.length;
+                slides[currentSlide].classList.add('active');
+            }, 5000); // Change image every 5 seconds
+        };
+
         document.addEventListener('DOMContentLoaded', () => {
             lucide.createIcons();
+            initHeroSlideshow();
         });
     </script>
 @endsection

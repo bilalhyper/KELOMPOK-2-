@@ -9,8 +9,8 @@
         <a href="{{ request()->fullUrl() }}" class="breadcrumb-current">Semua Produk</a>
     </div>
 
-    <main>
-        <div class="product-grid-3" id="productGrid">
+    <main id="product-list">
+        <div class="product-grid-3">
             <!-- Products will be injected here -->
         </div>
     </main>
@@ -166,7 +166,7 @@
         const products = @json($products ?? []);
 
         function renderProducts(filter = "") {
-            const grid = document.getElementById('productGrid');
+            const grid = document.getElementById('product-list');
             if (!grid) return;
             
             const filteredProducts = products.filter(p => p.name.toLowerCase().includes(filter.toLowerCase()));

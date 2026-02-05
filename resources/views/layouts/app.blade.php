@@ -39,6 +39,11 @@
             scroll-behavior: smooth;
         }
 
+        /* Anchor scroll offset for navbar */
+        [id] {
+            scroll-margin-top: 100px;
+        }
+
         * {
             margin: 0;
             padding: 0;
@@ -780,8 +785,8 @@
 
         <div class="nav-center">
             <a href="/" class="nav-link {{ Request::is('/') ? 'active' : '' }}">Home</a>
-            <a href="/unit-rental" class="nav-link {{ Request::is('unit-rental') ? 'active' : '' }}">Unit Rental</a>
-            <a href="/paket-trip" class="nav-link {{ Request::is('paket-trip') ? 'active' : '' }}">Paket Trip</a>
+            <a href="/unit-rental#rental-list" class="nav-link {{ Request::is('unit-rental') ? 'active' : '' }}">Unit Rental</a>
+            <a href="/paket-trip#trip-list" class="nav-link {{ Request::is('paket-trip') ? 'active' : '' }}">Paket Trip</a>
             <a href="/videos" class="nav-link {{ Request::is('videos') ? 'active' : '' }}">Video</a>
 
         </div>
@@ -825,8 +830,8 @@
                     <i data-lucide="chevron-down"></i>
                 </div>
                 <ul class="submenu active" id="product-submenu">
-                    <li><a href="/unit-rental" class="submenu-link bold">Unit Rental</a></li>
-                    <li><a href="/paket-trip" class="submenu-link bold">Paket Trip</a></li>
+                    <li><a href="/unit-rental#rental-list" class="submenu-link bold">Unit Rental</a></li>
+                    <li><a href="/paket-trip#trip-list" class="submenu-link bold">Paket Trip</a></li>
                     <li><a href="/videos" class="submenu-link bold">Video Adventure</a></li>
                 </ul>
             </li>
