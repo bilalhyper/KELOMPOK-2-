@@ -132,17 +132,15 @@
     </section>
 
     <main id="homepage-main">
-        <!-- Trail Section -->
+        <!-- Rental unit Section -->
         <div class="section-container reveal" id="products-section">
-            <h2 class="section-title centered">Trail</h2>
-            <div class="product-container" id="trail-container">
-                <button class="nav-arrow left" onclick="sideScroll('trail-grid', 'left')"><i data-lucide="chevron-left"></i></button>
-                <button class="nav-arrow right" onclick="sideScroll('trail-grid', 'right')"><i data-lucide="chevron-right"></i></button>
-                <div class="product-grid" id="trail-grid">
-                    @foreach($trailUnits ?? [] as $unit)
+            <h2 class="section-title centered">Pilihan Rental Unit</h2>
+            <div class="product-container" id="rental-container">
+                <div class="product-grid" id="rental-grid">
+                    @foreach(($rentalUnits ?? collect())->take(4) as $unit)
                         <div class="product-new-card animate-fade" onclick="window.location='/product/{{ $unit->id }}'">
                             <div class="product-new-image">
-                                <img src="{{ $unit->image_path ? asset('storage/' . $unit->image_path) : asset('images/trail-unit.jpg') }}" alt="{{ $unit->name }}">
+                                <img src="{{ $unit->image_path ? asset('storage/' . $unit->image_path) : (strtolower($unit->category) == 'jeep' ? asset('images/jeep-unit.jpg') : asset('images/trail-unit.jpg')) }}" alt="{{ $unit->name }}">
                             </div>
                             <div class="product-new-content">
                                 <h3 class="product-new-title">{{ $unit->name }}</h3>
@@ -152,9 +150,15 @@
                                             <li><i data-lucide="check"></i><span>{{ $feature }}</span></li>
                                         @endforeach
                                     @else
-                                        <li><i data-lucide="check"></i><span>Kondisi Unit Sehat</span></li>
-                                        <li><i data-lucide="check"></i><span>Gear Lengkap (Helm/Glove)</span></li>
-                                        <li><i data-lucide="check"></i><span>Free BBM & Guide Jalur</span></li>
+                                        @if(strtolower($unit->category) == 'jeep')
+                                            <li><i data-lucide="check"></i><span>Kapasitas 6 Orang</span></li>
+                                            <li><i data-lucide="check"></i><span>Include Driver</span></li>
+                                            <li><i data-lucide="check"></i><span>Jemput Malkot</span></li>
+                                        @else
+                                            <li><i data-lucide="check"></i><span>Kondisi Unit Sehat</span></li>
+                                            <li><i data-lucide="check"></i><span>Gear Lengkap (Helm/Glove)</span></li>
+                                            <li><i data-lucide="check"></i><span>Free BBM & Guide Jalur</span></li>
+                                        @endif
                                     @endif
                                 </ul>
                                 <div class="product-new-footer">
@@ -166,41 +170,12 @@
                     @endforeach
                 </div>
             </div>
-        </div>
 
-        <!-- Jeep Section -->
-        <div class="section-container reveal" id="jeep-container">
-            <h2 class="section-title centered">Jeep</h2>
-            <div class="product-container" id="jeep-container">
-                <button class="nav-arrow left" onclick="sideScroll('jeep-grid', 'left')"><i data-lucide="chevron-left"></i></button>
-                <button class="nav-arrow right" onclick="sideScroll('jeep-grid', 'right')"><i data-lucide="chevron-right"></i></button>
-                <div class="product-grid" id="jeep-grid">
-                    @foreach($jeepUnits ?? [] as $unit)
-                        <div class="product-new-card animate-fade" onclick="window.location='/product/{{ $unit->id }}'">
-                            <div class="product-new-image">
-                                <img src="{{ $unit->image_path ? asset('storage/' . $unit->image_path) : asset('images/jeep-unit.jpg') }}" alt="{{ $unit->name }}">
-                            </div>
-                            <div class="product-new-content">
-                                <h3 class="product-new-title">{{ $unit->name }}</h3>
-                                <ul class="product-new-features">
-                                    @if($unit->features && is_array($unit->features))
-                                        @foreach($unit->features as $feature)
-                                            <li><i data-lucide="check"></i><span>{{ $feature }}</span></li>
-                                        @endforeach
-                                    @else
-                                        <li><i data-lucide="check"></i><span>Kapasitas 6 Orang</span></li>
-                                        <li><i data-lucide="check"></i><span>Include Driver</span></li>
-                                        <li><i data-lucide="check"></i><span>Jemput Malkot</span></li>
-                                    @endif
-                                </ul>
-                                <div class="product-new-footer">
-                                    <div class="product-new-price">Rp{{ number_format($unit->price, 0, ',', '.') }}</div>
-                                    <button class="product-new-btn">Pesan</button>
-                                </div>
-                            </div>
-                        </div>
-                    @endforeach
-                </div>
+            <div class="rental-actions reveal reveal-delay-4" style="margin-top: 3rem; text-align: center;">
+                <a href="/unit-rental" class="btn-lihat-semua">
+                    Lihat Selengkapnya
+                    <i data-lucide="arrow-right" style="width: 18px; margin-left: 8px;"></i>
+                </a>
             </div>
         </div>
 
@@ -586,6 +561,25 @@
 
         .product-grid::-webkit-scrollbar {
             display: none;
+        }
+
+        /* Specific Grid for Rental Units (2x2) */
+        #rental-grid {
+            display: grid !important;
+            grid-template-columns: repeat(2, 1fr) !important;
+            gap: 2rem !important;
+            max-width: 600px !important;
+            margin: 0 auto !important;
+            width: fit-content !important;
+            overflow: visible !important;
+            padding: 2rem 0 !important;
+        }
+
+        @media (max-width: 768px) {
+            #rental-grid {
+                grid-template-columns: 1fr !important;
+                gap: 1.5rem !important;
+            }
         }
 
         .product-card {

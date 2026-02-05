@@ -41,9 +41,8 @@ class ProductController extends Controller
     {
         $allHardcoded = $this->getProducts();
 
-        // Fetch DB units (case-insensitive)
-        $dbTrail = Unit::where('category', 'Trail')->orWhere('category', 'trail')->get();
-        $dbJeep = Unit::where('category', 'Jeep')->orWhere('category', 'jeep')->get();
+        // Fetch DB units (Trail and Jeep combined)
+        $rentalUnits = Unit::whereIn('category', ['Trail', 'trail', 'Jeep', 'jeep'])->get();
         
         // Fetch trips from database
         $dbTrips = Trip::where('status', 'Aktif')->get();
@@ -54,8 +53,7 @@ class ProductController extends Controller
         // Pass everything to the view
         return view('welcome', [
             'products' => $allHardcoded,
-            'trailUnits' => $dbTrail,
-            'jeepUnits' => $dbJeep,
+            'rentalUnits' => $rentalUnits,
             'tripPackages' => $dbTrips,
             'highlightVideos' => $highlightVideos
         ]);
