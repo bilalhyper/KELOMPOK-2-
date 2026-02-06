@@ -5,8 +5,8 @@
 @section('content')
 <div class="product-page-dark">
     <!-- Breadcrumb section -->
-    <nav class="breadcrumb-nav">
-        <a href="/" class="home-link">Home</a>
+    <div class="breadcrumbs">
+        <a href="/">Home</a>
         <i data-lucide="chevron-right"></i>
         <a href="{{ 
             $product['category'] === 'paket-trip' ? '/#paket-trip-section' : 
@@ -16,16 +16,16 @@
             @if($product['category'] === 'paket-trip')
                 Paket Trip
             @elseif($product['category'] === 'trail')
-                Trail
+                Rental Unit
             @elseif($product['category'] === 'jeep')
                 Jeep
             @else
-                Unit Rental
+                Rental Unit
             @endif
         </a>
         <i data-lucide="chevron-right"></i>
-        <a href="{{ request()->fullUrl() }}" class="current-page">{{ $product['name'] }}</a>
-    </nav>
+        <a href="{{ request()->fullUrl() }}" class="breadcrumb-current">{{ $product['name'] }}</a>
+    </div>
 
     <!-- Main Product Detail -->
     <main class="product-detail-layout">
@@ -181,42 +181,26 @@
         padding: 4rem 5% 4rem 5%;
     }
 
+
+
     /* Breadcrumb */
-    .breadcrumb-nav {
+    .breadcrumbs {
+        padding: 2rem 5% 1rem 3%;
+        background: #0A0A0A;
         display: flex;
-        gap: 1rem;
         align-items: center;
-        font-size: 1rem;
-        margin-bottom: 3rem;
-        padding: 1rem 0;
-        justify-content: flex-start;
+        gap: 10px;
+        font-size: 14px;
+        font-weight: 600;
         position: relative;
         z-index: 10;
         background: transparent !important;
-        box-shadow: none !important;
-        top: auto !important;
     }
 
-    .breadcrumb-nav a {
-        color: var(--accent-orange);
-        text-decoration: none;
-        font-weight: 500;
-    }
-
-    .breadcrumb-nav a.home-link {
-        color: white;
-    }
-
-    .breadcrumb-nav i {
-        width: 16px;
-        height: 16px;
-        color: #666;
-    }
-
-    .breadcrumb-nav .current-page {
-        color: var(--accent-orange);
-        font-weight: 500;
-    }
+    .breadcrumbs a { color: #888; text-decoration: none; transition: 0.3s; }
+    .breadcrumbs a:hover { color: var(--accent-orange); }
+    .breadcrumbs i { width: 14px; height: 14px; color: #828282; }
+    .breadcrumb-current { color: #F1780F !important; }
 
     /* Layout */
     .product-detail-layout {

@@ -4,52 +4,11 @@
 
 @section('content')
 <div class="profile-dashboard-new">
-    {{-- Hero Section --}}
-    <section class="profile-hero-section">
-        <div class="container-custom">
-            <div class="hero-flex">
-                <div class="avatar-wrapper">
-                    <div class="avatar-main-orange">
-                        @auth
-                            <span>{{ strtoupper(substr(Auth::user()->name, 0, 1)) }}{{ strtoupper(substr(explode(' ', Auth::user()->name)[1] ?? '', 0, 1)) }}</span>
-                        @else
-                            <span>JD</span>
-                        @endauth
-                    </div>
-                    <div class="avatar-camera">
-                        <i data-lucide="camera"></i>
-                    </div>
-                </div>
-                <div class="hero-text-box">
-                    <h1 class="user-display-name">{{ Auth::user()->name ?? 'John Doe' }}</h1>
-                    <p class="user-display-email">{{ Auth::user()->email ?? 'john.doe@email.com' }}</p>
-                    
-                    <div class="premium-badge-pill">
-                        <i data-lucide="star" class="star-icon-small"></i>
-                        <span>Member Premium</span>
-                    </div>
-
-                    <div class="hero-stats-row">
-                        <div class="hero-stat-item">
-                            <span class="stat-value-big">{{ $totalOrders }}</span>
-                            <span class="stat-label-small">Total Pesanan</span>
-                        </div>
-                        <div class="hero-stat-item">
-                            <span class="stat-value-big">{{ $completedOrders }}</span>
-                            <span class="stat-label-small">Selesai</span>
-                        </div>
-                        <div class="hero-stat-item">
-                            <div class="rating-flex-hero">
-                                <i data-lucide="star" class="star-yellow-fill"></i>
-                                <span class="stat-value-big">4.9</span>
-                            </div>
-                            <span class="stat-label-small">Rating</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+    <div class="breadcrumbs">
+        <a href="/">Home</a>
+        <i data-lucide="chevron-right"></i>
+        <a href="{{ request()->fullUrl() }}" class="breadcrumb-current">Edit Profil</a>
+    </div>
     {{-- Dashboard Body --}}
     <div class="container-custom dashboard-layout-grid">
         {{-- Sidebar Card --}}
@@ -216,141 +175,23 @@
         min-height: 100vh;
         color: #fff;
         font-family: 'Poppins', sans-serif;
-        padding-top: 0; /* Space to navbar removed */
         padding-bottom: 80px;
     }
 
-    /* Hero Section matching Profile */
-    .profile-hero-section {
-        background: linear-gradient(rgba(31, 22, 19, 0.85), rgba(31, 22, 19, 0.85)), url('{{ asset('images/hero-bg.jpg') }}');
-        background-size: cover;
-        background-position: center;
-        height: 60vh;
-        display: flex;
-        align-items: center;
-        margin-bottom: 40px;
-        border-bottom: 1px solid rgba(255,255,255,0.03);
-    }
-    
-    .profile-hero-section .container-custom {
-        margin-left: 0;
-        margin-right: auto;
-    }
-
-    .hero-flex {
-        display: flex;
-        align-items: center;
-        gap: 40px;
-    }
-
-    .avatar-wrapper {
-        position: relative;
-        flex-shrink: 0;
-    }
-
-    .avatar-main-orange {
-        width: 150px;
-        height: 150px;
-        background-color: #FF7E3D;
-        border-radius: 50%;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 3.5rem;
-        font-weight: 800;
-        color: #fff;
-        box-shadow: 0 0 30px rgba(255, 126, 61, 0.4);
-    }
-
-    .avatar-camera {
-        position: absolute;
-        bottom: 5px;
-        right: 5px;
-        background: #FF7E3D;
-        width: 38px;
-        height: 38px;
-        border-radius: 50%;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        border: 3px solid #111;
-        color: #fff;
-    }
-
-    .avatar-camera i {
-        width: 18px;
-        height: 18px;
-    }
-
-    .hero-text-box .user-display-name {
-        font-size: 25px;
-        font-weight: 800;
-        margin-bottom: 4px;
-        letter-spacing: -0.5px;
-    }
-
-    .hero-text-box .user-display-email {
-        color: #888;
-        font-size: 1.1rem;
-        margin-bottom: 20px;
-    }
-
-    .premium-badge-pill {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        border: 1.5px solid #10b981;
-        color: #10b981;
-        padding: 6px 18px;
-        border-radius: 50px;
-        font-size: 0.95rem;
-        font-weight: 700;
-        margin-bottom: 30px;
-    }
-
-    .premium-badge-pill i {
-        width: 16px;
-        height: 16px;
-        fill: #fbbf24;
-        color: #fbbf24;
-    }
-
-    .hero-stats-row {
-        display: flex;
-        gap: 40px;
-    }
-
-    .hero-stat-item {
-        display: flex;
-        flex-direction: column;
-    }
-
-    .stat-value-big {
-        font-size: 2rem;
-        font-weight: 800;
-        color: #FF7E3D;
-        line-height: 1;
-        margin-bottom: 5px;
-    }
-
-    .stat-label-small {
-        color: #888;
-        font-size: 0.9rem;
-        font-weight: 600;
-    }
-
-    .rating-flex-hero {
+    .breadcrumbs {
+        padding: 2rem 5% 1rem 3%;
+        background: #0A0A0A;
         display: flex;
         align-items: center;
         gap: 10px;
+        font-size: 14px;
+        font-weight: 600;
     }
 
-    .star-yellow-fill {
-        color: #fbbf24;
-        fill: #fbbf24;
-        width: 28px;
-        height: 28px;
-    }
+    .breadcrumbs a { color: #888; text-decoration: none; transition: 0.3s; }
+    .breadcrumbs a:hover { color: var(--booking-orange); }
+    .breadcrumbs i { width: 14px; height: 14px; color: #828282; }
+    .breadcrumb-current { color: #F1780F !important; }
 
     .container-custom {
         max-width: 1200px;

@@ -6,10 +6,10 @@
     <div class="breadcrumbs">
         <a href="/">Home</a>
         <i data-lucide="chevron-right"></i>
-        <a href="{{ request()->fullUrl() }}" class="breadcrumb-current">{{ ucwords($categoryName) }}</a>
+        <a href="{{ request()->fullUrl() }}" class="breadcrumb-current">{{ strtolower($categoryName) == 'trail' ? 'Rental Unit' : ucwords($categoryName) }}</a>
     </div>
 
-    <main>
+    <main style="background-color: #0A0A0A; min-height: 80vh;">
         <div class="product-grid-3" id="productGrid">
             <!-- Products will be injected here -->
         </div>
@@ -18,6 +18,24 @@
 
 @section('styles')
     <style>
+        .breadcrumbs {
+            padding: 2rem 5% 1rem 3%;
+            background: #0A0A0A;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .breadcrumbs a { color: #888; text-decoration: none; transition: 0.3s; }
+        .breadcrumbs a:hover { color: var(--booking-orange); }
+        .breadcrumbs i { width: 14px; height: 14px; color: #828282; }
+        .breadcrumb-current { color: #F1780F !important; }
+
+        body {
+            background-color: #0A0A0A !important;
+        }
         .product-grid-3 {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));

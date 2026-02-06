@@ -4,15 +4,11 @@
 
 @section('content')
     {{-- Hero Section --}}
-    <section class="rental-hero-new">
-        <div class="container text-center">
-            <h1 class="hero-title-new">Unit Rental</h1>
-            <p class="hero-subtitle-new">Petualangan Dimulai Dari Sini</p>
-            <div class="breadcrumb-new">
-                <a href="{{ url('/') }}">Home</a> » <a href="{{ request()->fullUrl() }}">Unit Rental</a>
-            </div>
-        </div>
-    </section>
+    <div class="breadcrumbs">
+        <a href="/">Home</a>
+        <i data-lucide="chevron-right"></i>
+        <a href="{{ request()->fullUrl() }}" class="breadcrumb-current">Rental Unit</a>
+    </div>
 
     <div class="rental-body-new" id="rental-list">
         <div class="container">
@@ -34,7 +30,7 @@
             {{-- Filter Bar --}}
             <div class="filter-bar-new reveal">
                 <button class="filter-btn-new active" data-filter="all">Semua Unit</button>
-                <button class="filter-btn-new" data-filter="trail">Trail</button>
+                <button class="filter-btn-new" data-filter="trail">Rental Unit</button>
                 <button class="filter-btn-new" data-filter="jeep">Jeep</button>
                 {{-- Paket Trip button removed as per initial request --}}
             </div>
@@ -45,7 +41,7 @@
                 @foreach($trailUnits ?? [] as $unit)
                 <div class="product-new-card reveal filter-item" data-category="trail" onclick="window.location='/product/{{ $unit->id }}'">
                     <div class="product-new-image">
-                        <div class="card-badge-top">Trail</div>
+                        <div class="card-badge-top">Rental Unit</div>
                         <img src="{{ $unit->image_path ? asset('storage/' . $unit->image_path) : asset('images/trail-unit.jpg') }}" alt="{{ $unit->name }}">
                     </div>
                     <div class="product-new-content">
@@ -108,41 +104,20 @@
             padding: 0;
         }
 
-        .rental-hero-new {
-            height: calc(100vh - 80px);
-            background: linear-gradient(rgba(10, 10, 10, 0.7), rgba(10, 10, 10, 0.7)), url('{{ asset('images/hero-bg.jpg') }}');
-            background-size: cover;
-            background-position: center;
+        .breadcrumbs {
+            padding: 2rem 5% 1rem 3%;
+            background: #0A0A0A;
             display: flex;
             align-items: center;
-            justify-content: center;
-            color: #fff;
-            border-bottom: 2px solid var(--booking-orange);
-            text-align: center;
-        }
-
-        .hero-title-new {
-            font-size: 25px !important;
-            font-weight: 400 !important;
-            margin-bottom: 10px;
-            letter-spacing: 2px;
-        }
-
-        .hero-subtitle-new {
-            color: var(--booking-orange);
+            gap: 10px;
             font-size: 14px;
-            margin-bottom: 15px;
-            font-weight: 400;
+            font-weight: 600;
         }
 
-        .breadcrumb-new {
-            font-size: 14px;
-        }
-
-        .breadcrumb-new a {
-            color: var(--booking-orange);
-            text-decoration: none;
-        }
+        .breadcrumbs a { color: #888; text-decoration: none; transition: 0.3s; }
+        .breadcrumbs a:hover { color: var(--booking-orange); }
+        .breadcrumbs i { width: 14px; height: 14px; color: #828282; }
+        .breadcrumb-current { color: #F1780F !important; }
 
         .rental-body-new {
             padding: 80px 10%;
@@ -385,7 +360,6 @@
         }
 
         @media (max-width: 1024px) {
-            .hero-title-new { font-size: 25px; }
             .rental-body-new { padding: 60px 5%; }
         }
 
@@ -399,6 +373,7 @@
 
     <script>
         document.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
             const products = @json($products ?? []);
             const observer = new IntersectionObserver((entries) => {
                 entries.forEach(entry => {

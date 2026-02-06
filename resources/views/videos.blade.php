@@ -3,19 +3,11 @@
 @section('title', 'Video Adventure - Trans19 Adventure')
 
 @section('content')
-    <section class="video-hero">
-        <div class="video-hero-bg">
-            <video autoplay muted loop playsinline poster="{{ asset('images/highlights/large.png') }}">
-                <source src="{{ asset('videos/hero-bg.mp4') }}" type="video/mp4">
-            </video>
-        </div>
-        <div class="hero-overlay">
-            <div class="container text-center">
-                <h1 class="cinema-title animate-up">Adventure <span class="text-orange">Cinema</span></h1>
-                <p class="cinema-subtitle animate-up delay-1">Rasakan adrenalin dari balik layar. Koleksi momen terbaik perjalanan para rider bersama Trans19.</p>
-            </div>
-        </div>
-    </section>
+    <div class="breadcrumbs">
+        <a href="/">Home</a>
+        <i data-lucide="chevron-right"></i>
+        <a href="{{ request()->fullUrl() }}" class="breadcrumb-current">Video Adventure</a>
+    </div>
 
     <main class="video-main">
         <div class="section-container">
@@ -87,50 +79,24 @@
             --border: rgba(255, 255, 255, 0.08);
         }
 
-        .video-hero {
-            position: relative;
-            height: 80vh;
-            overflow: hidden;
+        .breadcrumbs {
+            padding: 2rem 5% 1rem 3%;
+            background: #0A0A0A;
             display: flex;
             align-items: center;
-            justify-content: center;
+            gap: 10px;
+            font-size: 14px;
+            font-weight: 600;
         }
 
-        .video-hero-bg {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: -1;
-        }
-
-        .video-hero-bg video {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            filter: brightness(0.4);
-        }
-
-        .cinema-title {
-            font-size: 25px !important;
-            font-weight: 400 !important;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            line-height: 1;
-            margin-bottom: 2rem;
-        }
-
-        .cinema-subtitle {
-            font-size: 25px;
-            color: #ccc;
-            max-width: 600px;
-            margin: 0 auto;
-        }
+        .breadcrumbs a { color: #888; text-decoration: none; transition: 0.3s; }
+        .breadcrumbs a:hover { color: var(--booking-orange); }
+        .breadcrumbs i { width: 14px; height: 14px; color: #828282; }
+        .breadcrumb-current { color: #F1780F !important; }
 
         .video-main {
             background-color: var(--dark);
-            padding: 8rem 0;
+            padding: 40px 0;
             color: white;
         }
 

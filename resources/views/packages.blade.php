@@ -4,14 +4,11 @@
 
 @section('content')
     {{-- Hero Section matching the image --}}
-    <section class="trip-hero-new">
-        <div class="container text-center">
-            <h1 class="hero-title-new">Trip Wisata</h1>
-            <div class="breadcrumb-new">
-                <a href="{{ url('/') }}">Home</a> » <a href="{{ request()->fullUrl() }}">Trip Wisata</a>
-            </div>
-        </div>
-    </section>
+    <div class="breadcrumbs">
+        <a href="/">Home</a>
+        <i data-lucide="chevron-right"></i>
+        <a href="{{ request()->fullUrl() }}" class="breadcrumb-current">Trip Wisata</a>
+    </div>
 
     <main class="trip-body-new" id="trip-list">
         <div class="container">
@@ -60,44 +57,26 @@
 @section('styles')
     <style>
         body {
-            background-color: #f8f9fa !important;
+            background-color: #0A0A0A !important;
             margin: 0;
             padding: 0;
-            color: #333;
+            color: #fff;
         }
 
-        /* Hero Section */
-        .trip-hero-new {
-            height: calc(100vh - 80px);
-            background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url('{{ asset('images/hero-bg.jpg') }}');
-            background-size: cover;
-            background-position: center;
+        .breadcrumbs {
+            padding: 2rem 5% 1rem 3%;
+            background: #0A0A0A;
             display: flex;
             align-items: center;
-            justify-content: center;
-            color: #fff;
-            text-align: center;
-        }
-
-        .hero-title-new {
-        font-size: 25px !important;
-        font-weight: 400 !important;
-        margin-bottom: 10px;
-    }
-
-        .breadcrumb-new {
+            gap: 10px;
             font-size: 14px;
-            opacity: 0.9;
-        }
-
-        .breadcrumb-new a {
-            color: #fff;
-            text-decoration: none;
-        }
-
-        .breadcrumb-new span {
             font-weight: 600;
         }
+
+        .breadcrumbs a { color: #888; text-decoration: none; transition: 0.3s; }
+        .breadcrumbs a:hover { color: var(--booking-orange); }
+        .breadcrumbs i { width: 14px; height: 14px; color: #828282; }
+        .breadcrumb-current { color: #F1780F !important; }
 
         /* Body & Grid */
         .trip-body-new {
@@ -245,6 +224,7 @@
 @section('scripts')
     <script>
         document.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
             const observer = new IntersectionObserver((entries) => {
                 entries.forEach(entry => {
                     if (entry.isIntersecting) entry.target.classList.add('active');

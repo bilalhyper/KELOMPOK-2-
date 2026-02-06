@@ -6,29 +6,29 @@
 <main class="booking-page">
     <div class="container">
         {{-- Breadcrumbs - Moved outside main layout for left alignment and 'unboxed' look --}}
-        <nav class="booking-breadcrumbs-new">
-            <a href="/">Home</a>
-            <i data-lucide="chevron-right"></i>
-            <a href="{{ 
-                $product['category'] === 'paket-trip' ? '/#paket-trip-section' : 
-                ($product['category'] === 'trail' ? '/#products-section' : 
-                ($product['category'] === 'jeep' ? '/#jeep-container' : '/#products-section'))
-            }}" class="breadcrumb-item-orange">
-                @if($product['category'] === 'paket-trip')
-                    Paket Trip
-                @elseif($product['category'] === 'trail')
-                    Trail
-                @elseif($product['category'] === 'jeep')
-                    Jeep
-                @else
-                    Unit Rental
-                @endif
-            </a>
-            <i data-lucide="chevron-right"></i>
-            <a href="/product/{{ $product['id'] }}{{ $product['category'] === 'paket-trip' ? '?type=trip' : '' }}" class="breadcrumb-item-orange">{{ $product['name'] ?? 'CRF 150L' }}</a>
-            <i data-lucide="chevron-right"></i>
-            <a href="{{ request()->fullUrl() }}" class="breadcrumb-item-orange">Pemesanan</a>
-        </nav>
+    <div class="breadcrumbs">
+        <a href="/">Home</a>
+        <i data-lucide="chevron-right"></i>
+        <a href="{{ 
+            $product['category'] === 'paket-trip' ? '/#paket-trip-section' : 
+            ($product['category'] === 'trail' ? '/#products-section' : 
+            ($product['category'] === 'jeep' ? '/#jeep-container' : '/#products-section'))
+        }}">
+            @if($product['category'] === 'paket-trip')
+                Paket Trip
+            @elseif($product['category'] === 'trail')
+                Rental Unit
+            @elseif($product['category'] === 'jeep')
+                Jeep
+            @else
+                Rental Unit
+            @endif
+        </a>
+        <i data-lucide="chevron-right"></i>
+        <a href="/product/{{ $product['id'] }}{{ $product['category'] === 'paket-trip' ? '?type=trip' : '' }}">{{ $product['name'] ?? 'CRF 150L' }}</a>
+        <i data-lucide="chevron-right"></i>
+        <a href="{{ request()->fullUrl() }}" class="breadcrumb-current">Pemesanan</a>
+    </div>
 
         {{-- Page Header --}}
         <header class="booking-header">
@@ -289,51 +289,20 @@
     }
 
     /* Breadcrumbs - Left Aligned and Unboxed */
-    .booking-breadcrumbs-new {
-        padding: 40px 0 20px 0;
-        margin-bottom: 20px;
+    .breadcrumbs {
+        padding: 2rem 5% 1rem 3%;
+        background: #0A0A0A;
         display: flex;
         align-items: center;
-        gap: 12px;
-        font-size: 1rem;
-        text-align: left;
-        background: transparent !important;
-        position: relative !important;
-        top: auto !important;
-        z-index: 10 !important;
-        box-shadow: none !important;
-        width: 100%;
-        justify-content: flex-start !important;
+        gap: 10px;
+        font-size: 14px;
+        font-weight: 600;
     }
 
-    .booking-breadcrumbs-new a {
-        color: #fff;
-        text-decoration: none;
-        font-weight: 700;
-        transition: 0.3s;
-    }
-
-    .booking-breadcrumbs-new i {
-        width: 14px;
-        height: 14px;
-        color: #fff;
-        stroke-width: 3px;
-        opacity: 0.8;
-    }
-
-    .booking-breadcrumbs-new .breadcrumb-item-orange {
-        color: #FF7E3D;
-        font-weight: 700;
-    }
-
-    .booking-breadcrumbs-new span {
-        color: #FF7E3D;
-        font-weight: 700;
-    }
-
-    .booking-breadcrumbs-new a:hover {
-        color: #FF7E3D;
-    }
+    .breadcrumbs a { color: #888; text-decoration: none; transition: 0.3s; }
+    .breadcrumbs a:hover { color: #FF7E3D; }
+    .breadcrumbs i { width: 14px; height: 14px; color: #828282; }
+    .breadcrumb-current { color: #F1780F !important; }
 
     /* Header */
     .booking-header {

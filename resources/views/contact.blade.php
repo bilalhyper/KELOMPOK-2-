@@ -4,14 +4,14 @@
 
 @section('content')
     <div class="breadcrumbs">
-        <a href="/">HOME</a>
+        <a href="/">Home</a>
         <i data-lucide="chevron-right"></i>
-        <a href="{{ request()->fullUrl() }}" class="breadcrumb-current">CONTACT</a>
+        <a href="{{ request()->fullUrl() }}" class="breadcrumb-current">Hubungi Kami</a>
     </div>
 
     <main class="contact-page">
         <div class="contact-container">
-            <h1 class="page-title">CONTACT</h1>
+            <h1 class="page-title">Pesan Kami</h1>
 
             <form class="contact-form">
                 <div class="form-group">
@@ -43,7 +43,7 @@
 @section('styles')
     <style>
         .contact-page {
-            background-color: #ffffff;
+            background-color: #0A0A0A;
             padding: 2rem 0 5rem 0;
             display: flex;
             justify-content: center;
@@ -59,7 +59,7 @@
             text-align: center;
             font-size: 2.5rem;
             font-weight: 800;
-            color: #000;
+            color: #fff;
             margin-bottom: 2.5rem;
             letter-spacing: 1px;
         }
@@ -79,24 +79,25 @@
         .form-group label {
             font-size: 1.1rem;
             font-weight: 700;
-            color: #0A424D;
+            color: #FF7E3D;
             letter-spacing: 0.5px;
         }
 
         .form-control {
             width: 100%;
             padding: 0.8rem 1.5rem;
-            border: 2px solid #0A424D;
+            border: 2px solid #333;
             border-radius: 20px;
             font-size: 0.95rem;
             outline: none;
             transition: all 0.3s ease;
-            background: transparent;
+            background: #181818;
+            color: #fff;
         }
 
         .form-control:focus {
-            box-shadow: 0 0 12px rgba(10, 66, 77, 0.08);
-            border-color: #ff9800;
+            box-shadow: 0 0 12px rgba(255, 126, 61, 0.2);
+            border-color: #FF7E3D;
         }
 
         textarea.form-control {
@@ -104,9 +105,24 @@
             resize: none;
         }
 
+        .breadcrumbs {
+            padding: 2rem 5% 1rem 3%;
+            background: #0A0A0A;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .breadcrumbs a { color: #888; text-decoration: none; transition: 0.3s; }
+        .breadcrumbs a:hover { color: var(--booking-orange); }
+        .breadcrumbs i { width: 14px; height: 14px; color: #828282; }
+        .breadcrumb-current { color: #F1780F !important; }
+
         .subscribe-btn {
-            background-color: #0A424D;
-            color: #ff9d00;
+            background-color: #FF7E3D;
+            color: #fff;
             border: none;
             padding: 1rem;
             border-radius: 12px;

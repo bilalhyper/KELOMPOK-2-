@@ -4,52 +4,11 @@
 
 @section('content')
 <div class="profile-dashboard-new">
-    {{-- Hero Section --}}
-    <section class="profile-hero-section">
-        <div class="container-custom">
-            <div class="hero-flex">
-                <div class="avatar-wrapper">
-                    <div class="avatar-main-orange">
-                        @auth
-                            <span>{{ strtoupper(substr(Auth::user()->name, 0, 1)) }}{{ strtoupper(substr(explode(' ', Auth::user()->name)[1] ?? '', 0, 1)) }}</span>
-                        @else
-                            <span>JD</span>
-                        @endauth
-                    </div>
-                    <div class="avatar-camera">
-                        <i data-lucide="camera"></i>
-                    </div>
-                </div>
-                <div class="hero-text-box">
-                    <h1 class="user-display-name">{{ Auth::user()->name ?? 'John Doe' }}</h1>
-                    <p class="user-display-email">{{ Auth::user()->email ?? 'john.doe@email.com' }}</p>
-                    
-                    <div class="premium-badge-pill">
-                        <i data-lucide="star" class="star-icon-small"></i>
-                        <span>Member Premium</span>
-                    </div>
-
-                    <div class="hero-stats-row">
-                        <div class="hero-stat-item">
-                            <span class="stat-value-big">{{ $totalOrders }}</span>
-                            <span class="stat-label-small">Total Pesanan</span>
-                        </div>
-                        <div class="hero-stat-item">
-                            <span class="stat-value-big">{{ $completedOrders }}</span>
-                            <span class="stat-label-small">Selesai</span>
-                        </div>
-                        <div class="hero-stat-item">
-                            <div class="rating-flex-hero">
-                                <i data-lucide="star" class="star-yellow-fill"></i>
-                                <span class="stat-value-big">4.9</span>
-                            </div>
-                            <span class="stat-label-small">Rating</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+    <div class="breadcrumbs">
+        <a href="/">Home</a>
+        <i data-lucide="chevron-right"></i>
+        <a href="{{ request()->fullUrl() }}" class="breadcrumb-current">Profil Saya</a>
+    </div>
 
     {{-- Dashboard Body --}}
     <div class="container-custom dashboard-layout-grid">
@@ -173,30 +132,28 @@
         min-height: 100vh;
         color: #fff;
         font-family: 'Poppins', sans-serif;
-        padding-top: 0; /* Space to navbar removed */
         padding-bottom: 80px;
     }
 
-    .dashboard-layout-grid {
-        background-color: #0A0A0A;
+    .breadcrumbs {
+        padding: 2rem 5% 1rem 3%;
+        background: #0A0A0A;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 14px;
+        font-weight: 600;
     }
+
+    .breadcrumbs a { color: #888; text-decoration: none; transition: 0.3s; }
+    .breadcrumbs a:hover { color: var(--booking-orange); }
+    .breadcrumbs i { width: 14px; height: 14px; color: #828282; }
+    .breadcrumb-current { color: #F1780F !important; }
 
     .container-custom {
         max-width: 1200px;
         margin: 0 auto;
         padding: 0 4%;
-    }
-
-    /* Hero Section matching Image 1 */
-    .profile-hero-section {
-        background: linear-gradient(rgba(31, 22, 19, 0.85), rgba(31, 22, 19, 0.85)), url('{{ asset('images/hero-bg.jpg') }}');
-        background-size: cover;
-        background-position: center;
-        height: 60vh;
-        display: flex;
-        align-items: center;
-        margin-bottom: 40px;
-        border-bottom: 1px solid rgba(255,255,255,0.03);
     }
     
     .profile-hero-section .container-custom {

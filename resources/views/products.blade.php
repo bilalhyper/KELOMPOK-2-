@@ -25,7 +25,7 @@
         }
 
         .breadcrumbs {
-            padding: 2rem 10% 1rem 10%;
+            padding: 2rem 5% 1rem 3%;
             background: #0A0A0A;
             display: flex;
             align-items: center;
@@ -36,8 +36,8 @@
 
         .breadcrumbs a { color: #888; text-decoration: none; transition: 0.3s; }
         .breadcrumbs a:hover { color: var(--booking-orange); }
-        .breadcrumbs i { width: 14px; height: 14px; color: #444; }
-        .breadcrumb-current { color: white !important; }
+        .breadcrumbs i { width: 14px; height: 14px; color: #828282; }
+        .breadcrumb-current { color: #F1780F !important; }
 
         .product-grid-3 {
             display: grid;
