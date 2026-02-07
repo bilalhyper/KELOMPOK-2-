@@ -510,12 +510,40 @@
     @media (max-width: 1024px) {
         .dashboard-layout-grid {
             grid-template-columns: 1fr;
+            gap: 20px;
+        }
+        .sidebar-dashboard-card {
+            position: static;
         }
     }
 
     @media (max-width: 768px) {
         .form-row-grid {
             grid-template-columns: 1fr;
+            gap: 15px;
+        }
+        .premium-form-card {
+            padding: 25px;
+        }
+        .doc-item-box {
+            flex-direction: column;
+            text-align: center;
+            align-items: center;
+            gap: 15px;
+        }
+        .btn-upload-doc {
+            width: 100%;
+            justify-content: center;
+        }
+        .card-header-form h3 {
+            font-size: 1.2rem;
+        }
+        .doc-title-main {
+            font-size: 1.2rem;
+        }
+        .btn-submit-orange {
+            width: 100%;
+            justify-content: center;
         }
     }
 </style>

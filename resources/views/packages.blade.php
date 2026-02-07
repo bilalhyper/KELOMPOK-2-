@@ -36,18 +36,19 @@
     </main>
 
     {{-- Support Banner matching image --}}
-    <section class="support-banner-new reveal">
+    {{-- Support Banner Card --}}
+    <section class="support-section-wrapper reveal">
         <div class="container">
-            <div class="support-content-new">
-                <div class="support-text-new">
-                    <h2 class="support-heading-new">Perlu Bantuan?</h2>
-                    <p class="support-detail-new">
-                        Telephone : <strong>085104711117</strong> &nbsp;&nbsp;&nbsp; 
-                        Whatsapp : <strong>085733311117</strong>
-                    </p>
+            <div class="support-card-orange">
+                <div class="support-content-left">
+                    <h2 class="support-title-large">PERLU BANTUAN?</h2>
+                    <div class="support-contacts-row">
+                        <span>Telephone : <strong>085104711117</strong></span>
+                        <span>Whatsapp : <strong>085733311117</strong></span>
+                    </div>
                 </div>
-                <div class="support-avatar-new">
-                    <img src="https://cdni.iconscout.com/illustration/premium/thumb/customer-support-illustration-download-in-svg-png-gif-file-formats--call-center-service-concept-pack-business-illustrations-4849045.png" alt="Support Person">
+                <div class="support-icon-right">
+                    <i data-lucide="headphones" class="headphones-icon-large"></i>
                 </div>
             </div>
         </div>
@@ -93,51 +94,87 @@
 
         .trip-grid-new {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            grid-template-columns: repeat(3, 1fr);
             justify-content: center;
-            gap: 30px;
+            gap: 2rem; /* Adjusted gap */
             margin-bottom: 40px;
         }
 
         .trip-card-new {
-            background: transparent;
-            width: 260px;
-            min-width: 260px;
-            transition: transform 0.3s;
+            background: #111; /* Dark background matching image */
+            border-radius: 24px;
+            overflow: hidden;
+            position: relative;
+            height: 280px; /* Fixed height for consistent look */
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            /* Subtle diagonal stripe pattern simulation if needed, or just dark */
+            background-image: linear-gradient(135deg, rgba(255, 255, 255, 0.03) 25%, transparent 25%, transparent 50%, rgba(255, 255, 255, 0.03) 50%, rgba(255, 255, 255, 0.03) 75%, transparent 75%, transparent);
+            background-size: 20px 20px;
+        }
+
+        .trip-card-new:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+            border-color: rgba(255, 255, 255, 0.1);
         }
 
         .trip-link-new {
             text-decoration: none;
-            display: block;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            position: relative;
+            padding: 30px;
         }
 
         .trip-img-wrapper-new {
+            position: absolute;
+            top: 0;
+            left: 0;
             width: 100%;
-            height: 140px;
-            border-radius: 16px;
+            height: 100%;
+            z-index: 0;
+            border-radius: 0;
             overflow: hidden;
-            margin-bottom: 15px;
-            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            margin-bottom: 0;
+        }
+
+        .trip-img-wrapper-new::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0.8) 100%);
+            z-index: 1;
         }
 
         .trip-img-wrapper-new img {
             width: 100%;
             height: 100%;
             object-fit: cover;
-            transition: transform 0.5s;
+            transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            filter: brightness(0.9);
         }
 
         .trip-card-new:hover .trip-img-wrapper-new img {
-            transform: scale(1.05);
+            transform: scale(1.1);
+            filter: brightness(1);
         }
 
         .trip-name-new {
-            font-size: 20px !important;
+            font-size: 1.6rem !important;
             color: #fff;
-            font-weight: 700;
-            line-height: 1.2;
-            padding: 0 5px;
-            letter-spacing: -0.5px;
+            font-weight: 800; /* Extra bold */
+            text-transform: uppercase;
+            line-height: 1.1;
+            margin-top: auto; /* Push to bottom */
+            letter-spacing: 0.5px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.8);
+            position: relative;
+            z-index: 2;
         }
 
         /* Pagination */
@@ -161,62 +198,105 @@
             font-weight: 700;
         }
 
-        /* Support Banner */
-        .support-banner-new {
-            background-color: #feca57; /* Yellow from image */
-            padding: 0;
-            overflow: hidden;
+        /* Support Banner Redesign */
+        .support-section-wrapper {
+            padding: 80px 5%;
+            background: transparent;
         }
 
-        .support-content-new {
+        .support-card-orange {
+            background: #FF9F1C; /* Rich Orange */
+            border-radius: 20px;
+            padding: 50px 60px;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            min-height: 180px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(255, 159, 28, 0.2);
         }
 
-        .support-heading-new {
-            font-size: 25px;
-            font-weight: 800;
-            color: #2c3e50;
-            margin-bottom: 5px;
+        /* Subtle background decoration */
+        .support-card-orange::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 400px;
+            height: 400px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            pointer-events: none;
         }
 
-        .support-detail-new {
+        .support-content-left {
+            z-index: 2;
+        }
+
+        .support-title-large {
+            font-size: 3rem;
+            font-weight: 900;
+            color: #000;
+            margin: 0 0 20px 0;
+            text-transform: uppercase;
+            letter-spacing: -1px;
+            line-height: 1;
+        }
+
+        .support-contacts-row {
+            display: flex;
+            gap: 40px;
             font-size: 1.1rem;
-            color: #2c3e50;
+            color: #000;
+            font-weight: 500;
         }
 
-        .support-avatar-new {
-            width: 220px;
-            margin-bottom: -20px;
+        .support-contacts-row strong {
+            font-weight: 800;
         }
 
-        .support-avatar-new img {
-            width: 100%;
-            display: block;
+        .support-icon-right {
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
 
-        /* Animations */
-        .reveal {
-            opacity: 0;
-            transform: translateY(20px);
-            transition: all 0.6s ease-out;
-        }
-
-        .reveal.active {
-            opacity: 1;
-            transform: translateY(0);
+        .headphones-icon-large {
+            width: 120px;
+            height: 120px;
+            color: rgba(255,255,255,0.8);
+            fill: rgba(255,255,255,0.8);
+            filter: drop-shadow(0 10px 20px rgba(0,0,0,0.1));
         }
 
         @media (max-width: 992px) {
             .trip-grid-new { grid-template-columns: repeat(2, 1fr); }
+            .support-section-wrapper { padding: 40px 5%; }
+            .support-title-large { font-size: 2.5rem; }
+            .headphones-icon-large { width: 100px; height: 100px; }
         }
 
         @media (max-width: 768px) {
             .trip-grid-new { grid-template-columns: 1fr; }
-            .support-avatar-new { display: none; }
-            .support-content-new { text-align: center; justify-content: center; padding: 40px 0; }
+            
+            .support-card-orange {
+                flex-direction: column;
+                padding: 40px 30px;
+                text-align: center;
+                gap: 30px;
+            }
+            .support-contacts-row {
+                flex-direction: column;
+                gap: 10px;
+            }
+            .headphones-icon-large {
+                width: 80px;
+                height: 80px;
+            }
+            .support-title-large {
+                font-size: 2rem;
+            }
         }
     </style>
 @endsection

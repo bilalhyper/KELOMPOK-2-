@@ -41,7 +41,7 @@
                 @foreach($trailUnits ?? [] as $unit)
                 <div class="product-new-card reveal filter-item" data-category="trail" onclick="window.location='/product/{{ $unit->id }}'">
                     <div class="product-new-image">
-                        <div class="card-badge-top">Rental Unit</div>
+                        <div class="card-badge-top badge-orange">Rental Unit</div>
                         <img src="{{ $unit->image_path ? asset('storage/' . $unit->image_path) : asset('images/trail-unit.jpg') }}" alt="{{ $unit->name }}">
                     </div>
                     <div class="product-new-content">
@@ -59,7 +59,7 @@
                 @foreach($jeepUnits ?? [] as $unit)
                 <div class="product-new-card reveal filter-item" data-category="jeep" onclick="window.location='/product/{{ $unit->id }}'">
                     <div class="product-new-image">
-                        <div class="card-badge-top">Jeep</div>
+                        <div class="card-badge-top badge-blue">Jeep</div>
                         <img src="{{ $unit->image_path ? asset('storage/' . $unit->image_path) : asset('images/jeep-unit.jpg') }}" alt="{{ $unit->name }}">
                     </div>
                     <div class="product-new-content">
@@ -77,18 +77,19 @@
     </div>
 
     {{-- Support Banner --}}
-    <section class="support-banner-new reveal">
+    {{-- Support Banner Card --}}
+    <section class="support-section-wrapper reveal">
         <div class="container">
-            <div class="support-flex-new">
-                <div class="support-info-new">
-                    <h2 class="support-title-new">Perlu Bantuan?</h2>
-                    <p class="support-contacts-new">
-                        Telephone : <strong>085104711117</strong> &nbsp;&nbsp;&nbsp; 
-                        Whatsapp : <strong>085733311117</strong>
-                    </p>
+            <div class="support-card-orange">
+                <div class="support-content-left">
+                    <h2 class="support-title-large">PERLU BANTUAN?</h2>
+                    <div class="support-contacts-row">
+                        <span>Telephone : <strong>085104711117</strong></span>
+                        <span>Whatsapp : <strong>085733311117</strong></span>
+                    </div>
                 </div>
-                <div class="support-img-new">
-                    <img src="https://cdni.iconscout.com/illustration/premium/thumb/customer-support-illustration-download-in-svg-png-gif-file-formats--call-center-service-concept-pack-business-illustrations-4849045.png" alt="Support">
+                <div class="support-icon-right">
+                    <i data-lucide="headphones" class="headphones-icon-large"></i>
                 </div>
             </div>
         </div>
@@ -198,85 +199,103 @@
         /* Unit Grid */
         .unit-grid-new {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            grid-template-columns: repeat(3, 1fr);
             justify-content: center;
-            gap: 2.5rem;
+            gap: 2rem;
         }
 
-        /* Same Card Style as Welcome */
+        /* Card Style - Matches Image */
         .product-new-card {
-            background: #1e1e1e;
-            width: 260px;
-            min-width: 260px;
-            border-radius: 16px;
+            background: #111; /* Dark background */
+            border-radius: 24px;
             overflow: hidden;
             cursor: pointer;
             transition: var(--transition);
             display: flex;
             flex-direction: column;
             border: 1px solid rgba(255, 255, 255, 0.05);
+            position: relative;
         }
 
         .product-new-card:hover {
             transform: translateY(-8px);
-            background: #252525;
+            background: #161616;
             box-shadow: 0 20px 40px rgba(0,0,0,0.6);
             border-color: rgba(255, 255, 255, 0.1);
         }
 
         .product-new-image {
             width: 100%;
-            height: 140px;
+            height: 220px; /* Taller image area */
             overflow: hidden;
             position: relative;
+            background: radial-gradient(circle at center, rgba(255,255,255,0.05) 0%, transparent 70%); /* Subtle spotlight effect */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
         }
 
         .product-new-image img {
             width: 100%;
             height: 100%;
-            object-fit: cover;
+            object-fit: contain; /* Contain image to show full vehicle like pixel art in reference */
             transition: transform 0.5s ease;
+            filter: drop-shadow(0 10px 20px rgba(0,0,0,0.5));
         }
 
         .product-new-card:hover .product-new-image img {
-            transform: scale(1.05);
+            transform: scale(1.1);
         }
 
         .card-badge-top {
             position: absolute;
-            top: 15px;
-            left: 15px;
+            top: 20px;
+            left: 20px;
             z-index: 2;
-            background: var(--booking-orange);
-            color: white;
-            padding: 4px 12px;
-            border-radius: 8px;
+            padding: 8px 20px;
+            border-radius: 50px;
             font-size: 14px;
-            font-weight: 400;
+            font-weight: 700;
             text-transform: none;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+
+        .badge-orange {
+            background: var(--booking-orange);
+            color: white; /* Or black if prefer high contrast */
+        }
+
+        .badge-blue {
+            background: #2563eb; /* Blue for Jeep */
+            color: white;
+            box-shadow: 0 4px 15px rgba(37, 99, 235, 0.3);
         }
 
         .product-new-content {
-            padding: 1.5rem;
+            padding: 2rem;
             display: flex;
             flex-direction: column;
-            gap: 0.2rem;
+            gap: 0.5rem;
             flex: 1;
+            background: linear-gradient(to top, rgba(0,0,0,0.2), transparent);
         }
 
         .product-new-title {
             color: white;
-            font-size: 20px !important;
-            font-weight: 700;
+            font-size: 1.5rem !important; /* Larger title */
+            font-weight: 800; /* Extra bold */
             margin: 0;
-            letter-spacing: -0.5px;
+            text-transform: uppercase; /* Uppercase title */
+            letter-spacing: 0.5px;
+            line-height: 1.2;
         }
 
         .product-new-subtitle {
-            color: rgba(255, 255, 255, 0.8);
-            font-size: 14px;
-            font-weight: 400;
-            margin-bottom: 10px;
+            color: rgba(255, 255, 255, 0.5); /* Muted grey */
+            font-size: 0.95rem;
+            font-weight: 500;
+            margin-bottom: 25px; /* Spacing before footer */
         }
 
         .product-new-footer {
@@ -284,67 +303,107 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding-top: 1.2rem;
-            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
         }
 
         .product-new-price {
-            color: white;
-            font-size: 14px;
-            font-weight: 400;
+            color: var(--booking-orange); /* Orange price */
+            font-size: 1.4rem;
+            font-weight: 800; /* Bold price */
+            text-transform: uppercase;
         }
 
         .product-new-btn {
             background: var(--booking-orange);
-            color: white;
+            color: #000; /* Black text on orange button usually looks premium/actionable */
             border: none;
-            padding: 0.6rem 1.5rem;
-            border-radius: 12px;
-            font-weight: 400;
+            padding: 0.8rem 2rem;
+            border-radius: 50px; /* Pill button */
+            font-weight: 700;
             font-size: 14px;
             cursor: pointer;
             transition: var(--transition);
+            box-shadow: 0 4px 15px rgba(255, 126, 26, 0.4);
         }
 
         .product-new-btn:hover {
             filter: brightness(1.1);
-            transform: scale(1.05);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(255, 126, 26, 0.5);
+            color: #000;
         }
 
-        /* Support Banner */
-        .support-banner-new {
-            background: #FFB302;
-            padding: 50px 10%;
-            margin-top: 80px;
+        /* Support Banner Redesign */
+        .support-section-wrapper {
+            padding: 80px 5%;
+            background: transparent;
         }
 
-        .support-flex-new {
+        .support-card-orange {
+            background: #FF9F1C; /* Rich Orange */
+            border-radius: 20px;
+            padding: 50px 60px;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            max-width: 1400px;
-            margin: 0 auto;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(255, 159, 28, 0.2);
         }
 
-        .support-title-new {
-            font-size: 25px;
-            font-weight: 700;
-            color: #1a1a1a;
-            margin-bottom: 10px;
+        /* Subtle background decoration */
+        .support-card-orange::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 400px;
+            height: 400px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            pointer-events: none;
         }
 
-        .support-contacts-new {
-            font-size: 14px;
-            color: #1a1a1a;
-            font-weight: 400;
+        .support-content-left {
+            z-index: 2;
         }
 
-        .support-img-new {
-            width: 250px;
+        .support-title-large {
+            font-size: 3rem;
+            font-weight: 900;
+            color: #000;
+            margin: 0 0 20px 0;
+            text-transform: uppercase;
+            letter-spacing: -1px;
+            line-height: 1;
         }
 
-        .support-img-new img {
-            width: 100%;
+        .support-contacts-row {
+            display: flex;
+            gap: 40px;
+            font-size: 1.1rem;
+            color: #000;
+            font-weight: 500;
+        }
+
+        .support-contacts-row strong {
+            font-weight: 800;
+        }
+
+        .support-icon-right {
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .headphones-icon-large {
+            width: 120px;
+            height: 120px;
+            color: rgba(255,255,255,0.8);
+            fill: rgba(255,255,255,0.8);
+            filter: drop-shadow(0 10px 20px rgba(0,0,0,0.1));
         }
 
         /* Reveal */
@@ -361,13 +420,35 @@
 
         @media (max-width: 1024px) {
             .rental-body-new { padding: 60px 5%; }
+            .support-section-wrapper { padding: 40px 5%; }
+            .unit-grid-new { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+            .support-title-large { font-size: 2.5rem; }
+            .headphones-icon-large { width: 100px; height: 100px; }
         }
 
         @media (max-width: 768px) {
             .unit-grid-new { grid-template-columns: 1fr; }
             .attention-banner-new { flex-direction: column; text-align: center; }
-            .support-flex-new { flex-direction: column; text-align: center; gap: 2rem; }
-            .support-img-new { display: none; }
+            
+            .support-card-orange {
+                flex-direction: column;
+                padding: 40px 30px;
+                text-align: center;
+                gap: 30px;
+            }
+            .support-contacts-row {
+                flex-direction: column;
+                gap: 10px;
+            }
+            .headphones-icon-large {
+                width: 80px;
+                height: 80px;
+            }
+            .support-title-large {
+                font-size: 2rem;
+            }
+            
+            .product-new-content { padding: 1.5rem; }
         }
     </style>
 

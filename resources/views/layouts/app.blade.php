@@ -108,11 +108,12 @@
             top: 0;
             z-index: 9999;
             background: #0e0e11;
-            padding: 1rem 3%; /* Reduced padding to move logo/profile to 'corners' */
+            padding: 1rem 5%;
             display: flex;
             align-items: center;
             justify-content: space-between;
             box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+            width: 100%;
         }
 
         .nav-left {
@@ -125,8 +126,8 @@
             display: flex;
             align-items: center;
             font-family: 'Outfit', sans-serif;
-            font-weight: 900;
-            font-size: 2.8rem;
+            font-weight: 800;
+            font-size: 2.2rem;
             font-style: italic;
             letter-spacing: -1px;
         }
@@ -764,12 +765,24 @@
             .menu-toggle {
                 display: block;
             }
+            .brand-logo {
+                font-size: 1.8rem;
+            }
         }
 
         @media (max-width: 768px) {
             .drawer { width: 100%; }
             .menu-drawer { left: -100%; }
             .cart-sidebar { right: -100%; }
+            .navbar-main { padding: 0.8rem 1rem; }
+            .auth-group { display: none; } /* Hide auth buttons on very small screens, access via menu drawer */
+            .profile-circle { width: 36px; height: 36px; }
+            .footer-grid { padding: 3rem 5%; }
+        }
+
+        @media (max-width: 480px) {
+            .brand-logo { font-size: 1.5rem; }
+            .footer-title { font-size: 1.2rem; }
         }
     </style>
     @yield('styles')
@@ -841,6 +854,14 @@
             <li class="menu-item">
                 <a href="/contact" class="menu-link">Kontak</a>
             </li>
+            @guest
+                <li class="menu-item" style="margin-top: 2rem; border-bottom: none;">
+                    <div style="display: flex; flex-direction: column; gap: 1rem;">
+                        <a href="{{ route('login') }}" class="auth-btn login-btn-nav" style="text-align: center; background: #333;">Masuk</a>
+                        <a href="{{ route('register') }}" class="auth-btn register-btn-nav" style="text-align: center;">Daftar</a>
+                    </div>
+                </li>
+            @endguest
         </ul>
     </div>
 

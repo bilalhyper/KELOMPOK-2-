@@ -13,7 +13,7 @@ use App\Http\Controllers\ProfileController;
 Route::get('/', [ProductController::class, 'index']);
 Route::get('/products', [ProductController::class, 'products']);
 Route::get('/product/{id}', [ProductController::class, 'show']);
-Route::get('/unit-rental', [ProductController::class, 'unitRental']);
+Route::get('/unit-rental', [ProductController::class, 'unitRental'])->name('unit-rental');
 Route::get('/paket-trip', [ProductController::class, 'paketTrip']);
 Route::get('/videos', [ProductController::class, 'videos']);
 Route::get('/category/{slug}', [ProductController::class, 'category']);

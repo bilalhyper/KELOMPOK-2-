@@ -26,7 +26,7 @@
                 <p class="welcome-desc">
                     Lorem ipsum dolor sit amet, consectetur adipiscing elit. Curabitur sit amet eros nec sapien malesuada fermentum. Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia curae; Morbi non lorem vitae turpis facilisis pulvinar. Donec vehicula, justo at efficitur fermentum, erat sapien gravida nisl, nec bibendum odio elit non urna. Integer ac turpis a erat hendrerit consequat. Vivamus vel urna at elit facilisis tincidunt.
                 </p>
-                <a href="/products#product-list" class="welcome-booking-btn">Booking Sekarang</a>
+                <a href="{{ route('unit-rental') }}" class="welcome-booking-btn">Booking Sekarang</a>
             </div>
             <div class="welcome-image-box reveal reveal-delay-2">
                 <div class="image-placeholder-inner" style="background-image: url('{{ asset('images/about-image.png') }}'); background-size: cover; background-position: center;"></div>
@@ -318,12 +318,17 @@
             box-shadow: 0 8px 25px rgba(245, 130, 32, 0.5);
         }
 
+        @media (max-width: 992px) {
+            .hero-box { height: 70vh; }
+            .hero-logo { width: 180px; }
+            .hero-description { font-size: 1rem; }
+        }
+
         @media (max-width: 768px) {
-            .econique { font-size: 1.8rem; }
-            .coban-talun { font-size: 2.2rem; letter-spacing: 4px; }
-            .hero-logo { width: 200px; }
-            .hero-description { font-size: 0.95rem; }
-            .btn-mulai { padding: 0.8rem 2rem; }
+            .hero-box { height: 60vh; }
+            .hero-logo { width: 150px; }
+            .hero-description { font-size: 0.9rem; }
+            .btn-mulai { padding: 0.8rem 2rem; font-size: 13px; }
         }
 
         /* Welcome Section */
@@ -420,15 +425,17 @@
         @media (max-width: 1200px) {
             .features-grid {
                 grid-template-columns: repeat(2, 1fr);
+                gap: 1.5rem;
             }
         }
 
         @media (max-width: 768px) {
+            .features-section { padding: 50px 5%; }
             .features-grid {
                 grid-template-columns: 1fr;
             }
             .features-title {
-                font-size: 2.5rem;
+                font-size: 24px;
             }
         }
 
@@ -496,14 +503,29 @@
         }
 
         @media (max-width: 992px) {
+            .welcome-section { padding: 60px 5%; }
             .welcome-container {
                 grid-template-columns: 1fr;
-                gap: 3rem;
+                gap: 2.5rem;
+                text-align: center;
+            }
+            .welcome-content {
+                align-items: center;
                 text-align: center;
             }
             .welcome-title {
-                font-size: 2.5rem;
+                text-align: center;
+                font-size: 24px;
             }
+            .welcome-desc {
+                text-align: center;
+                margin-bottom: 2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .welcome-title { font-size: 22px; }
+            .welcome-booking-btn { width: 100%; text-align: center; }
         }
 
         /* Main Content */
@@ -587,10 +609,23 @@
             height: 200px;
         }
 
+        @media (max-width: 1100px) {
+            #rental-grid {
+                grid-template-columns: repeat(2, 1fr) !important;
+                gap: 2rem !important;
+            }
+        }
+
         @media (max-width: 768px) {
+            .section-container { padding: 50px 5%; }
+            .section-title { font-size: 24px; }
             #rental-grid {
                 grid-template-columns: 1fr !important;
                 gap: 1.5rem !important;
+            }
+            #rental-grid .product-new-card {
+                width: 100%;
+                min-width: 0;
             }
         }
 

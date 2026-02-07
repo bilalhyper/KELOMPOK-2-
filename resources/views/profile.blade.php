@@ -558,22 +558,54 @@
     @media (max-width: 1024px) {
         .dashboard-layout-grid {
             grid-template-columns: 1fr;
+            gap: 20px;
+        }
+        .sidebar-dashboard-card {
+            position: static;
         }
         .dashboard-stats-grid {
             grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
         }
     }
 
     @media (max-width: 768px) {
         .hero-flex {
             flex-direction: column;
-            text-align: left;
-            align-items: flex-start;
+            text-align: center;
+            align-items: center;
             gap: 20px;
         }
         .hero-stats-row {
-            justify-content: flex-start;
+            justify-content: center;
             gap: 20px;
+        }
+        .order-item-card-full {
+            flex-direction: column;
+            gap: 20px;
+            text-align: center;
+        }
+        .order-item-right {
+            align-items: center;
+            width: 100%;
+        }
+        .btn-lihat-detail {
+            width: 100%;
+        }
+        .dashboard-title { font-size: 20px; }
+        .dashboard-subtitle { font-size: 1rem; margin-bottom: 25px; }
+        .dash-emoji { font-size: 2rem; }
+        .dash-stat-val { font-size: 1.5rem; }
+        .container-custom { padding: 0 5%; }
+    }
+
+    @media (max-width: 480px) {
+        .dashboard-stats-grid {
+            grid-template-columns: 1fr;
+        }
+        .qa-btn {
+            width: 100%;
+            justify-content: center;
         }
     }
 </style>

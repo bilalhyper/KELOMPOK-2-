@@ -548,31 +548,39 @@
 
     /* Mobile Responsive */
     @media (max-width: 992px) {
+        .product-page-dark { padding: 40px 5%; }
         .product-detail-layout {
             grid-template-columns: 1fr;
+            gap: 2rem;
         }
         .product-title-big {
-            font-size: 25px;
+            font-size: 22px;
         }
-        .related-grid {
-            grid-template-columns: repeat(2, 1fr);
+        .info-tabs-section {
+            padding: 2rem;
+            margin-bottom: 3rem;
+        }
+        .tabs-header {
+            gap: 1.5rem;
+            margin-bottom: 2rem;
         }
         .slider-arrow {
             display: none;
         }
+        .related-card {
+            flex: 0 0 280px;
+            min-width: 280px;
+        }
     }
 
     @media (max-width: 600px) {
-        .related-grid {
-            grid-template-columns: 1fr;
+        .tab-btn {
+            font-size: 14px;
         }
-        .features-list {
-            grid-template-columns: 1fr;
-        }
-        .tabs-header {
-            gap: 1rem;
-            overflow-x: auto;
-        }
+        .tab-title { font-size: 20px; }
+        .features-list li { font-size: 14px; }
+        .description-text p { font-size: 14px; }
+        .booking-options { padding: 1.5rem; }
     }
 
     /* Login Modal Styles */

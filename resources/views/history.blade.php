@@ -863,6 +863,59 @@
         color: #666;
         border: 1px dashed rgba(255,255,255,0.05);
     }
+
+    @media (max-width: 1024px) {
+        .dashboard-layout-grid {
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+        .sidebar-dashboard-card {
+            position: static;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .history-filter-tabs {
+            overflow-x: auto;
+            padding-bottom: 10px;
+            gap: 10px;
+        }
+        .filter-tab {
+            padding: 8px 15px;
+            font-size: 13px;
+            white-space: nowrap;
+        }
+        .order-card-main {
+            flex-direction: column;
+            padding: 20px;
+            gap: 20px;
+        }
+        .order-visual-box {
+            width: 100%;
+            height: 180px;
+        }
+        .order-status-col {
+            align-items: flex-start;
+            gap: 15px;
+        }
+        .order-price-bold {
+            font-size: 1.5rem;
+        }
+        .order-actions-row {
+            flex-wrap: wrap;
+            padding: 20px;
+            gap: 10px;
+        }
+        .btn-action {
+            flex: 1;
+            min-width: 120px;
+            justify-content: center;
+            padding: 10px;
+            font-size: 13px;
+        }
+        .dashboard-title { font-size: 20px; }
+        .dashboard-subtitle { font-size: 1rem; }
+    }
 </style>
 @endsection
 

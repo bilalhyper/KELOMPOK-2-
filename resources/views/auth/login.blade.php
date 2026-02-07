@@ -31,8 +31,7 @@
         }
 
         body, html {
-            height: 100%;
-            overflow: hidden;
+            min-height: 100%;
             font-size: 14px;
         }
 

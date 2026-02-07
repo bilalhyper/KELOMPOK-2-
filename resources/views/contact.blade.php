@@ -143,15 +143,18 @@
         /* Mobile */
         @media (max-width: 768px) {
             .page-title {
-                font-size: 2.5rem;
+                font-size: 2rem;
                 margin-bottom: 2rem;
             }
             .form-group label {
-                font-size: 1.1rem;
+                font-size: 1rem;
             }
             .subscribe-btn {
-                font-size: 1.2rem;
-                padding: 1.2rem;
+                font-size: 1.1rem;
+                padding: 1rem;
+            }
+            .contact-container {
+                padding: 0 8%;
             }
         }
     </style>

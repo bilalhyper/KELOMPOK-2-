@@ -252,15 +252,21 @@
         }
 
         @media (max-width: 1024px) {
-            .video-grid-premium { grid-template-columns: repeat(2, 1fr); }
-            .cinema-title { font-size: 25px; }
+            .video-grid-premium { grid-template-columns: repeat(2, 1fr); gap: 2rem; }
+            .video-wrapper-premium { height: 450px; }
+            .video-caption h2 { font-size: 1.8rem; }
         }
 
         @media (max-width: 768px) {
             .video-grid-premium { grid-template-columns: 1fr; }
-            .video-wrapper-premium { height: 350px; }
-            .video-caption { left: 30px; bottom: 30px; }
-            .video-caption h2 { font-size: 1.8rem; }
+            .video-wrapper-premium { height: 350px; border-radius: 20px; }
+            .video-caption { left: 20px; bottom: 20px; right: 20px; }
+            .video-caption h2 { font-size: 1.4rem; }
+            .video-caption p { font-size: 0.85rem; }
+            .play-btn-large { width: 80px; height: 80px; }
+            .play-btn-large i { width: 30px; height: 30px; }
+            .featured-video-container { margin-bottom: 4rem; }
+            .v-info h3 { font-size: 1.1rem; }
         }
     </style>
 @endsection

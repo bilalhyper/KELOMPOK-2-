@@ -82,12 +82,14 @@ class AdminController extends Controller
 
     public function reports()
     {
-        $monthlyReports = \App\Models\Order::selectRaw("
-                YEAR(created_at) as year, 
-                MONTH(created_at) as month, 
-                SUM(total_price) as total_income, 
-                COUNT(*) as total_orders
-            ")
+        $driver = \Illuminate\Support\Facades\DB::getDriverName();
+        $select = "YEAR(created_at) as year, MONTH(created_at) as month, SUM(total_price) as total_income, COUNT(*) as total_orders";
+        
+        if ($driver == 'sqlite') {
+            $select = "strftime('%Y', created_at) as year, strftime('%m', created_at) as month, SUM(total_price) as total_income, COUNT(*) as total_orders";
+        }
+
+        $monthlyReports = \App\Models\Order::selectRaw($select)
             ->where('status', 'Selesai')
             ->groupBy('year', 'month')
             ->orderBy('year', 'desc')
@@ -99,12 +101,14 @@ class AdminController extends Controller
 
     public function exportReports()
     {
-        $monthlyReports = \App\Models\Order::selectRaw("
-                YEAR(created_at) as year, 
-                MONTH(created_at) as month, 
-                SUM(total_price) as total_income, 
-                COUNT(*) as total_orders
-            ")
+        $driver = \Illuminate\Support\Facades\DB::getDriverName();
+        $select = "YEAR(created_at) as year, MONTH(created_at) as month, SUM(total_price) as total_income, COUNT(*) as total_orders";
+        
+        if ($driver == 'sqlite') {
+            $select = "strftime('%Y', created_at) as year, strftime('%m', created_at) as month, SUM(total_price) as total_income, COUNT(*) as total_orders";
+        }
+
+        $monthlyReports = \App\Models\Order::selectRaw($select)
             ->where('status', 'Selesai')
             ->groupBy('year', 'month')
             ->orderBy('year', 'desc')

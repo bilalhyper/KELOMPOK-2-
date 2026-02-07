@@ -687,14 +687,22 @@
     }
 
     @media (max-width: 1024px) {
-        .booking-layout-grid { grid-template-columns: 1fr; }
-        .page-title { font-size: 2.5rem; }
+        .booking-layout-grid { grid-template-columns: 1fr; gap: 20px; }
+        .page-title { font-size: 2.2rem; }
+        .booking-page { padding-top: 20px; }
     }
 
     @media (max-width: 768px) {
+        .booking-box { padding: 20px; }
         .form-row-grid, .radio-group-new { grid-template-columns: 1fr; }
-        .summary-total-row { flex-direction: column; gap: 10px; }
+        .summary-total-row { flex-direction: column; gap: 15px; text-align: center; align-items: center; }
         .total-val { font-size: 1.8rem; }
+        .order-item-card { flex-direction: column; text-align: center; align-items: center; }
+        .item-img-box { width: 100%; height: 180px; }
+        .item-name { font-size: 1.2rem; }
+        .price-val { font-size: 1.4rem; }
+        .page-title { font-size: 1.8rem; }
+        .btn-pay-now { width: 100%; font-size: 1rem; padding: 15px; }
     }
 </style>
 @endsection
