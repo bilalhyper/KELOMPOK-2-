@@ -38,10 +38,10 @@
             <h2 class="dashboard-title">Riwayat Pesanan</h2>
             <p class="dashboard-subtitle">Lihat dan kelola semua pemesanan Anda</p>
 
-            @if(session('success'))
+            @if(session('success') || request('success'))
                 <div class="alert-success-new">
                     <i data-lucide="check-circle"></i>
-                    <span>{{ session('success') }}</span>
+                    <span>{{ session('success') ?? 'Pembayaran Anda berhasil diproses!' }}</span>
                 </div>
             @endif
 
@@ -66,8 +66,8 @@
                 <div class="order-premium-card" data-status="{{ strtolower($order->status) }}">
                     <div class="order-card-main">
                         <div class="order-visual-box">
-                            <div class="visual-placeholder">
-                                <span>CRF 150L</span>
+                            <div class="visual-img-container" style="width: 100%; height: 100%; border-radius: 12px; overflow: hidden; background: #1a1a1a;">
+                                <img src="{{ $order->product_image }}" alt="{{ $order->unit_name }}" style="width: 100%; height: 100%; object-fit: cover;">
                             </div>
                         </div>
                         <div class="order-info-col">
@@ -98,12 +98,13 @@
                         <div class="order-status-col">
                             @php
                                 $statusSlug = strtolower($order->status);
-                                $statusClass = $statusSlug == 'diproses' ? 'status-diproses' : ($statusSlug == 'selesai' ? 'status-selesai' : 'status-batal');
-                                $statusIcon = $statusSlug == 'diproses' ? 'hourglass' : ($statusSlug == 'selesai' ? 'check-circle' : 'x-circle');
+                                $statusClass = $statusSlug == 'diproses' ? 'status-diproses' : ($statusSlug == 'selesai' ? 'status-selesai' : ($statusSlug == 'menunggu pembayaran' ? 'status-pending' : 'status-batal'));
+                                $statusIcon = $statusSlug == 'diproses' ? 'hourglass' : ($statusSlug == 'selesai' ? 'check-circle' : ($statusSlug == 'menunggu pembayaran' ? 'clock' : 'x-circle'));
+                                $statusText = $order->status;
                             @endphp
                             <div class="status-badge-premium {{ $statusClass }}">
                                 <i data-lucide="{{ $statusIcon }}"></i>
-                                <span>{{ $order->status }}</span>
+                                <span>{{ $statusText }}</span>
                             </div>
                             <div class="order-price-bold">
                                 Rp {{ number_format($order->total_price, 0, ',', '.') }}
@@ -404,7 +405,7 @@
     .status-box-diproses { background: rgba(255, 126, 61, 0.1); color: #FF7E3D; border: 1px solid rgba(255, 126, 61, 0.2); }
     .status-box-selesai { background: rgba(16, 185, 129, 0.1); color: #10B981; border: 1px solid rgba(16, 185, 129, 0.2); }
     .status-box-dibatalkan { background: rgba(239, 68, 68, 0.1); color: #ef4444; border: 1px solid rgba(239, 68, 68, 0.2); }
-    .status-box-menunggu { background: rgba(59, 130, 246, 0.1); color: #3B82F6; border: 1px solid rgba(59, 130, 246, 0.2); }
+    .status-box-menunggu, .status-box-pending { background: rgba(59, 130, 246, 0.1); color: #3B82F6; border: 1px solid rgba(59, 130, 246, 0.2); }
 
     /* Cancellation Modal Styling */
     .cancel-modal {
@@ -812,6 +813,7 @@
     .status-diproses { border: 1.5px solid #d97706; color: #fbbf24; }
     .status-selesai { border: 1.5px solid #059669; color: #34d399; }
     .status-batal { border: 1.5px solid #dc2626; color: #ef4444; }
+    .status-pending { border: 1.5px solid #2563eb; color: #60a5fa; }
 
     .status-badge-premium i { width: 16px; height: 16px; }
 
@@ -881,7 +883,16 @@
 
                 cards.forEach(card => {
                     const status = card.dataset.status;
-                    if (filter === 'semua' || status === filter) {
+                    if (filter === 'semua') {
+                        card.style.display = 'block';
+                    } else if (filter === 'diproses') {
+                        // Include both 'diproses' and 'menunggu pembayaran' in the processing tab
+                        if (status === 'diproses' || status === 'menunggu pembayaran') {
+                            card.style.display = 'block';
+                        } else {
+                            card.style.display = 'none';
+                        }
+                    } else if (status === filter) {
                         card.style.display = 'block';
                     } else {
                         card.style.display = 'none';

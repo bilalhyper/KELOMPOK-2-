@@ -63,3 +63,6 @@ Route::middleware(['auth', 'admin'])->group(function () {
     Route::get('/admin/reports/{year}/{month}', [AdminController::class, 'reportDetails'])->name('admin.reports.details');
 });
 
+// Midtrans Callback (Exclude from CSRF)
+Route::post('/api/midtrans/callback', [ProfileController::class, 'handleNotification'])->name('midtrans.callback');
+

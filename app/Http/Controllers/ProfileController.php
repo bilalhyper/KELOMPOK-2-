@@ -58,10 +58,26 @@ class ProfileController extends Controller
         // Counts for filter pills
         $counts = [
             'all' => $orders->count(),
-            'processing' => $orders->where('status', 'Diproses')->count(),
+            'processing' => $orders->whereIn('status', ['Diproses', 'Menunggu Pembayaran'])->count(),
             'completed' => $orders->where('status', 'Selesai')->count(),
             'cancelled' => $orders->where('status', 'Dibatalkan')->count(),
         ];
+
+        // Fetch all units and trips to map images (cached for this request)
+        $units = \App\Models\Unit::all()->keyBy('name');
+        $trips = \App\Models\Trip::all()->keyBy('name');
+
+        $orders->each(function($order) use ($units, $trips) {
+            $image = null;
+            if ($order->category === 'paket-trip') {
+                $trip = $trips->get($order->unit_name);
+                $image = $trip && $trip->banner_path ? asset('storage/' . $trip->banner_path) : asset('images/paket-trip.jpg');
+            } else {
+                $unit = $units->get($order->unit_name);
+                $image = $unit && $unit->image_path ? asset('storage/' . $unit->image_path) : asset('images/trail-unit.jpg');
+            }
+            $order->product_image = $image;
+        });
 
         return view('history', compact('orders', 'counts', 'totalOrders', 'completedOrders'));
     }
@@ -135,19 +151,80 @@ class ProfileController extends Controller
         // Generate a random Order ID like ORD-XXXXXX
         $orderId = 'ORD-' . strtoupper(substr(md5(time() . rand()), 0, 8));
 
-        Order::create([
+        $order = Order::create([
             'order_id' => $orderId,
             'user_id' => $user->id,
             'unit_name' => $request->unit_name,
             'category' => $request->category,
             'total_price' => $request->total_price,
-            'status' => 'Diproses',
+            'status' => 'Menunggu Pembayaran', // Match database enum
             'start_date' => $request->start_date,
             'end_date' => $request->end_date,
             'payment_method' => $request->payment_method
         ]);
 
-        return redirect()->route('history')->with('success', 'Pemesanan berhasil! Pesanan Anda sedang diproses.');
+        // Midtrans Integration
+        try {
+            \Midtrans\Config::$serverKey = config('services.midtrans.server_key');
+            \Midtrans\Config::$isProduction = (bool)config('services.midtrans.is_production');
+            \Midtrans\Config::$isSanitized = true;
+            \Midtrans\Config::$is3ds = true;
+
+            $params = [
+                'transaction_details' => [
+                    'order_id' => $orderId,
+                    'gross_amount' => (int)$request->total_price,
+                ],
+                'customer_details' => [
+                    'first_name' => $request->name,
+                    'email' => $request->email,
+                    'phone' => $request->phone,
+                ],
+            ];
+
+            $snapToken = \Midtrans\Snap::getSnapToken($params);
+            
+            return response()->json([
+                'success' => true,
+                'snap_token' => $snapToken,
+                'order_id' => $orderId
+            ]);
+        } catch (\Exception $e) {
+            return response()->json([
+                'success' => false,
+                'message' => $e->getMessage()
+            ], 500);
+        }
+    }
+
+    public function handleNotification(Request $request)
+    {
+        \Midtrans\Config::$serverKey = config('services.midtrans.server_key');
+        \Midtrans\Config::$isProduction = (bool)config('services.midtrans.is_production');
+
+        try {
+            $notification = new \Midtrans\Notification();
+        } catch (\Exception $e) {
+            return response()->json(['message' => 'Invalid notification'], 400);
+        }
+
+        $transactionStatus = $notification->transaction_status;
+        $orderId = $notification->order_id;
+        $order = Order::where('order_id', $orderId)->first();
+
+        if (!$order) {
+            return response()->json(['message' => 'Order not found'], 404);
+        }
+
+        if ($transactionStatus == 'capture' || $transactionStatus == 'settlement') {
+            $order->update(['status' => 'Selesai']);
+        } elseif ($transactionStatus == 'deny' || $transactionStatus == 'expire' || $transactionStatus == 'cancel') {
+            $order->update(['status' => 'Dibatalkan']);
+        } elseif ($transactionStatus == 'pending') {
+            $order->update(['status' => 'Menunggu Pembayaran']);
+        }
+
+        return response()->json(['success' => true]);
     }
 
     public function cancelOrder(Request $request, $id)

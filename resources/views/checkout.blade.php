@@ -271,6 +271,8 @@
         </form>
     </div>
 </main>
+
+<script src="{{ config('services.midtrans.snap_url') }}" data-client-key="{{ config('services.midtrans.client_key') }}"></script>
 @endsection
 
 @section('styles')
@@ -862,7 +864,53 @@
                 submitBtn.style.opacity = '0.7';
                 submitBtn.disabled = true;
                 
-                mainForm.submit();
+                // Use AJAX for Midtrans
+                const formData = new FormData(mainForm);
+                fetch('{{ route("order.store") }}', {
+                    method: 'POST',
+                    headers: {
+                        'X-CSRF-TOKEN': '{{ csrf_token() }}',
+                        'Accept': 'application/json'
+                    },
+                    body: formData
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        window.snap.pay(data.snap_token, {
+                            onSuccess: function(result) {
+                                window.location.href = '{{ route("history") }}?success=1';
+                            },
+                            onPending: function(result) {
+                                window.location.href = '{{ route("history") }}';
+                            },
+                            onError: function(result) {
+                                alert("Pembayaran gagal!");
+                                submitBtn.innerHTML = 'Lanjut Pembayaran';
+                                submitBtn.disabled = false;
+                                submitBtn.style.opacity = '1';
+                            },
+                            onClose: function() {
+                                alert('Anda menutup popup tanpa menyelesaikan pembayaran.');
+                                submitBtn.innerHTML = 'Lanjut Pembayaran';
+                                submitBtn.disabled = false;
+                                submitBtn.style.opacity = '1';
+                            }
+                        });
+                    } else {
+                        alert('Terjadi kesalahan: ' + (data.message || 'Gagal membuat pesanan'));
+                        submitBtn.innerHTML = 'Lanjut Pembayaran';
+                        submitBtn.disabled = false;
+                        submitBtn.style.opacity = '1';
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    alert('Terjadi kesalahan sistem.');
+                    submitBtn.innerHTML = 'Lanjut Pembayaran';
+                    submitBtn.disabled = false;
+                    submitBtn.style.opacity = '1';
+                });
             });
         }
 

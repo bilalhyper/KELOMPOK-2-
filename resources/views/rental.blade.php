@@ -30,7 +30,7 @@
             {{-- Filter Bar --}}
             <div class="filter-bar-new reveal">
                 <button class="filter-btn-new active" data-filter="all">Semua Unit</button>
-                <button class="filter-btn-new" data-filter="trail">Rental Unit</button>
+                <button class="filter-btn-new" data-filter="trail">Trail</button>
                 <button class="filter-btn-new" data-filter="jeep">Jeep</button>
                 {{-- Paket Trip button removed as per initial request --}}
             </div>

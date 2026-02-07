@@ -151,9 +151,12 @@
                                     <td class="fw-bold">Rp{{ number_format($unit->price, 0, ',', '.') }}</td>
                                     <td>
                                         @php 
-                                            $badgeClass = $unit->status === 'Tersedia' ? 'bg-success' : ($unit->status === 'Disewa' ? 'bg-warning' : 'bg-danger');
+                                            $status = strtolower($unit->status);
+                                            $statusClass = 'status-maintenance';
+                                            if($status == 'ready' || $status == 'tersedia') $statusClass = 'status-ready';
+                                            if($status == 'disewa' || $status == 'rented') $statusClass = 'status-rented';
                                         @endphp
-                                        <span class="badge {{ $badgeClass }}">{{ $unit->status }}</span>
+                                        <span class="status-badge-custom {{ $statusClass }}">{{ $unit->status }}</span>
                                     </td>
                                 </tr>
                                 @empty
@@ -345,5 +348,17 @@
         font-size: 14px;
     }
     .h5 { font-size: 14px; } 
+
+    .status-badge-custom {
+        padding: 0.4rem 0.8rem;
+        border-radius: 8px;
+        font-size: 12px;
+        font-weight: 400;
+        display: inline-block;
+    }
+
+    .status-ready { background: #E7F9F0; color: #20C997; }
+    .status-rented { background: #FFF5F0; color: #FF922B; }
+    .status-maintenance { background: #F1F3F5; color: #868E96; }
 </style>
 @endsection

@@ -83,8 +83,8 @@ class AdminController extends Controller
     public function reports()
     {
         $monthlyReports = \App\Models\Order::selectRaw("
-                strftime('%Y', created_at) as year, 
-                strftime('%m', created_at) as month, 
+                YEAR(created_at) as year, 
+                MONTH(created_at) as month, 
                 SUM(total_price) as total_income, 
                 COUNT(*) as total_orders
             ")
@@ -100,8 +100,8 @@ class AdminController extends Controller
     public function exportReports()
     {
         $monthlyReports = \App\Models\Order::selectRaw("
-                strftime('%Y', created_at) as year, 
-                strftime('%m', created_at) as month, 
+                YEAR(created_at) as year, 
+                MONTH(created_at) as month, 
                 SUM(total_price) as total_income, 
                 COUNT(*) as total_orders
             ")
