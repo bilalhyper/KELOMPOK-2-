@@ -18,6 +18,9 @@ class Unit extends Model
         'features',
         'routes',
         'specifications',
+        'cc',
+        'fuel_type',
+        'transmission',
     ];
 
     protected $casts = [

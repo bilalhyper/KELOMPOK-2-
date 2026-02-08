@@ -22,7 +22,9 @@
                 <div class="banner-text-new">
                     <h2 class="banner-title-new">Perhatian:</h2>
                     <p class="banner-desc-new">
-                        Setiap pelanggaran hukum & penyalahgunaan kendaraan rental dengan alasan apapun (dipinjamkan, dijaminkan, digadaikan, dijual putus atau gagal bayar) akan kami proses secara HUKUM & akan kami share di sosmed.
+                        Setiap pelanggaran hukum & penyalahgunaan kendaraan rental dengan alasan apapun (dipinjamkan,
+                        dijaminkan, digadaikan, dijual putus atau gagal bayar) akan kami proses secara HUKUM & akan kami
+                        share di sosmed.
                     </p>
                 </div>
             </div>
@@ -41,7 +43,7 @@
                 @foreach($trailUnits ?? [] as $unit)
                 <div class="product-new-card reveal filter-item" data-category="trail" onclick="window.location='/product/{{ $unit->id }}'">
                     <div class="product-new-image">
-                        <div class="card-badge-top badge-orange">Rental Unit</div>
+                        <div class="card-badge-top">Rental Unit</div>
                         <img src="{{ $unit->image_path ? asset('storage/' . $unit->image_path) : asset('images/trail-unit.jpg') }}" alt="{{ $unit->name }}">
                     </div>
                     <div class="product-new-content">
@@ -59,7 +61,7 @@
                 @foreach($jeepUnits ?? [] as $unit)
                 <div class="product-new-card reveal filter-item" data-category="jeep" onclick="window.location='/product/{{ $unit->id }}'">
                     <div class="product-new-image">
-                        <div class="card-badge-top badge-blue">Jeep</div>
+                        <div class="card-badge-top">Jeep</div>
                         <img src="{{ $unit->image_path ? asset('storage/' . $unit->image_path) : asset('images/jeep-unit.jpg') }}" alt="{{ $unit->name }}">
                     </div>
                     <div class="product-new-content">
@@ -73,6 +75,44 @@
                 </div>
                 @endforeach
             </div>
+
+            {{-- Functional Pagination --}}
+            @if(isset($units) && $units->hasPages())
+                <div class="pagination-new reveal">
+                    {{-- Previous Page Link --}}
+                    @if ($units->onFirstPage())
+                        {{-- Hide or Disabled --}}
+                    @else
+                        <a href="{{ $units->previousPageUrl() }}" class="page-link-new">&lt;</a>
+                    @endif
+
+                    {{-- Pagination Elements --}}
+                    @foreach ($units->links()->elements as $element)
+                        {{-- "Three Dots" Separator --}}
+                        @if (is_string($element))
+                            <span class="page-link-new disabled">{{ $element }}</span>
+                        @endif
+
+                        {{-- Array Of Links --}}
+                        @if (is_array($element))
+                            @foreach ($element as $page => $url)
+                                @if ($page == $units->currentPage())
+                                    <span class="page-link-new active">{{ $page }}</span>
+                                @else
+                                    <a href="{{ $url }}" class="page-link-new">{{ $page }}</a>
+                                @endif
+                            @endforeach
+                        @endif
+                    @endforeach
+
+                    {{-- Next Page Link --}}
+                    @if ($units->hasMorePages())
+                        <a href="{{ $units->nextPageUrl() }}" class="page-link-new">&gt;</a>
+                    @else
+                        {{-- Hide or Disabled --}}
+                    @endif
+                </div>
+            @endif
         </div>
     </div>
 
@@ -80,16 +120,16 @@
     {{-- Support Banner Card --}}
     <section class="support-section-wrapper reveal">
         <div class="container">
-            <div class="support-card-orange">
-                <div class="support-content-left">
-                    <h2 class="support-title-large">PERLU BANTUAN?</h2>
-                    <div class="support-contacts-row">
-                        <span>Telephone : <strong>085104711117</strong></span>
-                        <span>Whatsapp : <strong>085733311117</strong></span>
-                    </div>
+            <div class="support-flex-new">
+                <div class="support-info-new">
+                    <h2 class="support-title-new">Perlu Bantuan?</h2>
+                    <p class="support-contacts-new">
+                        Telephone : <strong>085104711117</strong> &nbsp;&nbsp;&nbsp; 
+                        Whatsapp : <strong>085733311117</strong>
+                    </p>
                 </div>
-                <div class="support-icon-right">
-                    <i data-lucide="headphones" class="headphones-icon-large"></i>
+                <div class="support-img-new">
+                    <img src="https://cdni.iconscout.com/illustration/premium/thumb/customer-support-illustration-download-in-svg-png-gif-file-formats--call-center-service-concept-pack-business-illustrations-4849045.png" alt="Support">
                 </div>
             </div>
         </div>
@@ -115,10 +155,25 @@
             font-weight: 600;
         }
 
-        .breadcrumbs a { color: #888; text-decoration: none; transition: 0.3s; }
-        .breadcrumbs a:hover { color: var(--booking-orange); }
-        .breadcrumbs i { width: 14px; height: 14px; color: #828282; }
-        .breadcrumb-current { color: #F1780F !important; }
+        .breadcrumbs a {
+            color: #888;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .breadcrumbs a:hover {
+            color: var(--booking-orange);
+        }
+
+        .breadcrumbs i {
+            width: 14px;
+            height: 14px;
+            color: #828282;
+        }
+
+        .breadcrumb-current {
+            color: #F1780F !important;
+        }
 
         .rental-body-new {
             padding: 80px 10%;
@@ -204,6 +259,30 @@
             gap: 2rem;
         }
 
+        /* Pagination - Centered */
+        .pagination-new {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 60px;
+            /* More space */
+            border-top: 1px solid #222;
+            padding-top: 30px;
+        }
+
+        .page-link-new {
+            color: #888;
+            font-size: 14px;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .page-link-new.active,
+        .page-link-new:hover {
+            color: #FF7E3D;
+            font-weight: 700;
+        }
+
         /* Card Style - Matches Image */
         .product-new-card {
             background: #111; /* Dark background */
@@ -219,7 +298,7 @@
 
         .product-new-card:hover {
             transform: translateY(-8px);
-            background: #161616;
+            background: #252525;
             box-shadow: 0 20px 40px rgba(0,0,0,0.6);
             border-color: rgba(255, 255, 255, 0.1);
         }
@@ -420,47 +499,31 @@
 
         @media (max-width: 1024px) {
             .rental-body-new { padding: 60px 5%; }
-            .support-section-wrapper { padding: 40px 5%; }
-            .unit-grid-new { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
-            .support-title-large { font-size: 2.5rem; }
-            .headphones-icon-large { width: 100px; height: 100px; }
         }
 
         @media (max-width: 768px) {
             .unit-grid-new { grid-template-columns: 1fr; }
             .attention-banner-new { flex-direction: column; text-align: center; }
-            
-            .support-card-orange {
-                flex-direction: column;
-                padding: 40px 30px;
-                text-align: center;
-                gap: 30px;
-            }
-            .support-contacts-row {
-                flex-direction: column;
-                gap: 10px;
-            }
-            .headphones-icon-large {
-                width: 80px;
-                height: 80px;
-            }
-            .support-title-large {
-                font-size: 2rem;
-            }
-            
-            .product-new-content { padding: 1.5rem; }
+            .support-flex-new { flex-direction: column; text-align: center; gap: 2rem; }
+            .support-img-new { display: none; }
         }
     </style>
 
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
+    <script>document.addEventListener('DOMContentLoaded', () => {
             lucide.createIcons();
-            const products = @json($products ?? []);
+            const products =
+                @json($products ?? [])
+                ;
+
             const observer = new IntersectionObserver((entries) => {
                 entries.forEach(entry => {
                     if (entry.isIntersecting) entry.target.classList.add('active');
                 });
-            }, { threshold: 0.1 });
+            }
+
+                , {
+                    threshold: 0.1
+                });
 
             document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
@@ -476,7 +539,9 @@
                     items.forEach(item => {
                         if (filter === 'all' || item.dataset.category === filter) {
                             item.style.display = 'block';
-                        } else {
+                        }
+
+                        else {
                             item.style.display = 'none';
                         }
                     });
@@ -486,10 +551,10 @@
             // Handle filter from URL query
             const urlParams = new URLSearchParams(window.location.search);
             const filterParam = urlParams.get('filter');
+
             if (filterParam) {
                 const targetBtn = document.querySelector(`.filter-btn-new[data-filter="${filterParam}"]`);
                 if (targetBtn) targetBtn.click();
             }
         });
-    </script>
-@endsection
+</script>@endsection

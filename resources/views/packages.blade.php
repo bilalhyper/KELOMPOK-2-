@@ -15,23 +15,73 @@
             {{-- Trip Grid in 3 columns --}}
             <div class="trip-grid-new">
                 @foreach($tripPackages ?? [] as $trip)
-                <div class="trip-card-new reveal">
-                    <a href="/product/{{ $trip->id }}?type=trip" class="trip-link-new">
-                        <div class="trip-img-wrapper-new">
-                            <img src="{{ $trip->banner_path ? asset('storage/' . $trip->banner_path) : asset('images/paket-trip.jpg') }}" alt="{{ $trip->name }}">
-                        </div>
-                        <h3 class="trip-name-new">{{ $trip->name }}</h3>
-                    </a>
-                </div>
+                    <div class="trip-card-new reveal">
+                        <a href="/product/{{ $trip->id }}?type=trip" class="trip-link-new">
+                            <div class="trip-img-wrapper-new">
+                                <img src="{{ $trip->banner_path ? asset('storage/' . $trip->banner_path) : asset('images/paket-trip.jpg') }}"
+                                    alt="{{ $trip->name }}">
+                            </div>
+                            <div class="trip-content-new">
+                                <h3 class="trip-name-new">{{ $trip->name }}</h3>
+
+                                {{-- Rating removed as per request --}}
+
+                                <p class="trip-description-new">
+                                    {{ Str::limit($trip->description ?? 'Lorem ipsum dolor sit amet, consect elit sed do eiusmod tempor incididunt.', 60) }}
+                                </p>
+
+                                <div class="trip-footer-new">
+                                    <div class="trip-price-block">
+                                        <span class="price-label">Mulai dari</span>
+                                        <span class="trip-price-new">Rp {{ number_format($trip->price, 0, ',', '.') }}</span>
+                                    </div>
+                                    <button class="trip-book-btn">
+                                        BOOKING
+                                    </button>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
                 @endforeach
             </div>
 
-            {{-- Simple Pagination matching image --}}
-            <div class="pagination-new reveal">
-                <span class="page-link-new active">1</span>
-                <span class="page-link-new">2</span>
-                <span class="page-link-new">></span>
-            </div>
+            {{-- Functional Pagination --}}
+            @if(isset($tripPackages) && $tripPackages->hasPages())
+                <div class="pagination-new reveal">
+                    {{-- Previous Page Link --}}
+                    @if ($tripPackages->onFirstPage())
+                        {{-- Hide or Disabled --}}
+                    @else
+                        <a href="{{ $tripPackages->previousPageUrl() }}" class="page-link-new">&lt;</a>
+                    @endif
+
+                    {{-- Pagination Elements --}}
+                    @foreach ($tripPackages->links()->elements as $element)
+                        {{-- "Three Dots" Separator --}}
+                        @if (is_string($element))
+                            <span class="page-link-new disabled">{{ $element }}</span>
+                        @endif
+
+                        {{-- Array Of Links --}}
+                        @if (is_array($element))
+                            @foreach ($element as $page => $url)
+                                @if ($page == $tripPackages->currentPage())
+                                    <span class="page-link-new active">{{ $page }}</span>
+                                @else
+                                    <a href="{{ $url }}" class="page-link-new">{{ $page }}</a>
+                                @endif
+                            @endforeach
+                        @endif
+                    @endforeach
+
+                    {{-- Next Page Link --}}
+                    @if ($tripPackages->hasMorePages())
+                        <a href="{{ $tripPackages->nextPageUrl() }}" class="page-link-new">&gt;</a>
+                    @else
+                        {{-- Hide or Disabled --}}
+                    @endif
+                </div>
+            @endif
         </div>
     </main>
 
@@ -39,16 +89,16 @@
     {{-- Support Banner Card --}}
     <section class="support-section-wrapper reveal">
         <div class="container">
-            <div class="support-card-orange">
-                <div class="support-content-left">
-                    <h2 class="support-title-large">PERLU BANTUAN?</h2>
-                    <div class="support-contacts-row">
-                        <span>Telephone : <strong>085104711117</strong></span>
-                        <span>Whatsapp : <strong>085733311117</strong></span>
-                    </div>
+            <div class="support-content-new">
+                <div class="support-text-new">
+                    <h2 class="support-heading-new">Perlu Bantuan?</h2>
+                    <p class="support-detail-new">
+                        Telephone : <strong>085104711117</strong> &nbsp;&nbsp;&nbsp; 
+                        Whatsapp : <strong>085733311117</strong>
+                    </p>
                 </div>
-                <div class="support-icon-right">
-                    <i data-lucide="headphones" class="headphones-icon-large"></i>
+                <div class="support-avatar-new">
+                    <img src="https://cdni.iconscout.com/illustration/premium/thumb/customer-support-illustration-download-in-svg-png-gif-file-formats--call-center-service-concept-pack-business-illustrations-4849045.png" alt="Support Person">
                 </div>
             </div>
         </div>
@@ -74,10 +124,25 @@
             font-weight: 600;
         }
 
-        .breadcrumbs a { color: #888; text-decoration: none; transition: 0.3s; }
-        .breadcrumbs a:hover { color: var(--booking-orange); }
-        .breadcrumbs i { width: 14px; height: 14px; color: #828282; }
-        .breadcrumb-current { color: #F1780F !important; }
+        .breadcrumbs a {
+            color: #888;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .breadcrumbs a:hover {
+            color: var(--booking-orange);
+        }
+
+        .breadcrumbs i {
+            width: 14px;
+            height: 14px;
+            color: #828282;
+        }
+
+        .breadcrumb-current {
+            color: #F1780F !important;
+        }
 
         /* Body & Grid */
         .trip-body-new {
@@ -94,38 +159,22 @@
 
         .trip-grid-new {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
             justify-content: center;
             gap: 2rem; /* Adjusted gap */
             margin-bottom: 40px;
         }
 
         .trip-card-new {
-            background: #111; /* Dark background matching image */
-            border-radius: 24px;
-            overflow: hidden;
-            position: relative;
-            height: 280px; /* Fixed height for consistent look */
-            transition: all 0.3s ease;
-            border: 1px solid rgba(255, 255, 255, 0.05);
-            /* Subtle diagonal stripe pattern simulation if needed, or just dark */
-            background-image: linear-gradient(135deg, rgba(255, 255, 255, 0.03) 25%, transparent 25%, transparent 50%, rgba(255, 255, 255, 0.03) 50%, rgba(255, 255, 255, 0.03) 75%, transparent 75%, transparent);
-            background-size: 20px 20px;
-        }
-
-        .trip-card-new:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
-            border-color: rgba(255, 255, 255, 0.1);
+            background: transparent;
+            width: 260px;
+            min-width: 260px;
+            transition: transform 0.3s;
         }
 
         .trip-link-new {
             text-decoration: none;
-            display: flex;
-            flex-direction: column;
-            height: 100%;
-            position: relative;
-            padding: 30px;
+            display: block;
         }
 
         .trip-img-wrapper-new {
@@ -133,22 +182,11 @@
             top: 0;
             left: 0;
             width: 100%;
-            height: 100%;
-            z-index: 0;
-            border-radius: 0;
+            height: 140px;
+            border-radius: 16px;
             overflow: hidden;
-            margin-bottom: 0;
-        }
-
-        .trip-img-wrapper-new::after {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(to bottom, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0.8) 100%);
-            z-index: 1;
+            margin-bottom: 15px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
         }
 
         .trip-img-wrapper-new img {
@@ -164,25 +202,29 @@
             filter: brightness(1);
         }
 
+        .trip-content-new {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
         .trip-name-new {
-            font-size: 1.6rem !important;
+            font-size: 20px !important;
             color: #fff;
-            font-weight: 800; /* Extra bold */
-            text-transform: uppercase;
-            line-height: 1.1;
-            margin-top: auto; /* Push to bottom */
-            letter-spacing: 0.5px;
-            text-shadow: 0 2px 4px rgba(0,0,0,0.8);
-            position: relative;
-            z-index: 2;
+            font-weight: 700;
+            line-height: 1.2;
+            padding: 0 5px;
+            letter-spacing: -0.5px;
         }
 
         /* Pagination */
         .pagination-new {
             display: flex;
+            justify-content: center;
+            /* Centered */
             gap: 15px;
             margin-top: 20px;
-            border-top: 1px solid #eee;
+            border-top: 1px solid #222;
             padding-top: 20px;
         }
 
@@ -192,22 +234,21 @@
             cursor: pointer;
             transition: color 0.3s;
         }
-        
-        .page-link-new.active, .page-link-new:hover {
+
+        .page-link-new.active,
+        .page-link-new:hover {
             color: #FF7E3D;
             font-weight: 700;
         }
 
-        /* Support Banner Redesign */
-        .support-section-wrapper {
-            padding: 80px 5%;
-            background: transparent;
+        /* Support Banner */
+        .support-banner-new {
+            background-color: #feca57; /* Yellow from image */
+            padding: 0;
+            overflow: hidden;
         }
 
-        .support-card-orange {
-            background: #FF9F1C; /* Rich Orange */
-            border-radius: 20px;
-            padding: 50px 60px;
+        .support-content-new {
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -272,31 +313,12 @@
 
         @media (max-width: 992px) {
             .trip-grid-new { grid-template-columns: repeat(2, 1fr); }
-            .support-section-wrapper { padding: 40px 5%; }
-            .support-title-large { font-size: 2.5rem; }
-            .headphones-icon-large { width: 100px; height: 100px; }
         }
 
         @media (max-width: 768px) {
             .trip-grid-new { grid-template-columns: 1fr; }
-            
-            .support-card-orange {
-                flex-direction: column;
-                padding: 40px 30px;
-                text-align: center;
-                gap: 30px;
-            }
-            .support-contacts-row {
-                flex-direction: column;
-                gap: 10px;
-            }
-            .headphones-icon-large {
-                width: 80px;
-                height: 80px;
-            }
-            .support-title-large {
-                font-size: 2rem;
-            }
+            .support-avatar-new { display: none; }
+            .support-content-new { text-align: center; justify-content: center; padding: 40px 0; }
         }
     </style>
 @endsection

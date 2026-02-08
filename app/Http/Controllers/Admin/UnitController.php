@@ -21,10 +21,14 @@ class UnitController extends Controller
         }
 
         if ($request->has('sort')) {
-            if ($request->sort == 'name_asc') $query->orderBy('name', 'asc');
-            elseif ($request->sort == 'name_desc') $query->orderBy('name', 'desc');
-            elseif ($request->sort == 'price_asc') $query->orderBy('price', 'asc');
-            elseif ($request->sort == 'price_desc') $query->orderBy('price', 'desc');
+            if ($request->sort == 'name_asc')
+                $query->orderBy('name', 'asc');
+            elseif ($request->sort == 'name_desc')
+                $query->orderBy('name', 'desc');
+            elseif ($request->sort == 'price_asc')
+                $query->orderBy('price', 'asc');
+            elseif ($request->sort == 'price_desc')
+                $query->orderBy('price', 'desc');
         }
 
         $units = $query->get();
@@ -51,6 +55,9 @@ class UnitController extends Controller
             'features' => 'nullable|string',
             'routes' => 'nullable|string',
             'specifications' => 'nullable|string',
+            'cc' => 'nullable|string',
+            'fuel_type' => 'nullable|string',
+            'transmission' => 'nullable|string',
         ]);
 
         if (empty($validated['price'])) {
@@ -103,6 +110,9 @@ class UnitController extends Controller
             'features' => 'nullable|string',
             'routes' => 'nullable|string',
             'specifications' => 'nullable|string',
+            'cc' => 'nullable|string',
+            'fuel_type' => 'nullable|string',
+            'transmission' => 'nullable|string',
         ]);
 
         if (empty($validated['price'])) {
