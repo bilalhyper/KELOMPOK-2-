@@ -43,7 +43,7 @@
                 @forelse($units as $unit)
                     @php
                         $isJeep = strtolower($unit->category) === 'jeep';
-                        $categoryLabel = $isJeep ? 'PREMIUM JEEP' : 'PREMIUM TRAIL';
+                        $categoryLabel = $isJeep ? 'JEEP' : 'TRAIL'; // Removed PREMIUM
                         $categoryClass = $isJeep ? 'text-blue' : 'text-orange';
                         $defaultImage = $isJeep ? 'jeep-unit.jpg' : 'trail-unit.jpg';
 
@@ -57,11 +57,12 @@
                     <div class="product-new-card reveal filter-item" data-category="{{ $isJeep ? 'jeep' : 'trail' }}"
                         onclick="window.location='/product/{{ $unit->id }}'">
 
-                        {{-- Image Section --}}
-                        <div class="product-new-image">
-                            <!-- Badge removed as per new design which uses category label inside -->
-                            <img src="{{ $unit->image_path ? asset('storage/' . $unit->image_path) : asset('images/' . $defaultImage) }}"
-                                alt="{{ $unit->name }}">
+                        {{-- Image Section (Nike Style - Floating Rounded) --}}
+                        <div class="product-image-container">
+                            <div class="product-new-image">
+                                <img src="{{ $unit->image_path ? asset('storage/' . $unit->image_path) : asset('images/' . $defaultImage) }}"
+                                    alt="{{ $unit->name }}">
+                            </div>
                         </div>
 
                         {{-- Content Section --}}
@@ -76,37 +77,41 @@
                             <p class="product-new-subtitle">{{ $subtitle }}</p>
 
                             {{-- Specs Grid Box --}}
-                            <div class="specs-box">
-                                {{-- Item 1: Transmission --}}
-                                <div class="spec-item">
-                                    <i class="fas {{ $isJeep ? 'fa-car' : 'fa-motorcycle' }}" style="color: #FF3D71;"></i>
-                                    <span>{{ $unit->transmission ?? '-' }}</span>
-                                </div>
-                                {{-- Item 2: Fuel --}}
-                                <div class="spec-item">
-                                    <i class="fas fa-gas-pump" style="color: #FF3D71;"></i>
-                                    <span>{{ $unit->fuel_type ?? '-' }}</span>
+                            <div class="specs-grid-new">
+                                {{-- Item 1: CC / Capacity --}}
+                                <div class="spec-item-new">
+                                    <div class="spec-icon-box red-icon">
+                                        <i class="fa-solid {{ $isJeep ? 'fa-users' : 'fa-gauge' }}"></i>
+                                    </div>
+                                    <span
+                                        class="spec-text">{{ $isJeep ? ($unit->passenger_capacity ?? '-') : ($unit->cc ? $unit->cc . 'cc' : '-') }}</span>
                                 </div>
 
-                                {{-- Item 3: Capacity (Jeep) OR CC (Trail) --}}
-                                @if($isJeep)
-                                    <div class="spec-item">
-                                        <i class="fas fa-user-friends" style="color: #8E44AD;"></i>
-                                        <span>{{ $unit->passenger_capacity ?? '-' }}</span>
+                                {{-- Item 2: Fuel --}}
+                                <div class="spec-item-new">
+                                    <div class="spec-icon-box red-icon">
+                                        <i class="fa-solid fa-gas-pump"></i>
                                     </div>
-                                @else
-                                    <div class="spec-item">
-                                        <i class="fas fa-tachometer-alt" style="color: #8E44AD;"></i>
-                                        <span>{{ $unit->cc ? $unit->cc . ' CC' : '-' }}</span>
+                                    <span class="spec-text">{{ $unit->fuel_type ?? 'Bensin' }}</span>
+                                </div>
+
+                                {{-- Item 3: Transmission --}}
+                                <div class="spec-item-new">
+                                    <div class="spec-icon-box orange-icon">
+                                        <i class="fa-solid fa-gears"></i>
                                     </div>
-                                @endif
+                                    <span class="spec-text">{{ $unit->transmission ?? 'Manual' }}</span>
+                                </div>
 
                                 {{-- Item 4: Status --}}
-                                <div class="spec-item">
-                                    <div class="status-box-icon">
-                                        <i class="fas fa-check"></i>
+                                <div class="spec-item-new">
+                                    <div class="spec-icon-box white-icon">
+                                        <i
+                                            class="fa-solid {{ ($unit->status === 'Ready' || $unit->status === 'available') ? 'fa-circle-check' : 'fa-circle-xmark' }}"></i>
                                     </div>
-                                    <span>{{ $unit->status == 'available' ? 'Tersedia' : 'Booked' }}</span>
+                                    <span class="spec-text">
+                                        {{ ($unit->status === 'Ready' || $unit->status === 'available') ? 'Tersedia' : 'Booked' }}
+                                    </span>
                                 </div>
                             </div>
 
@@ -208,8 +213,10 @@
 
         .container {
             max-width: 1200px;
-            margin: 0 auto; /* Center the container */
-            padding: 0 20px; /* Add horizontal padding */
+            margin: 0 auto;
+            /* Center the container */
+            padding: 0 20px;
+            /* Add horizontal padding */
         }
 
         /* Fix for Font Awesome icons conflict with global font-weight */
@@ -639,6 +646,77 @@
                 width: 150px;
             }
         }
+
+        /* --- NEW CARD STYLES UPDATES --- */
+
+        .product-image-container {
+            padding: 15px;
+            padding-bottom: 0;
+        }
+
+        .product-new-image {
+            width: 100%;
+            height: 200px;
+            border-radius: 20px;
+            /* Rounded corners for Nike style */
+            overflow: hidden;
+            background: #000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid #222;
+        }
+
+        .specs-grid-new {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            /* 2 columns */
+            gap: 15px 10px;
+            margin-bottom: 25px;
+            background: transparent;
+            /* Clean background */
+        }
+
+        .spec-item-new {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .spec-icon-box {
+            width: 28px;
+            height: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 6px;
+            font-size: 14px;
+            background: transparent;
+        }
+
+        .red-icon {
+            border: 1.5px solid #FF3D71;
+            color: #FF3D71;
+        }
+
+        .orange-icon {
+            border: 1.5px solid #F1780F;
+            color: #F1780F;
+        }
+
+        .white-icon {
+            border: 1.5px solid #FFFFFF;
+            color: #FFFFFF;
+            border-radius: 50%;
+            /* Circle for status */
+        }
+
+        .spec-text {
+            color: #FFF;
+            /* White text */
+            font-size: 14px;
+            font-weight: 500;
+        }
     </style>
 
     <script>document.addEventListener('DOMContentLoaded', () => {
@@ -677,7 +755,7 @@
                             item.style.display = 'none';
                         }
                     });
-                });
+                })
             });
 
             // Handle filter from URL query
