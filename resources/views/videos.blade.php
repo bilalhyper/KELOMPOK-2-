@@ -15,7 +15,8 @@
             <div class="featured-video-container reveal">
                 <div class="video-wrapper-premium">
                     @if($featuredVideo)
-                        <img src="{{ $featuredVideo->thumbnail_path ? asset('storage/' . $featuredVideo->thumbnail_path) : asset('images/highlights/large.png') }}" alt="{{ $featuredVideo->title }}" class="video-poster">
+                        <img src="{{ $featuredVideo->thumbnail_path ? asset('storage/' . $featuredVideo->thumbnail_path) : asset('images/highlights/large.png') }}"
+                            alt="{{ $featuredVideo->title }}" class="video-poster">
                         <button class="play-btn-large" onclick="window.open('{{ $featuredVideo->video_url }}', '_blank')">
                             <i data-lucide="play" fill="white"></i>
                         </button>
@@ -40,75 +41,74 @@
 
 
 
-            <!-- Video Playlist -->
-            <div class="video-grid-premium">
-                @forelse($videos as $vid)
-                    @php
-                        // Derive a simple category from title or keep as 'semua' if none
-                        $cat = 'petualangan';
-                        if(str_contains(strtolower($vid->title), 'off-road')) $cat = 'off-road';
-                        if(str_contains(strtolower($vid->title), 'tutorial')) $cat = 'tutorial';
-                        if(str_contains(strtolower($vid->title), 'review')) $cat = 'review motor';
-                    @endphp
-                    <div class="video-card-premium reveal" data-category="{{ $cat }}" onclick="window.open('{{ $vid->video_url }}', '_blank')">
-                        <div class="v-thumb">
-                            <img src="{{ $vid->thumbnail_path ? asset('storage/' . $vid->thumbnail_path) : asset('images/highlights/card-1.png') }}" alt="{{ $vid->title }}">
-                            <div class="v-overlay-play">
-                                <div class="play-circle">
-                                    <i data-lucide="play" fill="white"></i>
+            <!-- Video Playlists by Category -->
+            @php
+                $groupedVideos = [
+                    'Off-road' => [],
+                    'Tutorial' => [],
+                    'Review Motor' => [],
+                    'Petualangan' => []
+                ];
+
+                if($videos->count() > 0) {
+                    foreach($videos as $vid) {
+                        $title = strtolower($vid->title);
+                        if (str_contains($title, 'off-road')) {
+                            $groupedVideos['Off-road'][] = $vid;
+                        } elseif (str_contains($title, 'tutorial')) {
+                            $groupedVideos['Tutorial'][] = $vid;
+                        } elseif (str_contains($title, 'review')) {
+                            $groupedVideos['Review Motor'][] = $vid;
+                        } else {
+                            $groupedVideos['Petualangan'][] = $vid;
+                        }
+                    }
+                } else {
+                    // Dummy Data Generation if DB is empty
+                    // We'll just create some dummy entries for each category for visualization
+                    $dummyImages = ['card-1.png', 'card-2.png', 'card-3.png', 'card-1.png'];
+                    for($i=0; $i<4; $i++) $groupedVideos['Off-road'][] = (object)['title' => 'Extreme Offroad #' . ($i+1), 'description' => 'Aksi menantang...', 'thumbnail_path' => null, 'video_url' => '#'];
+                    for($i=0; $i<3; $i++) $groupedVideos['Tutorial'][] = (object)['title' => 'Tutorial Trail #' . ($i+1), 'description' => 'Belajar basics...', 'thumbnail_path' => null, 'video_url' => '#'];
+                    for($i=0; $i<2; $i++) $groupedVideos['Petualangan'][] = (object)['title' => 'Petualangan Seru #' . ($i+1), 'description' => 'Jelajah alam...', 'thumbnail_path' => null, 'video_url' => '#'];
+                }
+                
+                // Filter out empty
+                $groupedVideos = array_filter($groupedVideos, fn($v) => count($v) > 0);
+            @endphp
+
+            <div class="video-categories-container">
+                @foreach($groupedVideos as $category => $categoryVideos)
+                    <div class="category-row reveal mb-5">
+                        <h3 class="category-title" style="color: #fff; font-size: 1.5rem; font-weight: 700; margin-bottom: 20px; border-left: 4px solid var(--orange); padding-left: 15px;">{{ $category }}</h3>
+                        
+                        <div class="video-grid-premium">
+                            @foreach($categoryVideos as $vid)
+                                <div class="video-card-premium" onclick="window.open('{{ $vid->video_url }}', '_blank')">
+                                    <div class="v-thumb">
+                                        <span class="v-category-badge">{{ strtoupper($category) }}</span>
+                                        <img src="{{ isset($vid->thumbnail_path) && $vid->thumbnail_path ? asset('storage/' . $vid->thumbnail_path) : asset('images/highlights/card-2.png') }}"
+                                            alt="{{ $vid->title }}">
+                                        <div class="v-overlay-play">
+                                            <div class="play-circle">
+                                                <i data-lucide="play" fill="white"></i>
+                                            </div>
+                                        </div>
+                                        <div class="v-duration">08:24</div>
+                                    </div>
+                                    <div class="v-info">
+                                        <h3>{{ $vid->title }}</h3>
+                                        <p>{{ $vid->description ?: 'Koleksi Video Trans19' }}</p>
+                                    </div>
                                 </div>
-                            </div>
-                            <div class="v-duration">08:24</div>
-                        </div>
-                        <div class="v-info">
-                            <h3>{{ $vid->title }}</h3>
-                            <p>{{ $vid->description ?: 'Koleksi Petualangan' }}</p>
-                            <div class="v-stats">
-                                <span class="v-stat-item">
-                                    <i data-lucide="eye" style="width:14px;"></i>
-                                    8.5K
-                                </span>
-                                <span class="v-stat-item">
-                                    <i data-lucide="calendar" style="width:14px;"></i>
-                                    3 hari lalu
-                                </span>
-                            </div>
+                            @endforeach
                         </div>
                     </div>
-                @empty
-                    @php
-                        $sampleCats = ['off-road', 'enduro', 'tutorial', 'review motor', 'petualangan', 'off-road'];
-                    @endphp
-                    @for($i = 0; $i < 6; $i++)
-                    <div class="video-card-premium reveal" data-category="{{ $sampleCats[$i] }}">
-                        <div class="v-thumb">
-                            <img src="{{ asset('images/highlights/card-' . ($i > 2 ? 1 : $i+1) . '.png') }}" alt="Video Thumbnail">
-                            <div class="v-overlay-play">
-                                <div class="play-circle">
-                                    <i data-lucide="play" fill="white"></i>
-                                </div>
-                            </div>
-                            <div class="v-duration">10:18</div>
-                        </div>
-                        <div class="v-info">
-                            <h3>{{ ($i % 2 == 0) ? 'Tumpak Sewu Waterfall Jump' : 'Kawah Ijen Blue Fire Hunt' }}</h3>
-                            <p>Koleksi Petualangan #{{ $i + 1 }}</p>
-                            <div class="v-stats">
-                                <span class="v-stat-item">
-                                    <i data-lucide="eye" style="width:14px;"></i>
-                                    12.3K
-                                </span>
-                                <span class="v-stat-item">
-                                    <i data-lucide="calendar" style="width:14px;"></i>
-                                    5 hari lalu
-                                </span>
-                            </div>
-                        </div>
-                    </div>
-                    @endfor
-                @endforelse
+                @endforeach
             </div>
         </div>
+    </main>
+
+
     </main>
 @endsection
 
@@ -130,10 +130,25 @@
             font-weight: 600;
         }
 
-        .breadcrumbs a { color: #888; text-decoration: none; transition: 0.3s; }
-        .breadcrumbs a:hover { color: var(--booking-orange); }
-        .breadcrumbs i { width: 14px; height: 14px; color: #828282; }
-        .breadcrumb-current { color: #F1780F !important; }
+        .breadcrumbs a {
+            color: #888;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .breadcrumbs a:hover {
+            color: var(--booking-orange);
+        }
+
+        .breadcrumbs i {
+            width: 14px;
+            height: 14px;
+            color: #828282;
+        }
+
+        .breadcrumb-current {
+            color: #F1780F !important;
+        }
 
         .video-main {
             background-color: var(--dark);
@@ -156,7 +171,7 @@
             height: 600px;
             border-radius: 40px;
             overflow: hidden;
-            box-shadow: 0 40px 100px rgba(0,0,0,0.8);
+            box-shadow: 0 40px 100px rgba(0, 0, 0, 0.8);
         }
 
         .video-poster {
@@ -184,7 +199,11 @@
             box-shadow: 0 0 50px rgba(255, 140, 0, 0.5);
         }
 
-        .play-btn-large i { width: 50px; height: 50px; margin-left: 8px; }
+        .play-btn-large i {
+            width: 50px;
+            height: 50px;
+            margin-left: 8px;
+        }
 
         .play-btn-large:hover {
             transform: translate(-50%, -50%) scale(1.1);
@@ -200,7 +219,7 @@
         }
 
         .v-tag {
-            background: rgba(255,255,255,0.1);
+            background: rgba(255, 255, 255, 0.1);
             backdrop-filter: blur(10px);
             padding: 5px 15px;
             border-radius: 6px;
@@ -218,127 +237,95 @@
 
         .video-grid-premium {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 2rem;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            /* Tighter gap for Netflix feel */
             margin-bottom: 5rem;
         }
 
         .video-card-premium {
-            background: #1A1A1A;
-            border-radius: 20px;
+            background: #000;
+            border-radius: 4px;
+            /* Smaller radius */
             overflow: hidden;
             cursor: pointer;
             transition: all 0.3s ease;
-            display: flex;
-            flex-direction: column;
-            border: 1px solid rgba(255, 255, 255, 0.05);
+            position: relative;
+            border: none;
+            aspect-ratio: 16/9;
+            /* Enforce 16:9 ratio */
         }
 
         .video-card-premium:hover {
-            transform: translateY(-5px);
-            background: #222;
-            border-color: var(--orange);
-            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            transform: scale(1.05);
+            /* Slight grow */
+            z-index: 2;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.8);
+            border: 2px solid #fff;
+            /* White border on hover like Netflix/TV apps */
         }
 
         .v-thumb {
-            position: relative;
-            height: 200px;
-            overflow: hidden;
+            width: 100%;
+            height: 100%;
         }
 
         .v-thumb img {
             width: 100%;
             height: 100%;
             object-fit: cover;
-            transition: transform 0.5s;
         }
 
         .v-overlay-play {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: rgba(0,0,0,0.2);
+            /* Only show on hover */
+            opacity: 0;
+            transition: 0.3s;
+            background: rgba(0, 0, 0, 0.4);
         }
 
-        .play-circle {
-            width: 50px;
-            height: 50px;
-            background: var(--orange);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            box-shadow: 0 0 20px rgba(255, 140, 0, 0.4);
-            transition: transform 0.3s;
-        }
-
-        .video-card-premium:hover .play-circle {
-            transform: scale(1.1);
+        .video-card-premium:hover .v-overlay-play {
+            opacity: 1;
         }
 
         .v-duration {
-            position: absolute;
-            bottom: 12px;
-            right: 12px;
-            background: #000;
-            color: #fff;
-            padding: 2px 8px;
-            border-radius: 4px;
-            font-size: 11px;
-            font-weight: 600;
+            /* Keep duration visible */
+            z-index: 3;
         }
 
         .v-info {
-            padding: 20px;
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 20px 15px 10px;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.6) 60%, transparent 100%);
+            z-index: 2;
             display: flex;
             flex-direction: column;
-            gap: 8px;
-            flex-grow: 1;
+            justify-content: flex-end;
+            opacity: 1;
+            /* Always show title? */
+            transition: opacity 0.3s;
         }
 
         .v-info h3 {
-            font-size: 18px !important;
+            font-size: 15px !important;
             font-weight: 700;
             color: #fff;
-            margin: 0;
-            line-height: 1.3;
+            margin-bottom: 5px;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
         }
 
         .v-info p {
-            color: #888;
-            font-size: 0.9rem;
-            margin: 0;
-            display: -webkit-box;
-            -webkit-line-clamp: 2;
-            -webkit-box-orient: vertical;
-            overflow: hidden;
-            line-height: 1.4;
+            display: none;
+            /* Hide description to be cleaner */
         }
 
         .v-stats {
-            margin-top: auto;
-            display: flex;
-            gap: 15px;
-            padding-top: 10px;
+            display: none;
+            /* Hide stats for cleaner look */
         }
 
-        .v-stat-item {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            font-size: 12px;
-            color: #666;
-        }
-
-        .v-stat-item i {
-            color: #888;
-        }
 
 
         /* New Section Styles */
@@ -367,13 +354,15 @@
             color: white;
             padding: 10px 25px;
             border-radius: 50px;
-            font-weight: 500; /* Matching font weight from image likely */
+            font-weight: 500;
+            /* Matching font weight from image likely */
             cursor: pointer;
             transition: all 0.3s;
             font-size: 0.95rem;
         }
 
-        .cat-btn.active, .cat-btn:hover {
+        .cat-btn.active,
+        .cat-btn:hover {
             background: var(--orange);
             color: white;
             box-shadow: 0 0 15px rgba(255, 140, 0, 0.3);
@@ -391,22 +380,90 @@
         }
 
 
+        .v-category-badge {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: rgba(241, 120, 15, 0.9);
+            /* Orange background */
+            color: white;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            z-index: 3;
+            letter-spacing: 0.5px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
+        }
+
         @media (max-width: 1024px) {
-            .video-grid-premium { grid-template-columns: repeat(2, 1fr); gap: 2rem; }
-            .video-wrapper-premium { height: 450px; }
-            .video-caption h2 { font-size: 1.8rem; }
+            .video-grid-premium {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 2rem;
+            }
+
+            .video-wrapper-premium {
+                height: 450px;
+            }
+
+            .video-caption h2 {
+                font-size: 1.8rem;
+            }
         }
 
         @media (max-width: 768px) {
-            .video-grid-premium { grid-template-columns: 1fr; }
-            .video-wrapper-premium { height: 350px; border-radius: 20px; }
-            .video-caption { left: 20px; bottom: 20px; right: 20px; }
-            .video-caption h2 { font-size: 1.4rem; }
-            .video-caption p { font-size: 0.85rem; }
-            .play-btn-large { width: 80px; height: 80px; }
-            .play-btn-large i { width: 30px; height: 30px; }
-            .featured-video-container { margin-bottom: 4rem; }
-            .v-info h3 { font-size: 1.1rem; }
+            .video-grid-premium {
+                grid-template-columns: 1fr;
+            }
+
+            .video-wrapper-premium {
+                height: 350px;
+                border-radius: 20px;
+            }
+
+            .video-caption {
+                left: 20px;
+                bottom: 20px;
+                right: 20px;
+            }
+
+            .video-caption h2 {
+                font-size: 1.4rem;
+            }
+
+            .video-caption p {
+                font-size: 0.85rem;
+            }
+
+            .play-btn-large {
+                width: 80px;
+                height: 80px;
+            }
+
+            .play-btn-large i {
+                width: 30px;
+                height: 30px;
+            }
+
+            .featured-video-container {
+                margin-bottom: 4rem;
+            }
+
+            .v-info h3 {
+                font-size: 1.1rem;
+            }
+
+            .support-box {
+                flex-direction: column;
+                text-align: center;
+                padding: 40px 20px;
+            }
+
+            .support-image {
+                margin-top: 30px;
+                width: 150px;
+            }
         }
     </style>
 @endsection

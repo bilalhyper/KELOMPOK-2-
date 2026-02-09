@@ -60,7 +60,7 @@
                         {{-- Image Section (Nike Style - Floating Rounded) --}}
                         <div class="product-image-container">
                             <div class="product-new-image">
-                                <img src="{{ $unit->image_path ? asset('storage/' . $unit->image_path) : asset('images/' . $defaultImage) }}"
+                                <img src="{{ $unit->image_path ? asset('storage/' . str_replace('public/', '', $unit->image_path)) : asset('images/' . $defaultImage) }}"
                                     alt="{{ $unit->name }}">
                             </div>
                         </div>
@@ -107,10 +107,10 @@
                                 <div class="spec-item-new">
                                     <div class="spec-icon-box white-icon">
                                         <i
-                                            class="fa-solid {{ ($unit->status === 'Ready' || $unit->status === 'available') ? 'fa-circle-check' : 'fa-circle-xmark' }}"></i>
+                                            class="fa-solid {{ in_array(strtolower($unit->status), ['tersedia', 'ready', 'available']) ? 'fa-circle-check' : 'fa-circle-xmark' }}"></i>
                                     </div>
                                     <span class="spec-text">
-                                        {{ ($unit->status === 'Ready' || $unit->status === 'available') ? 'Tersedia' : 'Booked' }}
+                                        {{ in_array(strtolower($unit->status), ['tersedia', 'ready', 'available']) ? 'Tersedia' : $unit->status }}
                                     </span>
                                 </div>
                             </div>
@@ -177,25 +177,40 @@
 
     {{-- Support Banner --}}
     {{-- Support Banner Card --}}
+    {{-- Terms & Conditions Section --}}
     <section class="support-section reveal">
         <div class="container">
             <div class="support-box">
                 <div class="support-content">
-                    <h2 class="support-title">Perlu Bantuan?</h2>
-                    <div class="support-contacts">
-                        <div class="contact-item">
-                            <span class="contact-label">Telephone :</span>
-                            <strong class="contact-value">085104711117</strong>
-                        </div>
-                        <div class="contact-item">
-                            <span class="contact-label">Whatsapp :</span>
-                            <strong class="contact-value">085733311117</strong>
-                        </div>
-                    </div>
+                    <h2 class="support-title">Syarat & Ketentuan</h2>
+                    <ul class="support-list"
+                        style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 15px;">
+                        <li style="display: flex; gap: 10px; align-items: start; font-size: 1.1rem; color: #fff;">
+                            <i class="fa-solid fa-check-circle" style="color: #fff; margin-top: 5px;"></i>
+                            <span>Wajib memiliki EKTP & SIM C aktif.</span>
+                        </li>
+                        <li style="display: flex; gap: 10px; align-items: start; font-size: 1.1rem; color: #fff;">
+                            <i class="fa-solid fa-check-circle" style="color: #fff; margin-top: 5px;"></i>
+                            <span>Pembayaran lunas di awal (Full Payment).</span>
+                        </li>
+                        <li style="display: flex; gap: 10px; align-items: start; font-size: 1.1rem; color: #fff;">
+                            <i class="fa-solid fa-check-circle" style="color: #fff; margin-top: 5px;"></i>
+                            <span>Menjaminkan ID asli (KTP/SIM) sebagai deposit.</span>
+                        </li>
+                        <li style="display: flex; gap: 10px; align-items: start; font-size: 1.1rem; color: #fff;">
+                            <i class="fa-solid fa-check-circle" style="color: #fff; margin-top: 5px;"></i>
+                            <span>Kerusakan unit menjadi tanggung jawab penyewa.</span>
+                        </li>
+                        <li style="display: flex; gap: 10px; align-items: start; font-size: 1.1rem; color: #fff;">
+                            <i class="fa-solid fa-check-circle" style="color: #fff; margin-top: 5px;"></i>
+                            <span>Keterlambatan pengembalian dikenakan denda sesuai ketentuan.</span>
+                        </li>
+                    </ul>
                 </div>
                 <div class="support-image">
-                    <img src="https://cdni.iconscout.com/illustration/premium/thumb/customer-support-illustration-download-in-svg-png-gif-file-formats--call-center-service-concept-pack-business-illustrations-4849045.png"
-                        alt="Support Team">
+                    {{-- Using a different illustration for T&C or keeping generic --}}
+                    <img src="https://cdni.iconscout.com/illustration/premium/thumb/checklist-illustration-download-in-svg-png-gif-file-formats--task-list-clipboard-business-miscellaneous-pack-illustrations-4849051.png"
+                        alt="Terms and Conditions">
                 </div>
             </div>
         </div>
@@ -426,6 +441,13 @@
             text-transform: uppercase;
             letter-spacing: 0.5px;
             line-height: 1.1;
+            /* Fix height for alignment */
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            min-height: 50px;
+            /* Force 2 lines height */
         }
 
         .product-new-subtitle {
@@ -433,6 +455,10 @@
             font-size: 14px;
             font-weight: 400;
             margin-bottom: 25px;
+            /* Force single line */
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
 
         /* Specs Grid Box */

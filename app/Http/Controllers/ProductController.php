@@ -74,7 +74,7 @@ class ProductController extends Controller
 
     public function paketTrip()
     {
-        $tripPackages = Trip::where('status', 'Aktif')->paginate(6);
+        $tripPackages = Trip::where('status', 'Aktif')->paginate(3);
         return view('packages', compact('tripPackages'));
     }
 

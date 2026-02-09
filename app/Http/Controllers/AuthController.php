@@ -27,11 +27,11 @@ class AuthController extends Controller
 
         if (auth()->attempt($credentials)) {
             $request->session()->regenerate();
-            
+
             if (auth()->user()->is_admin) {
                 return redirect('/admin/dashboard');
             }
-            
+
             return redirect()->intended('/');
         }
 
@@ -43,13 +43,15 @@ class AuthController extends Controller
     public function register(Request $request)
     {
         $request->validate([
-            'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'string', 'email', 'max:255', 'unique:users'],
             'password' => ['required', 'string', 'min:8', 'confirmed'],
         ]);
 
+        // Generate name from email (e.g. user@example.com -> user)
+        $name = explode('@', $request->email)[0];
+
         User::create([
-            'name' => $request->name,
+            'name' => $name,
             'email' => $request->email,
             'password' => Hash::make($request->password),
         ]);

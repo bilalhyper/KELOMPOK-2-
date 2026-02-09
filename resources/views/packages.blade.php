@@ -99,25 +99,39 @@
 
     {{-- Support Banner matching image --}}
     {{-- Support Banner Card --}}
+    {{-- Terms & Conditions Section --}}
     <section class="support-section reveal">
         <div class="container">
             <div class="support-box">
                 <div class="support-content">
-                    <h2 class="support-title">Perlu Bantuan?</h2>
-                    <div class="support-contacts">
-                        <div class="contact-item">
-                            <span class="contact-label">Telephone :</span>
-                            <strong class="contact-value">085104711117</strong>
-                        </div>
-                        <div class="contact-item">
-                            <span class="contact-label">Whatsapp :</span>
-                            <strong class="contact-value">085733311117</strong>
-                        </div>
-                    </div>
+                    <h2 class="support-title">Syarat & Ketentuan</h2>
+                    <ul class="support-list"
+                        style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 15px;">
+                        <li style="display: flex; gap: 10px; align-items: start; font-size: 1.1rem; color: #fff;">
+                            <i data-lucide="check-circle" style="color: #fff; margin-top: 5px; width: 20px;"></i>
+                            <span>Wajib memiliki EKTP & SIM C aktif.</span>
+                        </li>
+                        <li style="display: flex; gap: 10px; align-items: start; font-size: 1.1rem; color: #fff;">
+                            <i data-lucide="check-circle" style="color: #fff; margin-top: 5px; width: 20px;"></i>
+                            <span>Pembayaran lunas di awal (Full Payment).</span>
+                        </li>
+                        <li style="display: flex; gap: 10px; align-items: start; font-size: 1.1rem; color: #fff;">
+                            <i data-lucide="check-circle" style="color: #fff; margin-top: 5px; width: 20px;"></i>
+                            <span>Menjaminkan ID asli (KTP/SIM) sebagai deposit.</span>
+                        </li>
+                        <li style="display: flex; gap: 10px; align-items: start; font-size: 1.1rem; color: #fff;">
+                            <i data-lucide="check-circle" style="color: #fff; margin-top: 5px; width: 20px;"></i>
+                            <span>Kerusakan unit menjadi tanggung jawab penyewa.</span>
+                        </li>
+                        <li style="display: flex; gap: 10px; align-items: start; font-size: 1.1rem; color: #fff;">
+                            <i data-lucide="check-circle" style="color: #fff; margin-top: 5px; width: 20px;"></i>
+                            <span>Keterlambatan pengembalian dikenakan denda sesuai ketentuan.</span>
+                        </li>
+                    </ul>
                 </div>
                 <div class="support-image">
-                    <img src="https://cdni.iconscout.com/illustration/premium/thumb/customer-support-illustration-download-in-svg-png-gif-file-formats--call-center-service-concept-pack-business-illustrations-4849045.png"
-                        alt="Support Team">
+                    <img src="https://cdni.iconscout.com/illustration/premium/thumb/checklist-illustration-download-in-svg-png-gif-file-formats--task-list-clipboard-business-miscellaneous-pack-illustrations-4849051.png"
+                        alt="Terms and Conditions">
                 </div>
             </div>
         </div>
@@ -371,7 +385,8 @@
         }
 
         .support-box {
-            background: #F1780F; /* Orange */
+            background: #F1780F;
+            /* Orange */
             border-radius: 20px;
             padding: 40px 50px;
             display: flex;
@@ -435,7 +450,7 @@
             width: 100%;
             height: auto;
             max-width: 200px;
-            filter: drop-shadow(0 10px 20px rgba(0,0,0,0.1));
+            filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.1));
         }
 
         @media (max-width: 992px) {
@@ -452,7 +467,8 @@
             }
 
             .trip-img-wrapper-new {
-                height: 220px; /* Taller image on mobile */
+                height: 220px;
+                /* Taller image on mobile */
             }
 
             .support-box {
@@ -460,11 +476,13 @@
                 text-align: center;
                 padding: 40px 20px;
             }
+
             .support-contacts {
                 justify-content: center;
                 flex-direction: column;
                 gap: 10px;
             }
+
             .support-image {
                 margin-top: 30px;
                 width: 150px;

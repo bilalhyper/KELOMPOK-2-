@@ -25,18 +25,20 @@
             <div class="welcome-content reveal reveal-delay-1">
                 <h2 class="welcome-title">Selamat Datang!</h2>
                 <p class="welcome-desc">
-                    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Curabitur sit amet eros nec sapien malesuada
-                    fermentum. Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia curae; Morbi
-                    non lorem vitae turpis facilisis pulvinar. Donec vehicula, justo at efficitur fermentum, erat sapien
-                    gravida nisl, nec bibendum odio elit non urna. Integer ac turpis a erat hendrerit consequat. Vivamus vel
-                    urna at elit facilisis tincidunt.
+                    Trans19 Adventure adalah penyedia layanan rental kendaraan offroad terpercaya untuk petualangan Anda.
+                    Kami menawarkan berbagai pilihan motor trail dan jeep yang terawat dengan baik untuk menemani perjalanan
+                    Anda menjelajahi keindahan alam Indonesia.
+                    Dengan pengalaman bertahun-tahun, kami berkomitmen memberikan layanan terbaik dan kendaraan berkualitas
+                    untuk membuat petualangan Anda lebih berkesan dan aman.
                 </p>
                 <a href="{{ route('unit-rental') }}" class="welcome-booking-btn">Booking Sekarang</a>
             </div>
-            <div class="welcome-image-box reveal reveal-delay-2">
-                <div class="image-placeholder-inner"
-                    style="background-image: url('{{ asset('images/about-image.png') }}'); background-size: cover; background-position: center;">
-                </div>
+            <div class="welcome-image-box reveal reveal-delay-2" style="position: relative; overflow: hidden;">
+                <iframe
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15565.828770964523!2d112.61418381160127!3d-8.015054442084717!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2dd62797661a6bb7%3A0x30712624c5f15763!2sTRIPTRANS19!5e1!3m2!1sen!2sid!4v1770654724245!5m2!1sen!2sid"
+                    width="100%" height="100%" style="border:0; position: absolute; top: 0; left: 0;" allowfullscreen=""
+                    loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
             </div>
         </div>
     </section>
@@ -47,39 +49,51 @@
             <h2 class="features-title">Kenapa pilih <span style="color: var(--booking-orange)">Trans19</span> ?</h2>
             <div class="features-grid">
                 <div class="feature-card reveal reveal-delay-1">
-                    <div class="feature-image">
-                        <img src="{{ asset('images/trail-unit.jpg') }}" alt="Rental Trail & Jeep">
+                    <div class="feature-icon-circle">
+                        <i data-lucide="bike" style="width: 24px; height: 24px;"></i>
                     </div>
                     <div class="feature-content">
                         <h3>Rental Trail & Jeep</h3>
                         <p>Motor trail & Jeep berkualitas dengan kondisi terbaik untuk petualangan Anda</p>
+                        <a href="{{ route('unit-rental') }}" class="feature-learn-more">
+                            Lihat selengkapnya <i data-lucide="chevron-right" style="width: 14px;"></i>
+                        </a>
                     </div>
                 </div>
                 <div class="feature-card reveal reveal-delay-2">
-                    <div class="feature-image">
-                        <img src="{{ asset('images/jeep-unit.jpg') }}" alt="Guide & Driver Jeep">
+                    <div class="feature-icon-circle">
+                        <i data-lucide="user-check" style="width: 24px; height: 24px;"></i>
                     </div>
                     <div class="feature-content">
-                        <h3>Guide & Driver Jeep</h3>
+                        <h3>Guide & Driver</h3>
                         <p>Dipandu oleh guide lokal dan driver jeep berpengalaman</p>
+                        <a href="#" class="feature-learn-more">
+                            Lihat selengkapnya <i data-lucide="chevron-right" style="width: 14px;"></i>
+                        </a>
                     </div>
                 </div>
                 <div class="feature-card reveal reveal-delay-3">
-                    <div class="feature-image">
-                        <img src="{{ asset('images/highlights/large.png') }}" alt="4x4 Offroad">
+                    <div class="feature-icon-circle">
+                        <i data-lucide="car" style="width: 24px; height: 24px;"></i>
                     </div>
                     <div class="feature-content">
                         <h3>4x4 Offroad</h3>
                         <p>Jelajahi medan ekstrem dengan panduan profesional</p>
+                        <a href="#" class="feature-learn-more">
+                            Lihat selengkapnya <i data-lucide="chevron-right" style="width: 14px;"></i>
+                        </a>
                     </div>
                 </div>
                 <div class="feature-card reveal reveal-delay-4">
-                    <div class="feature-image">
-                        <img src="{{ asset('images/paket-trip.jpg') }}" alt="Paket Trip">
+                    <div class="feature-icon-circle">
+                        <i data-lucide="map" style="width: 24px; height: 24px;"></i>
                     </div>
                     <div class="feature-content">
                         <h3>Paket Trip</h3>
                         <p>Nikmati keindahan alam dengan paket trip yang aman dan nyaman</p>
+                        <a href="{{ url('/paket-trip') }}" class="feature-learn-more">
+                            Lihat selengkapnya <i data-lucide="chevron-right" style="width: 14px;"></i>
+                        </a>
                     </div>
                 </div>
             </div>
@@ -97,26 +111,6 @@
             <div class="highlight-grid-bento">
                 @php
                     $videos = $highlightVideos->take(3);
-                    if ($videos->isEmpty()) {
-                        // Fallback data if DB is empty
-                        $videos = collect([
-                            (object) [
-                                'title' => 'Paket Trip ke Coban Talun',
-                                'video_url' => '#',
-                                'thumbnail_path' => 'highlights/large.png'
-                            ],
-                            (object) [
-                                'title' => 'Jeep Offroad Experience',
-                                'video_url' => '#',
-                                'thumbnail_path' => 'highlights/small1.png'
-                            ],
-                            (object) [
-                                'title' => 'Adventure Trail Riding',
-                                'video_url' => '#',
-                                'thumbnail_path' => 'highlights/small2.png'
-                            ]
-                        ]);
-                    }
                 @endphp
 
                 @foreach($videos as $index => $video)
@@ -149,7 +143,7 @@
     <main id="homepage-main">
         <!-- Rental unit Section -->
         <div class="section-container reveal" id="products-section">
-            <h2 class="section-title centered">Pilihan Rental Unit</h2>
+            <h2 class="section-title centered">Pilihan Unit Rental</h2>
             <p class="section-desc centered">
                 Temukan unit kendaraan terbaik untuk petualangan Anda. Dari motor trail yang tangguh hingga jeep yang
                 nyaman, kami siap menemani perjalanan tak terlupakan Anda.
@@ -159,7 +153,7 @@
                     @foreach(($rentalUnits ?? collect())->take(3) as $unit)
                         <div class="glass-card animate-fade" onclick="window.location='/product/{{ $unit->id }}'">
                             <div class="glass-card-image-wrapper">
-                                <img src="{{ $unit->image_path ? asset('storage/' . $unit->image_path) : (isset($unit->category) && strtolower($unit->category) == 'jeep' ? asset('images/jeep-unit.jpg') : asset('images/trail-unit.jpg')) }}"
+                                <img src="{{ $unit->image_path ? asset('storage/' . str_replace('public/', '', $unit->image_path)) : (isset($unit->category) && strtolower($unit->category) == 'jeep' ? asset('images/jeep-unit.jpg') : asset('images/trail-unit.jpg')) }}"
                                     alt="{{ $unit->name }}">
                             </div>
                             <div class="glass-card-content">
@@ -178,8 +172,13 @@
                                         <span>{{ strtolower($unit->category) == 'jeep' ? '6 Pax' : '150cc' }}</span>
                                     </div>
                                     <div class="stat-item">
-                                        <i data-lucide="fuel"></i>
-                                        <span>Free BBM</span>
+                                        @if(in_array(strtolower($unit->status), ['tersedia', 'ready']))
+                                            <i data-lucide="check-circle" style="color: #22c55e;"></i>
+                                            <span style="color: #22c55e;">{{ $unit->status }}</span>
+                                        @else
+                                            <i data-lucide="x-circle" style="color: #ef4444;"></i>
+                                            <span style="color: #ef4444;">{{ $unit->status }}</span>
+                                        @endif
                                     </div>
                                 </div>
 
@@ -475,17 +474,40 @@
         }
 
         @media (max-width: 992px) {
-            .hero-box { height: 70vh; }
-            .hero-logo { width: 180px; }
-            .hero-description { font-size: 1rem; }
+            .hero-box {
+                height: 70vh;
+            }
+
+            .hero-logo {
+                width: 180px;
+            }
+
+            .hero-description {
+                font-size: 1rem;
+            }
         }
 
         @media (max-width: 768px) {
-            .econique { font-size: 1.8rem; }
-            .coban-talun { font-size: 2.2rem; letter-spacing: 4px; }
-            .hero-logo { width: 200px; }
-            .hero-description { font-size: 0.95rem; }
-            .btn-mulai { padding: 0.8rem 2rem; }
+            .econique {
+                font-size: 1.8rem;
+            }
+
+            .coban-talun {
+                font-size: 2.2rem;
+                letter-spacing: 4px;
+            }
+
+            .hero-logo {
+                width: 200px;
+            }
+
+            .hero-description {
+                font-size: 0.95rem;
+            }
+
+            .btn-mulai {
+                padding: 0.8rem 2rem;
+            }
         }
 
         /* Welcome Section */
@@ -518,65 +540,99 @@
         .features-grid {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
-            gap: 1rem;
+            gap: 1.5rem;
         }
 
         .feature-card {
-            background: #1a1a1a;
-            border-radius: 15px;
+            background: linear-gradient(180deg, #111111 0%, #1a1a1a 60%, #3a2212 100%);
+            /* Simulating the glow at bottom */
+            border-radius: 20px;
             overflow: hidden;
             transition: var(--transition);
-            border: 1px solid rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.08);
             display: flex;
             flex-direction: column;
+            padding: 2rem 1.5rem;
+            position: relative;
+            height: 100%;
+            min-height: 320px;
+            /* Taller card */
+            justify-content: flex-start;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
         }
 
         .feature-card:hover {
-            transform: translateY(-10px);
-            background: #222;
-            border-color: var(--booking-orange);
+            transform: translateY(-5px);
+            border-color: rgba(255, 126, 61, 0.3);
+            box-shadow: 0 15px 40px rgba(255, 126, 61, 0.15);
+            /* Orange glow on hover */
         }
 
-        .feature-image {
-            width: 100%;
-            height: 110px;
-            overflow: hidden;
+        .feature-icon-circle {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.05);
+            /* Glassy circle */
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 2rem;
+            color: #FF8C00;
+            /* Orange icon */
+            box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.5);
         }
 
-        .feature-image img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: var(--transition);
-        }
-
-        .feature-card:hover .feature-image img {
-            transform: scale(1.1);
+        /* Inner glow for icon */
+        .feature-icon-circle i {
+            filter: drop-shadow(0 0 5px rgba(255, 140, 0, 0.5));
         }
 
         .feature-content {
-            padding: 1.2rem 1rem;
             flex-grow: 1;
             display: flex;
             flex-direction: column;
-            align-items: flex-start;
+            gap: 0.8rem;
             text-align: left;
-            gap: 0.4rem;
+            padding: 0;
+            /* Removing previous padding */
         }
 
         .feature-content h3 {
-            font-size: 20px !important;
+            font-size: 1.5rem !important;
             font-weight: 700 !important;
             margin: 0;
             color: white;
             line-height: 1.2;
+            letter-spacing: -0.5px;
         }
 
         .feature-content p {
-            font-size: 14px;
+            font-size: 0.95rem;
             color: rgba(255, 255, 255, 0.6);
-            line-height: 1.5;
+            line-height: 1.6;
             margin: 0;
+            margin-bottom: auto;
+            /* Push link to bottom */
+        }
+
+        .feature-learn-more {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            margin-top: 1.5rem;
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .feature-learn-more:hover {
+            color: #FF8C00;
+            gap: 8px;
+            /* Animate arrow */
         }
 
         @media (max-width: 1200px) {
@@ -587,7 +643,10 @@
         }
 
         @media (max-width: 768px) {
-            .features-section { padding: 50px 5%; }
+            .features-section {
+                padding: 50px 5%;
+            }
+
             .features-grid {
                 grid-template-columns: 1fr;
             }
@@ -663,12 +722,16 @@
         }
 
         @media (max-width: 992px) {
-            .welcome-section { padding: 60px 5%; }
+            .welcome-section {
+                padding: 60px 5%;
+            }
+
             .welcome-container {
                 grid-template-columns: 1fr;
                 gap: 2.5rem;
                 text-align: center;
             }
+
             .welcome-content {
                 align-items: center;
                 text-align: center;
@@ -678,6 +741,7 @@
                 text-align: center;
                 font-size: 24px;
             }
+
             .welcome-desc {
                 text-align: center;
                 margin-bottom: 2rem;
@@ -685,8 +749,14 @@
         }
 
         @media (max-width: 480px) {
-            .welcome-title { font-size: 22px; }
-            .welcome-booking-btn { width: 100%; text-align: center; }
+            .welcome-title {
+                font-size: 22px;
+            }
+
+            .welcome-booking-btn {
+                width: 100%;
+                text-align: center;
+            }
         }
 
         /* Main Content */
@@ -795,12 +865,19 @@
         }
 
         @media (max-width: 768px) {
-            .section-container { padding: 50px 5%; }
-            .section-title { font-size: 24px; }
+            .section-container {
+                padding: 50px 5%;
+            }
+
+            .section-title {
+                font-size: 24px;
+            }
+
             #rental-grid {
                 grid-template-columns: 1fr !important;
                 gap: 1.5rem !important;
             }
+
             #rental-grid .product-new-card {
                 width: 100%;
                 min-width: 0;
@@ -1465,76 +1542,76 @@
 
             const features = unit.category === 'Jeep'
                 ? `<li><i data-lucide="check"></i><span>Kapasitas 6 Orang</span></li>
-                                   <li><i data-lucide="check"></i><span>Include Driver</span></li>
-                                   <li><i data-lucide="check"></i><span>Jemput Malkot</span></li>`
+                                                           <li><i data-lucide="check"></i><span>Include Driver</span></li>
+                                                           <li><i data-lucide="check"></i><span>Jemput Malkot</span></li>`
                 : `<li><i data-lucide="check"></i><span>Kondisi Unit Sehat</span></li>
-                                   <li><i data-lucide="check"></i><span>Gear Lengkap (Helm/Glove)</span></li>
-                                   <li><i data-lucide="check"></i><span>Free BBM & Guide Jalur</span></li>`;
+                                                           <li><i data-lucide="check"></i><span>Gear Lengkap (Helm/Glove)</span></li>
+                                                           <li><i data-lucide="check"></i><span>Free BBM & Guide Jalur</span></li>`;
 
             return `
-                                <div class="product-new-card animate-fade" onclick="window.location='/product/${unit.id}'">
-                                    <div class="product-new-image">
-                                        <img src="${imageUrl}" alt="${unit.name}">
-                                    </div>
-                                    <div class="product-new-content">
-                                        <h3 class="product-new-title">${unit.name}</h3>
-                                        <ul class="product-new-features">
-                                            ${features}
-                                        </ul>
-                                        <div class="product-new-footer">
-                                            <div class="product-new-price">Rp${parseInt(unit.price).toLocaleString('id-ID')}</div>
-                                            <button class="product-new-btn">Pesan</button>
-                                        </div>
-                                    </div>
-                                </div>
-                            `;
+                                                        <div class="product-new-card animate-fade" onclick="window.location='/product/${unit.id}'">
+                                                            <div class="product-new-image">
+                                                                <img src="${imageUrl}" alt="${unit.name}">
+                                                            </div>
+                                                            <div class="product-new-content">
+                                                                <h3 class="product-new-title">${unit.name}</h3>
+                                                                <ul class="product-new-features">
+                                                                    ${features}
+                                                                </ul>
+                                                                <div class="product-new-footer">
+                                                                    <div class="product-new-price">Rp${parseInt(unit.price).toLocaleString('id-ID')}</div>
+                                                                    <button class="product-new-btn">Pesan</button>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    `;
         }
 
         function renderProductCard(product) {
             return `
-                                <div class="product-new-card animate-fade" onclick="window.location='/product/${product.id}'">
-                                    <div class="product-new-image">
-                                        <img src="${product.image}" alt="${product.name}">
-                                    </div>
-                                    <div class="product-new-content">
-                                        <h3 class="product-new-title">${product.name}</h3>
-                                        <ul class="product-new-features">
-                                            <li><i data-lucide="check"></i><span>Premium Quality Service</span></li>
-                                            <li><i data-lucide="check"></i><span>Best Experience Guaranteed</span></li>
-                                            <li><i data-lucide="check"></i><span>Verified Adventure Unit</span></li>
-                                        </ul>
-                                        <div class="product-new-footer">
-                                            <div class="product-new-price">Rp${product.price ? product.price.toLocaleString('id-ID') : '0'}</div>
-                                            <button class="product-new-btn">Pesan</button>
-                                        </div>
-                                    </div>
-                                </div>
-                            `;
+                                                        <div class="product-new-card animate-fade" onclick="window.location='/product/${product.id}'">
+                                                            <div class="product-new-image">
+                                                                <img src="${product.image}" alt="${product.name}">
+                                                            </div>
+                                                            <div class="product-new-content">
+                                                                <h3 class="product-new-title">${product.name}</h3>
+                                                                <ul class="product-new-features">
+                                                                    <li><i data-lucide="check"></i><span>Premium Quality Service</span></li>
+                                                                    <li><i data-lucide="check"></i><span>Best Experience Guaranteed</span></li>
+                                                                    <li><i data-lucide="check"></i><span>Verified Adventure Unit</span></li>
+                                                                </ul>
+                                                                <div class="product-new-footer">
+                                                                    <div class="product-new-price">Rp${product.price ? product.price.toLocaleString('id-ID') : '0'}</div>
+                                                                    <button class="product-new-btn">Pesan</button>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    `;
         }
 
         function renderTripCard(product) {
             return `
-                                <div class="product-new-card animate-fade" onclick="window.location='/product/${product.id}?type=trip'">
-                                    <div class="product-new-image">
-                                        <img src="${product.image}" alt="${product.name}">
-                                    </div>
-                                    <div class="product-new-content">
-                                        <h3 class="product-new-title">${product.name}</h3>
-                                        <p class="product-new-subtitle" style="color: #ffffff; font-weight: 600; margin-bottom: 0.8rem;">${product.highlight || 'Highlight Trip Wisata'}</p>
-                                        <div style="display: flex; gap: 10px; margin-bottom: 1rem; align-items: flex-start;">
-                                            <i data-lucide="map-pin" style="width: 18px; height: 18px; color: white; flex-shrink: 0; margin-top: 2px;"></i>
-                                            <span style="font-size: 0.8rem; color: #ffffff; line-height: 1.4;">${product.destination || 'Malang, Jawa Timur'}</span>
-                                        </div>
-                                        <p style="color: #ffffff; font-size: 0.8rem; line-height: 1.5; opacity: 0.8; margin-bottom: 1rem;">
-                                            ${product.description ? (product.description.length > 120 ? product.description.substring(0, 120) + '...' : product.description) : 'Nikmati keindahan alam dengan paket trip eksklusif kami.'}
-                                        </p>
-                                        <div class="product-new-footer">
-                                            <div class="product-new-price">Rp${product.price ? product.price.toLocaleString('id-ID') : '0'}</div>
-                                            <button class="product-new-btn">Pesan</button>
-                                        </div>
-                                    </div>
-                                </div>
-                            `;
+                                                        <div class="product-new-card animate-fade" onclick="window.location='/product/${product.id}?type=trip'">
+                                                            <div class="product-new-image">
+                                                                <img src="${product.image}" alt="${product.name}">
+                                                            </div>
+                                                            <div class="product-new-content">
+                                                                <h3 class="product-new-title">${product.name}</h3>
+                                                                <p class="product-new-subtitle" style="color: #ffffff; font-weight: 600; margin-bottom: 0.8rem;">${product.highlight || 'Highlight Trip Wisata'}</p>
+                                                                <div style="display: flex; gap: 10px; margin-bottom: 1rem; align-items: flex-start;">
+                                                                    <i data-lucide="map-pin" style="width: 18px; height: 18px; color: white; flex-shrink: 0; margin-top: 2px;"></i>
+                                                                    <span style="font-size: 0.8rem; color: #ffffff; line-height: 1.4;">${product.destination || 'Malang, Jawa Timur'}</span>
+                                                                </div>
+                                                                <p style="color: #ffffff; font-size: 0.8rem; line-height: 1.5; opacity: 0.8; margin-bottom: 1rem;">
+                                                                    ${product.description ? (product.description.length > 120 ? product.description.substring(0, 120) + '...' : product.description) : 'Nikmati keindahan alam dengan paket trip eksklusif kami.'}
+                                                                </p>
+                                                                <div class="product-new-footer">
+                                                                    <div class="product-new-price">Rp${product.price ? product.price.toLocaleString('id-ID') : '0'}</div>
+                                                                    <button class="product-new-btn">Pesan</button>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    `;
         }
 
 

@@ -14,7 +14,7 @@ class ProfileController extends Controller
     public function index()
     {
         $user = Auth::user() ?: \App\Models\User::first();
-        
+
         if (!$user) {
             return redirect('/')->with('error', 'User not found.');
         }
@@ -32,10 +32,10 @@ class ProfileController extends Controller
             ->get();
 
         return view('profile', compact(
-            'user', 
-            'totalOrders', 
-            'processingOrders', 
-            'completedOrders', 
+            'user',
+            'totalOrders',
+            'processingOrders',
+            'completedOrders',
             'totalTransaction',
             'recentOrders'
         ));
@@ -44,13 +44,13 @@ class ProfileController extends Controller
     public function history()
     {
         $user = Auth::user() ?: \App\Models\User::first();
-        
+
         if (!$user) {
             return redirect('/')->with('error', 'User not found.');
         }
 
         $orders = Order::where('user_id', $user->id)->latest()->get();
-        
+
         // Stats for hero
         $totalOrders = Order::where('user_id', $user->id)->count();
         $completedOrders = Order::where('user_id', $user->id)->where('status', 'Selesai')->count();
@@ -67,7 +67,7 @@ class ProfileController extends Controller
         $units = \App\Models\Unit::all()->keyBy('name');
         $trips = \App\Models\Trip::all()->keyBy('name');
 
-        $orders->each(function($order) use ($units, $trips) {
+        $orders->each(function ($order) use ($units, $trips) {
             $image = null;
             if ($order->category === 'paket-trip') {
                 $trip = $trips->get($order->unit_name);
@@ -85,7 +85,7 @@ class ProfileController extends Controller
     public function edit()
     {
         $user = Auth::user() ?: \App\Models\User::first();
-        
+
         if (!$user) {
             return redirect('/')->with('error', 'User not found.');
         }
@@ -112,6 +112,7 @@ class ProfileController extends Controller
             'address' => 'nullable|string',
             'id_number' => 'nullable|string|max:50',
             'gender' => 'nullable|string|in:Laki-laki,Perempuan',
+            'bio' => 'nullable|string|max:500',
         ]);
 
         $user->update($validated);
@@ -122,7 +123,8 @@ class ProfileController extends Controller
     public function storeOrder(Request $request)
     {
         $user = Auth::user();
-        if (!$user) return redirect('/login');
+        if (!$user)
+            return redirect('/login');
 
         $request->validate([
             'unit_name' => 'required|string',
@@ -166,14 +168,14 @@ class ProfileController extends Controller
         // Midtrans Integration
         try {
             \Midtrans\Config::$serverKey = config('services.midtrans.server_key');
-            \Midtrans\Config::$isProduction = (bool)config('services.midtrans.is_production');
+            \Midtrans\Config::$isProduction = (bool) config('services.midtrans.is_production');
             \Midtrans\Config::$isSanitized = true;
             \Midtrans\Config::$is3ds = true;
 
             $params = [
                 'transaction_details' => [
                     'order_id' => $orderId,
-                    'gross_amount' => (int)$request->total_price,
+                    'gross_amount' => (int) $request->total_price,
                 ],
                 'customer_details' => [
                     'first_name' => $request->name,
@@ -183,7 +185,7 @@ class ProfileController extends Controller
             ];
 
             $snapToken = \Midtrans\Snap::getSnapToken($params);
-            
+
             return response()->json([
                 'success' => true,
                 'snap_token' => $snapToken,
@@ -200,7 +202,7 @@ class ProfileController extends Controller
     public function handleNotification(Request $request)
     {
         \Midtrans\Config::$serverKey = config('services.midtrans.server_key');
-        \Midtrans\Config::$isProduction = (bool)config('services.midtrans.is_production');
+        \Midtrans\Config::$isProduction = (bool) config('services.midtrans.is_production');
 
         try {
             $notification = new \Midtrans\Notification();
@@ -230,10 +232,11 @@ class ProfileController extends Controller
     public function cancelOrder(Request $request, $id)
     {
         $user = Auth::user();
-        if (!$user) return redirect('/login');
+        if (!$user)
+            return redirect('/login');
 
         $order = Order::where('id', $id)->where('user_id', $user->id)->firstOrFail();
-        
+
         // Allowed to cancel regardless of status as requested by user
         if ($order->status === 'Dibatalkan') {
             return back()->with('error', 'Pesanan ini sudah dibatalkan.');
@@ -250,7 +253,8 @@ class ProfileController extends Controller
     public function uploadProof(Request $request, $id)
     {
         $user = Auth::user();
-        if (!$user) return redirect('/login');
+        if (!$user)
+            return redirect('/login');
 
         $request->validate([
             'payment_proof' => 'required|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
@@ -261,7 +265,7 @@ class ProfileController extends Controller
         if ($request->hasFile('payment_proof')) {
             $imageName = time() . '.' . $request->payment_proof->extension();
             $request->payment_proof->move(public_path('images/proofs'), $imageName);
-            
+
             $order->update([
                 'payment_proof' => 'images/proofs/' . $imageName
             ]);
@@ -275,17 +279,19 @@ class ProfileController extends Controller
     public function invoice($id)
     {
         $user = Auth::user();
-        if (!$user) return redirect('/login');
+        if (!$user)
+            return redirect('/login');
 
         $order = Order::where('id', $id)->where('user_id', $user->id)->firstOrFail();
-        
+
         return view('invoice', compact('order', 'user'));
     }
 
     public function storeReview(Request $request, $id)
     {
         $user = Auth::user();
-        if (!$user) return redirect('/login');
+        if (!$user)
+            return redirect('/login');
 
         $request->validate([
             'rating' => 'required|integer|min:1|max:5',

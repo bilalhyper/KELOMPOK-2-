@@ -27,6 +27,7 @@ class User extends Authenticatable
         'address',
         'id_number',
         'gender',
+        'bio',
     ];
 
     /**
