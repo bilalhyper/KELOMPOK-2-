@@ -19,6 +19,7 @@ class Unit extends Model
         'routes',
         'specifications',
         'cc',
+        'passenger_capacity',
         'fuel_type',
         'transmission',
     ];

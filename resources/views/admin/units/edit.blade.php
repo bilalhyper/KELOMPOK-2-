@@ -47,6 +47,41 @@
                     </div>
                 </div>
 
+                <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1.5rem; margin-top: 1.5rem;">
+                    <!-- CC Field (For Trail) -->
+                    <div class="form-group" id="cc-group">
+                        <label class="form-label">Kapasitas Mesin (CC)</label>
+                        <input type="text" name="cc" value="{{ $unit->cc }}" class="form-control"
+                            placeholder="Contoh: 150cc">
+                    </div>
+
+                    <!-- Passenger Capacity (For Jeep) -->
+                    <div class="form-group" id="passenger-group" style="display: none;">
+                        <label class="form-label">Kapasitas Penumpang</label>
+                        <input type="text" name="passenger_capacity" value="{{ $unit->passenger_capacity }}"
+                            class="form-control" placeholder="Contoh: 5 Orang">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Bahan Bakar</label>
+                        <select name="fuel_type" class="form-control form-select">
+                            <option value="">-- Pilih --</option>
+                            <option value="Bensin" {{ $unit->fuel_type == 'Bensin' ? 'selected' : '' }}>Bensin</option>
+                            <option value="Solar" {{ $unit->fuel_type == 'Solar' ? 'selected' : '' }}>Solar</option>
+                            <option value="Listrik" {{ $unit->fuel_type == 'Listrik' ? 'selected' : '' }}>Listrik</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Transmisi</label>
+                        <select name="transmission" class="form-control form-select">
+                            <option value="">-- Pilih --</option>
+                            <option value="Manual" {{ $unit->transmission == 'Manual' ? 'selected' : '' }}>Manual</option>
+                            <option value="Matic" {{ $unit->transmission == 'Matic' ? 'selected' : '' }}>Matic</option>
+                        </select>
+                    </div>
+                </div>
+
                 <div class="form-group">
                     <label class="form-label">Gambar Unit</label>
                     <div style="display: flex; gap: 1.5rem; align-items: flex-start;">
@@ -119,4 +154,28 @@
             </form>
         </div>
     </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const categorySelect = document.querySelector('select[name="category"]');
+            const ccGroup = document.getElementById('cc-group');
+            const passengerGroup = document.getElementById('passenger-group');
+
+            function toggleFields() {
+                if (categorySelect.value === 'Jeep') {
+                    ccGroup.style.display = 'none';
+                    passengerGroup.style.display = 'block';
+                } else {
+                    ccGroup.style.display = 'block';
+                    passengerGroup.style.display = 'none';
+                }
+            }
+
+            // Initial check
+            toggleFields();
+
+            // Listen for changes
+            categorySelect.addEventListener('change', toggleFields);
+        });
+    </script>
 @endsection

@@ -17,28 +17,45 @@
                 @foreach($tripPackages ?? [] as $trip)
                     <div class="trip-card-new reveal">
                         <a href="/product/{{ $trip->id }}?type=trip" class="trip-link-new">
+                            {{-- Image --}}
                             <div class="trip-img-wrapper-new">
                                 <img src="{{ $trip->banner_path ? asset('storage/' . $trip->banner_path) : asset('images/paket-trip.jpg') }}"
                                     alt="{{ $trip->name }}">
                             </div>
+
+                            {{-- Content --}}
                             <div class="trip-content-new">
                                 <h3 class="trip-name-new">{{ $trip->name }}</h3>
 
-                                {{-- Rating removed as per request --}}
+                                {{-- Rating (Static for now to match design) --}}
+                                <div class="trip-rating">
+                                    <span class="trip-rating-score">4.7</span>
+                                    <i data-lucide="star" style="width:14px; fill:#F1780F; color:#F1780F; border:none;"></i>
+                                    <i data-lucide="star" style="width:14px; fill:#F1780F; color:#F1780F; border:none;"></i>
+                                    <i data-lucide="star" style="width:14px; fill:#F1780F; color:#F1780F; border:none;"></i>
+                                    <i data-lucide="star" style="width:14px; fill:#F1780F; color:#F1780F; border:none;"></i>
+                                    <i data-lucide="star-half"
+                                        style="width:14px; fill:#F1780F; color:#F1780F; border:none;"></i>
+                                </div>
 
+                                {{-- Description --}}
                                 <p class="trip-description-new">
-                                    {{ Str::limit($trip->description ?? 'Lorem ipsum dolor sit amet, consect elit sed do eiusmod tempor incididunt.', 60) }}
+                                    {{ Str::limit($trip->description ?? 'Lorem ipsum dolor sit amet, consect elit sed do eiusmod tempor incididunt.', 80) }}
                                 </p>
 
-                                <div class="trip-footer-new">
-                                    <div class="trip-price-block">
-                                        <span class="price-label">Mulai dari</span>
-                                        <span class="trip-price-new">Rp {{ number_format($trip->price, 0, ',', '.') }}</span>
-                                    </div>
-                                    <button class="trip-book-btn">
-                                        BOOKING
-                                    </button>
+                                {{-- Price Block --}}
+                                <div class="trip-price-block">
+                                    <span class="price-label-from">From</span>
+                                    <span class="trip-price-amount">Rp
+                                        {{ number_format($trip->price / 1000, 0, ',', '.') }}K</span>
+                                    <span class="trip-price-suffix">per pax</span>
                                 </div>
+
+                                {{-- Button --}}
+                                <button class="trip-book-btn">
+                                    BOOK NOW
+                                    <i data-lucide="arrow-right" style="width: 16px;"></i>
+                                </button>
                             </div>
                         </a>
                     </div>
@@ -87,18 +104,25 @@
 
     {{-- Support Banner matching image --}}
     {{-- Support Banner Card --}}
-    <section class="support-section-wrapper reveal">
+    <section class="support-section reveal">
         <div class="container">
-            <div class="support-content-new">
-                <div class="support-text-new">
-                    <h2 class="support-heading-new">Perlu Bantuan?</h2>
-                    <p class="support-detail-new">
-                        Telephone : <strong>085104711117</strong> &nbsp;&nbsp;&nbsp; 
-                        Whatsapp : <strong>085733311117</strong>
-                    </p>
+            <div class="support-box">
+                <div class="support-content">
+                    <h2 class="support-title">Perlu Bantuan?</h2>
+                    <div class="support-contacts">
+                        <div class="contact-item">
+                            <span class="contact-label">Telephone :</span>
+                            <strong class="contact-value">085104711117</strong>
+                        </div>
+                        <div class="contact-item">
+                            <span class="contact-label">Whatsapp :</span>
+                            <strong class="contact-value">085733311117</strong>
+                        </div>
+                    </div>
                 </div>
-                <div class="support-avatar-new">
-                    <img src="https://cdni.iconscout.com/illustration/premium/thumb/customer-support-illustration-download-in-svg-png-gif-file-formats--call-center-service-concept-pack-business-illustrations-4849045.png" alt="Support Person">
+                <div class="support-image">
+                    <img src="https://cdni.iconscout.com/illustration/premium/thumb/customer-support-illustration-download-in-svg-png-gif-file-formats--call-center-service-concept-pack-business-illustrations-4849045.png"
+                        alt="Support Team">
                 </div>
             </div>
         </div>
@@ -112,6 +136,7 @@
             margin: 0;
             padding: 0;
             color: #fff;
+            font-family: 'Poppins', sans-serif;
         }
 
         .breadcrumbs {
@@ -131,13 +156,7 @@
         }
 
         .breadcrumbs a:hover {
-            color: var(--booking-orange);
-        }
-
-        .breadcrumbs i {
-            width: 14px;
-            height: 14px;
-            color: #828282;
+            color: var(--booking-orange, #F1780F);
         }
 
         .breadcrumb-current {
@@ -146,7 +165,7 @@
 
         /* Body & Grid */
         .trip-body-new {
-            padding: 60px 0;
+            padding: 40px 0 80px;
             background-color: #0A0A0A;
             color: #fff;
         }
@@ -159,166 +178,310 @@
 
         .trip-grid-new {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-            justify-content: center;
-            gap: 2rem; /* Adjusted gap */
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
             margin-bottom: 40px;
+            align-items: stretch;
+            /* Ensure cards stretch to same height */
         }
 
+        /* Card Design - Vertical Layout */
         .trip-card-new {
             background: transparent;
-            width: 260px;
-            min-width: 260px;
-            transition: transform 0.3s;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            height: 100%;
+            /* Fill the grid cell */
         }
 
         .trip-link-new {
             text-decoration: none;
-            display: block;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            /* Added gap between image and content */
+            /* Make link a flex column to push footer down */
+            height: 100%;
+            color: inherit;
         }
 
+        /* Image Wrapper */
         .trip-img-wrapper-new {
-            position: absolute;
-            top: 0;
-            left: 0;
             width: 100%;
-            height: 140px;
+            height: 200px;
+            /* Slightly smaller height */
             border-radius: 16px;
             overflow: hidden;
-            margin-bottom: 15px;
-            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            position: relative;
+            flex-shrink: 0;
         }
 
         .trip-img-wrapper-new img {
             width: 100%;
             height: 100%;
             object-fit: cover;
-            transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-            filter: brightness(0.9);
+            transition: transform 0.3s ease;
         }
 
         .trip-card-new:hover .trip-img-wrapper-new img {
-            transform: scale(1.1);
-            filter: brightness(1);
+            transform: scale(1.05);
         }
 
+        /* Content */
         .trip-content-new {
             display: flex;
             flex-direction: column;
-            gap: 10px;
+            gap: 8px;
+            flex-grow: 1;
+            /* Allow content to grow */
+        }
+
+        .trip-title-wrapper {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
         }
 
         .trip-name-new {
-            font-size: 20px !important;
-            color: #fff;
+            font-size: 20px;
+            /* Requested 20px */
             font-weight: 700;
-            line-height: 1.2;
-            padding: 0 5px;
-            letter-spacing: -0.5px;
+            color: #fff;
+            margin: 0;
+            line-height: 1.3;
+        }
+
+        /* Rating */
+        .trip-rating {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.85rem;
+            color: #888;
+            margin-bottom: 4px;
+        }
+
+        .trip-rating i {
+            width: 13px;
+            height: 13px;
+            fill: #F1780F;
+            color: #F1780F;
+        }
+
+        .trip-rating-score {
+            font-weight: 600;
+            color: #ccc;
+        }
+
+        .trip-description-new {
+            color: #aaa;
+            font-size: 0.9rem;
+            line-height: 1.5;
+            margin: 0;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            /* Show a bit more text */
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            flex-grow: 1;
+            /* Push price/button down */
+        }
+
+        /* Price Section */
+        .trip-price-block {
+            display: flex;
+            align-items: baseline;
+            gap: 6px;
+            margin-top: auto;
+            /* Push to bottom of content if needed */
+            padding-top: 10px;
+        }
+
+        .price-label-from {
+            color: #888;
+            font-size: 0.9rem;
+        }
+
+        .trip-price-amount {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .trip-price-suffix {
+            color: #888;
+            font-size: 0.9rem;
+        }
+
+        /* Button */
+        .trip-book-btn {
+            background-color: #F1780F;
+            /* Orange */
+            color: #fff;
+            border: none;
+            width: max-content;
+            /* Auto width based on content */
+            min-width: 140px;
+            /* Minimum width */
+            padding: 10px 20px;
+            /* Smaller padding */
+            border-radius: 8px;
+            font-size: 0.85rem;
+            /* Smaller font */
+            font-weight: 700;
+            text-transform: uppercase;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            transition: background-color 0.2s;
+            margin-top: 8px;
+        }
+
+        .trip-book-btn:hover {
+            background-color: #d35400;
         }
 
         /* Pagination */
         .pagination-new {
             display: flex;
             justify-content: center;
-            /* Centered */
-            gap: 15px;
-            margin-top: 20px;
-            border-top: 1px solid #222;
-            padding-top: 20px;
+            gap: 10px;
+            margin-top: 40px;
         }
 
         .page-link-new {
-            color: #888;
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #222;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: 0.2s;
             font-size: 14px;
-            cursor: pointer;
-            transition: color 0.3s;
         }
 
         .page-link-new.active,
         .page-link-new:hover {
-            color: #FF7E3D;
-            font-weight: 700;
+            background: #F1780F;
+            color: #fff;
         }
 
-        /* Support Banner */
-        .support-banner-new {
-            background-color: #feca57; /* Yellow from image */
-            padding: 0;
-            overflow: hidden;
+        .page-link-new.disabled {
+            opacity: 0.5;
+            cursor: default;
         }
 
-        .support-content-new {
+        /* Support Section */
+        .support-section {
+            padding: 60px 0;
+            background: transparent;
+        }
+
+        .support-box {
+            background: #F1780F; /* Orange */
+            border-radius: 20px;
+            padding: 40px 50px;
             display: flex;
-            align-items: center;
             justify-content: space-between;
+            align-items: center;
             position: relative;
             overflow: hidden;
-            box-shadow: 0 20px 50px rgba(255, 159, 28, 0.2);
+            box-shadow: 0 20px 50px rgba(241, 120, 15, 0.3);
         }
 
-        /* Subtle background decoration */
-        .support-card-orange::before {
+        .support-box::before {
             content: '';
             position: absolute;
             top: -50%;
             right: -10%;
-            width: 400px;
-            height: 400px;
+            width: 300px;
+            height: 300px;
             background: rgba(255, 255, 255, 0.1);
             border-radius: 50%;
             pointer-events: none;
         }
 
-        .support-content-left {
-            z-index: 2;
+        .support-content {
+            z-index: 1;
+            color: #fff;
         }
 
-        .support-title-large {
-            font-size: 3rem;
-            font-weight: 900;
-            color: #000;
-            margin: 0 0 20px 0;
-            text-transform: uppercase;
-            letter-spacing: -1px;
-            line-height: 1;
+        .support-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            line-height: 1.2;
+            color: #fff;
         }
 
-        .support-contacts-row {
+        .support-contacts {
             display: flex;
-            gap: 40px;
-            font-size: 1.1rem;
-            color: #000;
-            font-weight: 500;
+            gap: 30px;
+            flex-wrap: wrap;
         }
 
-        .support-contacts-row strong {
+        .contact-item {
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .contact-value {
             font-weight: 800;
         }
 
-        .support-icon-right {
-            z-index: 2;
+        .support-image {
+            z-index: 1;
+            width: 250px;
             display: flex;
-            align-items: center;
             justify-content: center;
         }
 
-        .headphones-icon-large {
-            width: 120px;
-            height: 120px;
-            color: rgba(255,255,255,0.8);
-            fill: rgba(255,255,255,0.8);
+        .support-image img {
+            width: 100%;
+            height: auto;
+            max-width: 200px;
             filter: drop-shadow(0 10px 20px rgba(0,0,0,0.1));
         }
 
         @media (max-width: 992px) {
-            .trip-grid-new { grid-template-columns: repeat(2, 1fr); }
+            .trip-grid-new {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1.5rem;
+            }
         }
 
-        @media (max-width: 768px) {
-            .trip-grid-new { grid-template-columns: 1fr; }
-            .support-avatar-new { display: none; }
-            .support-content-new { text-align: center; justify-content: center; padding: 40px 0; }
+        @media (max-width: 576px) {
+            .trip-grid-new {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .trip-img-wrapper-new {
+                height: 220px; /* Taller image on mobile */
+            }
+
+            .support-box {
+                flex-direction: column;
+                text-align: center;
+                padding: 40px 20px;
+            }
+            .support-contacts {
+                justify-content: center;
+                flex-direction: column;
+                gap: 10px;
+            }
+            .support-image {
+                margin-top: 30px;
+                width: 150px;
+            }
         }
     </style>
 @endsection

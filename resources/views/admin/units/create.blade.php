@@ -46,10 +46,19 @@
                 </div>
 
                 <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1.5rem; margin-top: 1.5rem;">
-                    <div class="form-group">
+                    {{-- Dynamic Spec Fields Container --}}
+                    <!-- CC Field (For Trail) -->
+                    <div class="form-group" id="cc-group">
                         <label class="form-label">Kapasitas Mesin (CC)</label>
                         <input type="text" name="cc" class="form-control" placeholder="Contoh: 150cc">
                     </div>
+
+                    <!-- Passenger Capacity (For Jeep) -->
+                    <div class="form-group" id="passenger-group" style="display: none;">
+                        <label class="form-label">Kapasitas Penumpang</label>
+                        <input type="text" name="passenger_capacity" class="form-control" placeholder="Contoh: 5 Orang">
+                    </div>
+
                     <div class="form-group">
                         <label class="form-label">Bahan Bakar</label>
                         <select name="fuel_type" class="form-control form-select">
@@ -127,4 +136,28 @@
             </form>
         </div>
     </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const categorySelect = document.querySelector('select[name="category"]');
+            const ccGroup = document.getElementById('cc-group');
+            const passengerGroup = document.getElementById('passenger-group');
+
+            function toggleFields() {
+                if (categorySelect.value === 'Jeep') {
+                    ccGroup.style.display = 'none';
+                    passengerGroup.style.display = 'block';
+                } else {
+                    ccGroup.style.display = 'block';
+                    passengerGroup.style.display = 'none';
+                }
+            }
+
+            // Initial check
+            toggleFields();
+
+            // Listen for changes
+            categorySelect.addEventListener('change', toggleFields);
+        });
+    </script>
 @endsection

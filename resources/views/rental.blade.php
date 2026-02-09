@@ -39,41 +39,95 @@
 
             {{-- Unit Grid --}}
             <div class="unit-grid-new">
-                {{-- Trail Units --}}
-                @foreach($trailUnits ?? [] as $unit)
-                <div class="product-new-card reveal filter-item" data-category="trail" onclick="window.location='/product/{{ $unit->id }}'">
-                    <div class="product-new-image">
-                        <div class="card-badge-top">Rental Unit</div>
-                        <img src="{{ $unit->image_path ? asset('storage/' . $unit->image_path) : asset('images/trail-unit.jpg') }}" alt="{{ $unit->name }}">
-                    </div>
-                    <div class="product-new-content">
-                        <h3 class="product-new-title">{{ $unit->name }}</h3>
-                        <p class="product-new-subtitle">Kawasaki KLX 150cc</p>
-                        <div class="product-new-footer">
-                            <span class="product-new-price">Rp{{ number_format($unit->price, 0, ',', '.') }}</span>
-                            <button class="product-new-btn">Booking</button>
-                        </div>
-                    </div>
-                </div>
-                @endforeach
+                {{-- Combined Units Loop --}}
+                @forelse($units as $unit)
+                    @php
+                        $isJeep = strtolower($unit->category) === 'jeep';
+                        $categoryLabel = $isJeep ? 'PREMIUM JEEP' : 'PREMIUM TRAIL';
+                        $categoryClass = $isJeep ? 'text-blue' : 'text-orange';
+                        $defaultImage = $isJeep ? 'jeep-unit.jpg' : 'trail-unit.jpg';
 
-                {{-- Jeep Units --}}
-                @foreach($jeepUnits ?? [] as $unit)
-                <div class="product-new-card reveal filter-item" data-category="jeep" onclick="window.location='/product/{{ $unit->id }}'">
-                    <div class="product-new-image">
-                        <div class="card-badge-top">Jeep</div>
-                        <img src="{{ $unit->image_path ? asset('storage/' . $unit->image_path) : asset('images/jeep-unit.jpg') }}" alt="{{ $unit->name }}">
-                    </div>
-                    <div class="product-new-content">
-                        <h3 class="product-new-title">{{ $unit->name }}</h3>
-                        <p class="product-new-subtitle">Toyota Hardtop 4x4</p>
-                        <div class="product-new-footer">
-                            <span class="product-new-price">Rp{{ number_format($unit->price, 0, ',', '.') }}</span>
-                            <button class="product-new-btn">Booking</button>
+                        // Dynamic Subtitle: Use explicit subtitle if available, else derive from attributes
+                        if ($isJeep) {
+                            $subtitle = 'Toyota Hardtop 4x4'; // Or $unit->model if available
+                        } else {
+                            $subtitle = $unit->cc ? "Kawasaki KLX {$unit->cc}cc" : 'Kawasaki KLX 150cc';
+                        }
+                    @endphp
+                    <div class="product-new-card reveal filter-item" data-category="{{ $isJeep ? 'jeep' : 'trail' }}"
+                        onclick="window.location='/product/{{ $unit->id }}'">
+
+                        {{-- Image Section --}}
+                        <div class="product-new-image">
+                            <!-- Badge removed as per new design which uses category label inside -->
+                            <img src="{{ $unit->image_path ? asset('storage/' . $unit->image_path) : asset('images/' . $defaultImage) }}"
+                                alt="{{ $unit->name }}">
+                        </div>
+
+                        {{-- Content Section --}}
+                        <div class="product-new-content">
+                            {{-- Category Label --}}
+                            <div class="card-category {{ $categoryClass }}">{{ $categoryLabel }}</div>
+
+                            {{-- Title --}}
+                            <h3 class="product-new-title">{{ $unit->name }}</h3>
+
+                            {{-- Subtitle --}}
+                            <p class="product-new-subtitle">{{ $subtitle }}</p>
+
+                            {{-- Specs Grid Box --}}
+                            <div class="specs-box">
+                                {{-- Item 1: Transmission --}}
+                                <div class="spec-item">
+                                    <i class="fas {{ $isJeep ? 'fa-car' : 'fa-motorcycle' }}" style="color: #FF3D71;"></i>
+                                    <span>{{ $unit->transmission ?? '-' }}</span>
+                                </div>
+                                {{-- Item 2: Fuel --}}
+                                <div class="spec-item">
+                                    <i class="fas fa-gas-pump" style="color: #FF3D71;"></i>
+                                    <span>{{ $unit->fuel_type ?? '-' }}</span>
+                                </div>
+
+                                {{-- Item 3: Capacity (Jeep) OR CC (Trail) --}}
+                                @if($isJeep)
+                                    <div class="spec-item">
+                                        <i class="fas fa-user-friends" style="color: #8E44AD;"></i>
+                                        <span>{{ $unit->passenger_capacity ?? '-' }}</span>
+                                    </div>
+                                @else
+                                    <div class="spec-item">
+                                        <i class="fas fa-tachometer-alt" style="color: #8E44AD;"></i>
+                                        <span>{{ $unit->cc ? $unit->cc . ' CC' : '-' }}</span>
+                                    </div>
+                                @endif
+
+                                {{-- Item 4: Status --}}
+                                <div class="spec-item">
+                                    <div class="status-box-icon">
+                                        <i class="fas fa-check"></i>
+                                    </div>
+                                    <span>{{ $unit->status == 'available' ? 'Tersedia' : 'Booked' }}</span>
+                                </div>
+                            </div>
+
+                            {{-- Spacer --}}
+                            <div class="spacer" style="flex-grow: 1;"></div>
+
+                            {{-- Footer Section --}}
+                            <div class="product-new-footer">
+                                <div class="price-container">
+                                    <span class="price-label">Mulai dari</span>
+                                    <span class="product-new-price">Rp {{ number_format($unit->price, 0, ',', '.') }}</span>
+                                </div>
+                                <button class="product-new-btn">BOOKING</button>
+                            </div>
                         </div>
                     </div>
-                </div>
-                @endforeach
+                @empty
+                    <div class="col-span-full text-center text-white">
+                        <p>Belum ada unit tersedia.</p>
+                    </div>
+                @endforelse
             </div>
 
             {{-- Functional Pagination --}}
@@ -118,18 +172,25 @@
 
     {{-- Support Banner --}}
     {{-- Support Banner Card --}}
-    <section class="support-section-wrapper reveal">
+    <section class="support-section reveal">
         <div class="container">
-            <div class="support-flex-new">
-                <div class="support-info-new">
-                    <h2 class="support-title-new">Perlu Bantuan?</h2>
-                    <p class="support-contacts-new">
-                        Telephone : <strong>085104711117</strong> &nbsp;&nbsp;&nbsp; 
-                        Whatsapp : <strong>085733311117</strong>
-                    </p>
+            <div class="support-box">
+                <div class="support-content">
+                    <h2 class="support-title">Perlu Bantuan?</h2>
+                    <div class="support-contacts">
+                        <div class="contact-item">
+                            <span class="contact-label">Telephone :</span>
+                            <strong class="contact-value">085104711117</strong>
+                        </div>
+                        <div class="contact-item">
+                            <span class="contact-label">Whatsapp :</span>
+                            <strong class="contact-value">085733311117</strong>
+                        </div>
+                    </div>
                 </div>
-                <div class="support-img-new">
-                    <img src="https://cdni.iconscout.com/illustration/premium/thumb/customer-support-illustration-download-in-svg-png-gif-file-formats--call-center-service-concept-pack-business-illustrations-4849045.png" alt="Support">
+                <div class="support-image">
+                    <img src="https://cdni.iconscout.com/illustration/premium/thumb/customer-support-illustration-download-in-svg-png-gif-file-formats--call-center-service-concept-pack-business-illustrations-4849045.png"
+                        alt="Support Team">
                 </div>
             </div>
         </div>
@@ -143,6 +204,13 @@
             background-color: #0A0A0A !important;
             margin: 0;
             padding: 0;
+        }
+
+        /* Fix for Font Awesome icons conflict with global font-weight */
+        .fas,
+        .fa-solid {
+            font-weight: 900 !important;
+            font-family: "Font Awesome 6 Free" !important;
         }
 
         .breadcrumbs {
@@ -254,235 +322,270 @@
         /* Unit Grid */
         .unit-grid-new {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            justify-content: center;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
             gap: 2rem;
+            margin-bottom: 40px;
+            align-items: stretch;
+            /* Ensure equal height */
         }
 
-        /* Pagination - Centered */
-        .pagination-new {
-            display: flex;
-            justify-content: center;
-            gap: 15px;
-            margin-top: 60px;
-            /* More space */
-            border-top: 1px solid #222;
-            padding-top: 30px;
-        }
-
-        .page-link-new {
-            color: #888;
-            font-size: 14px;
-            cursor: pointer;
-            transition: color 0.3s;
-        }
-
-        .page-link-new.active,
-        .page-link-new:hover {
-            color: #FF7E3D;
-            font-weight: 700;
-        }
-
-        /* Card Style - Matches Image */
+        /* --- NEW CARD STYLES --- */
         .product-new-card {
-            background: #111; /* Dark background */
-            border-radius: 24px;
+            background: #111;
+            /* Darker black */
+            border-radius: 20px;
             overflow: hidden;
             cursor: pointer;
             transition: var(--transition);
             display: flex;
             flex-direction: column;
-            border: 1px solid rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            /* Subtle border */
             position: relative;
+            height: 100%;
+            /* Ensure full height */
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
         }
 
         .product-new-card:hover {
-            transform: translateY(-8px);
-            background: #252525;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.6);
-            border-color: rgba(255, 255, 255, 0.1);
+            transform: translateY(-5px);
+            border-color: #FF5D02;
+            /* Orange border on hover */
+            box-shadow: 0 10px 30px rgba(255, 93, 2, 0.15);
         }
 
         .product-new-image {
             width: 100%;
-            height: 220px; /* Taller image area */
-            overflow: hidden;
-            position: relative;
-            background: radial-gradient(circle at center, rgba(255,255,255,0.05) 0%, transparent 70%); /* Subtle spotlight effect */
+            height: 200px;
+            /* Fixed height image */
+            background: #000;
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 20px;
+            padding: 0;
+            border-bottom: 1px solid #222;
+            overflow: hidden;
         }
 
         .product-new-image img {
             width: 100%;
             height: 100%;
-            object-fit: contain; /* Contain image to show full vehicle like pixel art in reference */
+            object-fit: cover;
             transition: transform 0.5s ease;
-            filter: drop-shadow(0 10px 20px rgba(0,0,0,0.5));
         }
 
         .product-new-card:hover .product-new-image img {
-            transform: scale(1.1);
-        }
-
-        .card-badge-top {
-            position: absolute;
-            top: 20px;
-            left: 20px;
-            z-index: 2;
-            padding: 8px 20px;
-            border-radius: 50px;
-            font-size: 14px;
-            font-weight: 700;
-            text-transform: none;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
-        }
-
-        .badge-orange {
-            background: var(--booking-orange);
-            color: white; /* Or black if prefer high contrast */
-        }
-
-        .badge-blue {
-            background: #2563eb; /* Blue for Jeep */
-            color: white;
-            box-shadow: 0 4px 15px rgba(37, 99, 235, 0.3);
+            transform: scale(1.05);
         }
 
         .product-new-content {
-            padding: 2rem;
+            padding: 25px;
             display: flex;
             flex-direction: column;
-            gap: 0.5rem;
-            flex: 1;
-            background: linear-gradient(to top, rgba(0,0,0,0.2), transparent);
+            flex-grow: 1;
+            /* Pushes footer down */
+            background: #111;
         }
 
+        /* Category Label */
+        .card-category {
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+        }
+
+        .text-blue {
+            color: #3b82f6;
+        }
+
+        .text-orange {
+            color: #FF5D02;
+        }
+
+        /* Title & Subtitle */
         .product-new-title {
-            color: white;
-            font-size: 1.5rem !important; /* Larger title */
-            font-weight: 800; /* Extra bold */
-            margin: 0;
-            text-transform: uppercase; /* Uppercase title */
+            color: #FFF;
+            font-size: 22px !important;
+            font-weight: 900;
+            margin: 0 0 5px 0;
+            text-transform: uppercase;
             letter-spacing: 0.5px;
-            line-height: 1.2;
+            line-height: 1.1;
         }
 
         .product-new-subtitle {
-            color: rgba(255, 255, 255, 0.5); /* Muted grey */
-            font-size: 0.95rem;
-            font-weight: 500;
-            margin-bottom: 25px; /* Spacing before footer */
+            color: #888;
+            font-size: 14px;
+            font-weight: 400;
+            margin-bottom: 25px;
         }
 
+        /* Specs Grid Box */
+        .specs-box {
+            background: #1A1A1A;
+            /* Slightly lighter box */
+            border-radius: 12px;
+            padding: 15px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            /* Spacing between items */
+            margin-bottom: 25px;
+        }
+
+        .spec-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 13px;
+            color: #DDD;
+            font-weight: 500;
+        }
+
+        .spec-item i {
+            width: 16px;
+            text-align: center;
+        }
+
+        .status-box-icon {
+            width: 20px;
+            height: 20px;
+            background: #2ECC71;
+            /* Green check bg */
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 11px;
+        }
+
+        /* Footer */
         .product-new-footer {
-            margin-top: auto;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding-top: 1.5rem;
-            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            border-top: 1px solid #222;
+            padding-top: 20px;
+            margin-top: auto;
+            /* Ensure it sticks to bottom if flex-grow used */
+        }
+
+        .price-container {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .price-label {
+            font-size: 12px;
+            color: #666;
+            margin-bottom: 2px;
         }
 
         .product-new-price {
-            color: var(--booking-orange); /* Orange price */
-            font-size: 1.4rem;
-            font-weight: 800; /* Bold price */
+            color: #FF7E3D;
+            font-size: 18px;
+            font-weight: 800;
             text-transform: uppercase;
         }
 
         .product-new-btn {
-            background: var(--booking-orange);
-            color: #000; /* Black text on orange button usually looks premium/actionable */
+            background: #FF5D02;
+            color: white;
             border: none;
-            padding: 0.8rem 2rem;
-            border-radius: 50px; /* Pill button */
+            padding: 10px 24px;
+            border-radius: 8px;
+            /* Slightly rounded rect, not pill */
             font-weight: 700;
-            font-size: 14px;
+            font-size: 13px;
             cursor: pointer;
-            transition: var(--transition);
-            box-shadow: 0 4px 15px rgba(255, 126, 26, 0.4);
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
         }
 
         .product-new-btn:hover {
-            filter: brightness(1.1);
+            background: #ff7426;
             transform: translateY(-2px);
-            box-shadow: 0 8px 25px rgba(255, 126, 26, 0.5);
-            color: #000;
+            box-shadow: 0 5px 15px rgba(255, 93, 2, 0.3);
+            color: white;
         }
 
-        /* Support Banner Redesign */
-        .support-section-wrapper {
-            padding: 80px 5%;
+        /* Support Section */
+        .support-section {
+            padding: 60px 0;
             background: transparent;
         }
 
-        .support-card-orange {
-            background: #FF9F1C; /* Rich Orange */
+        .support-box {
+            background: #F1780F;
+            /* Orange */
             border-radius: 20px;
-            padding: 50px 60px;
+            padding: 40px 50px;
             display: flex;
-            align-items: center;
             justify-content: space-between;
+            align-items: center;
             position: relative;
             overflow: hidden;
-            box-shadow: 0 20px 50px rgba(255, 159, 28, 0.2);
+            box-shadow: 0 20px 50px rgba(241, 120, 15, 0.3);
         }
 
-        /* Subtle background decoration */
-        .support-card-orange::before {
+        .support-box::before {
             content: '';
             position: absolute;
             top: -50%;
             right: -10%;
-            width: 400px;
-            height: 400px;
+            width: 300px;
+            height: 300px;
             background: rgba(255, 255, 255, 0.1);
             border-radius: 50%;
             pointer-events: none;
         }
 
-        .support-content-left {
-            z-index: 2;
+        .support-content {
+            z-index: 1;
+            color: #fff;
         }
 
-        .support-title-large {
-            font-size: 3rem;
-            font-weight: 900;
-            color: #000;
-            margin: 0 0 20px 0;
-            text-transform: uppercase;
-            letter-spacing: -1px;
-            line-height: 1;
+        .support-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            line-height: 1.2;
+            color: #fff;
         }
 
-        .support-contacts-row {
+        .support-contacts {
             display: flex;
-            gap: 40px;
-            font-size: 1.1rem;
-            color: #000;
-            font-weight: 500;
+            gap: 30px;
+            flex-wrap: wrap;
         }
 
-        .support-contacts-row strong {
+        .contact-item {
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .contact-value {
             font-weight: 800;
         }
 
-        .support-icon-right {
-            z-index: 2;
+        .support-image {
+            z-index: 1;
+            width: 250px;
             display: flex;
-            align-items: center;
             justify-content: center;
         }
 
-        .headphones-icon-large {
-            width: 120px;
-            height: 120px;
-            color: rgba(255,255,255,0.8);
-            fill: rgba(255,255,255,0.8);
-            filter: drop-shadow(0 10px 20px rgba(0,0,0,0.1));
+        .support-image img {
+            width: 100%;
+            height: auto;
+            max-width: 200px;
+            filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.1));
         }
 
         /* Reveal */
@@ -498,14 +601,37 @@
         }
 
         @media (max-width: 1024px) {
-            .rental-body-new { padding: 60px 5%; }
+            .rental-body-new {
+                padding: 60px 5%;
+            }
         }
 
         @media (max-width: 768px) {
-            .unit-grid-new { grid-template-columns: 1fr; }
-            .attention-banner-new { flex-direction: column; text-align: center; }
-            .support-flex-new { flex-direction: column; text-align: center; gap: 2rem; }
-            .support-img-new { display: none; }
+            .unit-grid-new {
+                grid-template-columns: 1fr;
+            }
+
+            .attention-banner-new {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .support-box {
+                flex-direction: column;
+                text-align: center;
+                padding: 40px 20px;
+            }
+
+            .support-contacts {
+                justify-content: center;
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .support-image {
+                margin-top: 30px;
+                width: 150px;
+            }
         }
     </style>
 

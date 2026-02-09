@@ -56,6 +56,7 @@ class UnitController extends Controller
             'routes' => 'nullable|string',
             'specifications' => 'nullable|string',
             'cc' => 'nullable|string',
+            'passenger_capacity' => 'nullable|string',
             'fuel_type' => 'nullable|string',
             'transmission' => 'nullable|string',
         ]);
@@ -111,6 +112,7 @@ class UnitController extends Controller
             'routes' => 'nullable|string',
             'specifications' => 'nullable|string',
             'cc' => 'nullable|string',
+            'passenger_capacity' => 'nullable|string',
             'fuel_type' => 'nullable|string',
             'transmission' => 'nullable|string',
         ]);
