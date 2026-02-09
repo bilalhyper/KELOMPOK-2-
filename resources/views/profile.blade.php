@@ -10,11 +10,44 @@
         <a href="{{ request()->fullUrl() }}" class="breadcrumb-current">Profil Saya</a>
     </div>
 
+    {{-- Hero Section matching Image --}}
+    <section class="profile-hero-new">
+        <div class="container-custom">
+            <div class="hero-content-flex">
+                <div class="hero-avatar-area">
+                    <div class="huge-avatar-circle">
+                        <i data-lucide="user"></i>
+                    </div>
+                    <button class="btn-pilih-gambar">Pilih Gambar</button>
+                </div>
+                <div class="hero-info-area">
+                    <h1 class="user-name-hero">{{ $user->name }}</h1>
+                    <p class="user-email-hero">{{ $user->email }}</p>
+                    
+                    <div class="hero-stats-row">
+                        <div class="hero-stat-item">
+                            <span class="stat-number">{{ $totalOrders }}</span>
+                            <span class="stat-label">Total Pesanan</span>
+                        </div>
+                        <div class="hero-stat-item">
+                            <span class="stat-number">{{ $completedOrders }}</span>
+                            <span class="stat-label">Selesai</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
     {{-- Dashboard Body --}}
     <div class="container-custom dashboard-layout-grid">
         {{-- Sidebar Card --}}
         <aside class="sidebar-dashboard-card">
             <nav class="sidebar-menu-new">
+                <a href="/profile" class="menu-item-new {{ Request::is('profile') ? 'active' : '' }}">
+                    <span class="menu-icon">📊</span>
+                    <span class="menu-text">Dashboard</span>
+                </a>
                 <a href="/profile/edit" class="menu-item-new {{ Request::is('profile/edit') ? 'active' : '' }}">
                     <span class="menu-icon">👤</span>
                     <span class="menu-text">Profil Saya</span>
@@ -149,6 +182,105 @@
     .breadcrumbs a:hover { color: var(--booking-orange); }
     .breadcrumbs i { width: 14px; height: 14px; color: #828282; }
     .breadcrumb-current { color: #F1780F !important; }
+
+    /* New Hero Styles matching Image */
+    .profile-hero-new {
+        background-color: #120f0e; /* Dark brown/black as per image */
+        padding: 60px 0;
+        margin-bottom: 50px;
+    }
+
+    .hero-content-flex {
+        display: flex;
+        align-items: center;
+        gap: 60px;
+    }
+
+    .hero-avatar-area {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 15px;
+    }
+
+    .huge-avatar-circle {
+        width: 170px;
+        height: 170px;
+        background: #e2e8f0;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #1a202c;
+    }
+
+    .huge-avatar-circle i {
+        width: 70px;
+        height: 70px;
+    }
+
+    .btn-pilih-gambar {
+        background: transparent;
+        border: 1px solid rgba(255,255,255,0.2);
+        color: #FF7E3D;
+        padding: 6px 18px;
+        border-radius: 6px;
+        font-size: 0.75rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .btn-pilih-gambar:hover {
+        background: #FF7E3D;
+        color: #fff;
+        border-color: #FF7E3D;
+    }
+
+    .hero-info-area {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .user-name-hero {
+        font-size: 3rem;
+        font-weight: 800;
+        color: #fff;
+        margin-bottom: 5px;
+        letter-spacing: -1px;
+    }
+
+    .user-email-hero {
+        color: #888;
+        font-size: 1.1rem;
+        margin-bottom: 30px;
+    }
+
+    .hero-stats-row {
+        display: flex;
+        gap: 50px;
+    }
+
+    .hero-stat-item {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .stat-number {
+        font-size: 2.8rem;
+        font-weight: 800;
+        color: #FF7E3D;
+        line-height: 1;
+    }
+
+    .stat-label {
+        color: #666;
+        font-size: 0.9rem;
+        font-weight: 700;
+        margin-top: 10px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
 
     .container-custom {
         max-width: 1200px;
