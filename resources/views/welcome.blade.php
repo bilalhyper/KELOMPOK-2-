@@ -188,9 +188,9 @@
                                         <span>Mulai</span>
                                         <strong>Rp{{ number_format($unit->price, 0, ',', '.') }}</strong>
                                     </div>
-                                    <button class="btn-pill">
+                                    <span class="btn-pill">
                                         Sewa <i data-lucide="plus" style="width: 14px;"></i>
-                                    </button>
+                                    </span>
                                 </div>
                             </div>
                         </div>
@@ -234,9 +234,9 @@
                                         <span class="price-label">Mulai dari</span>
                                         <span class="trip-price-new">Rp {{ number_format($trip->price, 0, ',', '.') }}</span>
                                     </div>
-                                    <button class="trip-book-btn">
+                                    <span class="trip-book-btn">
                                         BOOKING
-                                    </button>
+                                    </span>
                                 </div>
                             </div>
                         </div>

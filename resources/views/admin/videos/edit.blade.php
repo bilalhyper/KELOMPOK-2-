@@ -34,7 +34,12 @@
                             <img src="{{ asset('storage/' . $video->thumbnail_path) }}" style="width: 100%; height: 120px; object-fit: cover; border-radius: 10px; border: 1px solid #eee;">
                         @endif
                     </div>
-                    <input type="file" name="thumbnail" class="form-control" style="border-radius: 10px; padding: 0.7rem 1rem;">
+                    <input type="file" name="thumbnail" accept="image/*" class="form-control @error('thumbnail') is-invalid @enderror" style="border-radius: 10px; padding: 0.7rem 1rem;">
+                    @error('thumbnail')
+                        <div class="invalid-feedback">
+                            {{ $message }}
+                        </div>
+                    @enderror
                     <p class="text-muted small mt-1">Biarkan kosong jika tidak ingin mengubah thumbnail.</p>
                 </div>
                 <div class="col-md-6">

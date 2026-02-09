@@ -43,19 +43,14 @@
                                     {{ Str::limit($trip->description ?? 'Lorem ipsum dolor sit amet, consect elit sed do eiusmod tempor incididunt.', 80) }}
                                 </p>
 
-                                {{-- Price Block --}}
-                                <div class="trip-price-block">
-                                    <span class="price-label-from">From</span>
-                                    <span class="trip-price-amount">Rp
-                                        {{ number_format($trip->price / 1000, 0, ',', '.') }}K</span>
-                                    <span class="trip-price-suffix">per pax</span>
+                                {{-- Footer Section matching Rental --}}
+                                <div class="trip-footer-new">
+                                    <div class="trip-price-block">
+                                        <span class="price-label-from">Mulai dari</span>
+                                        <span class="trip-price-amount">Rp {{ number_format($trip->price, 0, ',', '.') }}</span>
+                                    </div>
+                                    <span class="trip-book-btn">BOOKING</span>
                                 </div>
-
-                                {{-- Button --}}
-                                <button class="trip-book-btn">
-                                    BOOK NOW
-                                    <i data-lucide="arrow-right" style="width: 16px;"></i>
-                                </button>
                             </div>
                         </a>
                     </div>
@@ -289,59 +284,51 @@
         }
 
         /* Price Section */
+        /* Footer Section matching Rental Unit */
+        .trip-footer-new {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid #222;
+            padding-top: 20px;
+            margin-top: auto;
+        }
+
         .trip-price-block {
             display: flex;
-            align-items: baseline;
-            gap: 6px;
-            margin-top: auto;
-            /* Push to bottom of content if needed */
-            padding-top: 10px;
+            flex-direction: column;
+            gap: 2px;
         }
 
         .price-label-from {
             color: #888;
-            font-size: 0.9rem;
+            font-size: 12px;
         }
 
         .trip-price-amount {
-            font-size: 1.5rem;
-            font-weight: 700;
-            color: #fff;
+            font-size: 18px;
+            font-weight: 800;
+            color: #F1780F;
         }
 
-        .trip-price-suffix {
-            color: #888;
-            font-size: 0.9rem;
-        }
-
-        /* Button */
+        /* Button matching Rental Unit */
         .trip-book-btn {
             background-color: #F1780F;
-            /* Orange */
             color: #fff;
-            border: none;
-            width: max-content;
-            /* Auto width based on content */
-            min-width: 140px;
-            /* Minimum width */
             padding: 10px 20px;
-            /* Smaller padding */
             border-radius: 8px;
-            font-size: 0.85rem;
-            /* Smaller font */
-            font-weight: 700;
+            font-size: 13px;
+            font-weight: 800;
             text-transform: uppercase;
-            cursor: pointer;
+            transition: 0.3s;
             display: flex;
             justify-content: center;
             align-items: center;
-            gap: 8px;
-            transition: background-color 0.2s;
-            margin-top: 8px;
         }
 
         .trip-book-btn:hover {
             background-color: #d35400;
+            transform: translateY(-2px);
         }
 
         /* Pagination */

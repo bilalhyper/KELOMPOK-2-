@@ -119,7 +119,7 @@
                                     <span class="price-label">Mulai dari</span>
                                     <span class="product-new-price">Rp {{ number_format($unit->price, 0, ',', '.') }}</span>
                                 </div>
-                                <button class="product-new-btn">BOOKING</button>
+                                <span class="product-new-btn">BOOKING</span>
                             </div>
                         </div>
                     </div>
@@ -204,6 +204,12 @@
             background-color: #0A0A0A !important;
             margin: 0;
             padding: 0;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto; /* Center the container */
+            padding: 0 20px; /* Add horizontal padding */
         }
 
         /* Fix for Font Awesome icons conflict with global font-weight */
@@ -664,7 +670,7 @@
 
                     items.forEach(item => {
                         if (filter === 'all' || item.dataset.category === filter) {
-                            item.style.display = 'block';
+                            item.style.display = 'flex';
                         }
 
                         else {

@@ -29,7 +29,12 @@
             <div class="row mb-3">
                 <div class="col-md-6">
                     <label class="form-label" style="font-weight: 600;">Thumbnail Video</label>
-                    <input type="file" name="thumbnail" class="form-control" style="border-radius: 10px; padding: 0.7rem 1rem;">
+                    <input type="file" name="thumbnail" accept="image/*" class="form-control @error('thumbnail') is-invalid @enderror" style="border-radius: 10px; padding: 0.7rem 1rem;">
+                    @error('thumbnail')
+                        <div class="invalid-feedback">
+                            {{ $message }}
+                        </div>
+                    @enderror
                     <p class="text-muted small mt-1">Gunakan gambar dengan aspek rasio 16:9.</p>
                 </div>
                 <div class="col-md-6">

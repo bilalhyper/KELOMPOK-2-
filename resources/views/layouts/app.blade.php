@@ -36,7 +36,6 @@
 
         html {
             font-size: 14px;
-            scroll-behavior: smooth;
         }
 
         /* Anchor scroll offset for navbar */
