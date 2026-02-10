@@ -209,6 +209,10 @@
         <!-- Paket Trip Section -->
         <div class="section-container reveal" id="paket-trip-section">
             <h2 class="section-title centered trip-title-gradient">Pilihan Paket Trip Wisata</h2>
+            <p class="section-desc centered">
+                Pilih paket perjalanan yang dirancang khusus untuk Anda. Nikmati keindahan alam yang menakjubkan dan
+                pengalaman petualangan tak terlupakan bersama guide profesional kami.
+            </p>
             <div class="product-container">
                 <button class="nav-arrow left" onclick="sideScroll('trip-grid', 'left')"><i
                         data-lucide="chevron-left"></i></button>
@@ -1542,76 +1546,76 @@
 
             const features = unit.category === 'Jeep'
                 ? `<li><i data-lucide="check"></i><span>Kapasitas 6 Orang</span></li>
-                                                           <li><i data-lucide="check"></i><span>Include Driver</span></li>
-                                                           <li><i data-lucide="check"></i><span>Jemput Malkot</span></li>`
+                                                               <li><i data-lucide="check"></i><span>Include Driver</span></li>
+                                                               <li><i data-lucide="check"></i><span>Jemput Malkot</span></li>`
                 : `<li><i data-lucide="check"></i><span>Kondisi Unit Sehat</span></li>
-                                                           <li><i data-lucide="check"></i><span>Gear Lengkap (Helm/Glove)</span></li>
-                                                           <li><i data-lucide="check"></i><span>Free BBM & Guide Jalur</span></li>`;
+                                                               <li><i data-lucide="check"></i><span>Gear Lengkap (Helm/Glove)</span></li>
+                                                               <li><i data-lucide="check"></i><span>Free BBM & Guide Jalur</span></li>`;
 
             return `
-                                                        <div class="product-new-card animate-fade" onclick="window.location='/product/${unit.id}'">
-                                                            <div class="product-new-image">
-                                                                <img src="${imageUrl}" alt="${unit.name}">
-                                                            </div>
-                                                            <div class="product-new-content">
-                                                                <h3 class="product-new-title">${unit.name}</h3>
-                                                                <ul class="product-new-features">
-                                                                    ${features}
-                                                                </ul>
-                                                                <div class="product-new-footer">
-                                                                    <div class="product-new-price">Rp${parseInt(unit.price).toLocaleString('id-ID')}</div>
-                                                                    <button class="product-new-btn">Pesan</button>
+                                                            <div class="product-new-card animate-fade" onclick="window.location='/product/${unit.id}'">
+                                                                <div class="product-new-image">
+                                                                    <img src="${imageUrl}" alt="${unit.name}">
+                                                                </div>
+                                                                <div class="product-new-content">
+                                                                    <h3 class="product-new-title">${unit.name}</h3>
+                                                                    <ul class="product-new-features">
+                                                                        ${features}
+                                                                    </ul>
+                                                                    <div class="product-new-footer">
+                                                                        <div class="product-new-price">Rp${parseInt(unit.price).toLocaleString('id-ID')}</div>
+                                                                        <button class="product-new-btn">Pesan</button>
+                                                                    </div>
                                                                 </div>
                                                             </div>
-                                                        </div>
-                                                    `;
+                                                        `;
         }
 
         function renderProductCard(product) {
             return `
-                                                        <div class="product-new-card animate-fade" onclick="window.location='/product/${product.id}'">
-                                                            <div class="product-new-image">
-                                                                <img src="${product.image}" alt="${product.name}">
-                                                            </div>
-                                                            <div class="product-new-content">
-                                                                <h3 class="product-new-title">${product.name}</h3>
-                                                                <ul class="product-new-features">
-                                                                    <li><i data-lucide="check"></i><span>Premium Quality Service</span></li>
-                                                                    <li><i data-lucide="check"></i><span>Best Experience Guaranteed</span></li>
-                                                                    <li><i data-lucide="check"></i><span>Verified Adventure Unit</span></li>
-                                                                </ul>
-                                                                <div class="product-new-footer">
-                                                                    <div class="product-new-price">Rp${product.price ? product.price.toLocaleString('id-ID') : '0'}</div>
-                                                                    <button class="product-new-btn">Pesan</button>
+                                                            <div class="product-new-card animate-fade" onclick="window.location='/product/${product.id}'">
+                                                                <div class="product-new-image">
+                                                                    <img src="${product.image}" alt="${product.name}">
+                                                                </div>
+                                                                <div class="product-new-content">
+                                                                    <h3 class="product-new-title">${product.name}</h3>
+                                                                    <ul class="product-new-features">
+                                                                        <li><i data-lucide="check"></i><span>Premium Quality Service</span></li>
+                                                                        <li><i data-lucide="check"></i><span>Best Experience Guaranteed</span></li>
+                                                                        <li><i data-lucide="check"></i><span>Verified Adventure Unit</span></li>
+                                                                    </ul>
+                                                                    <div class="product-new-footer">
+                                                                        <div class="product-new-price">Rp${product.price ? product.price.toLocaleString('id-ID') : '0'}</div>
+                                                                        <button class="product-new-btn">Pesan</button>
+                                                                    </div>
                                                                 </div>
                                                             </div>
-                                                        </div>
-                                                    `;
+                                                        `;
         }
 
         function renderTripCard(product) {
             return `
-                                                        <div class="product-new-card animate-fade" onclick="window.location='/product/${product.id}?type=trip'">
-                                                            <div class="product-new-image">
-                                                                <img src="${product.image}" alt="${product.name}">
-                                                            </div>
-                                                            <div class="product-new-content">
-                                                                <h3 class="product-new-title">${product.name}</h3>
-                                                                <p class="product-new-subtitle" style="color: #ffffff; font-weight: 600; margin-bottom: 0.8rem;">${product.highlight || 'Highlight Trip Wisata'}</p>
-                                                                <div style="display: flex; gap: 10px; margin-bottom: 1rem; align-items: flex-start;">
-                                                                    <i data-lucide="map-pin" style="width: 18px; height: 18px; color: white; flex-shrink: 0; margin-top: 2px;"></i>
-                                                                    <span style="font-size: 0.8rem; color: #ffffff; line-height: 1.4;">${product.destination || 'Malang, Jawa Timur'}</span>
+                                                            <div class="product-new-card animate-fade" onclick="window.location='/product/${product.id}?type=trip'">
+                                                                <div class="product-new-image">
+                                                                    <img src="${product.image}" alt="${product.name}">
                                                                 </div>
-                                                                <p style="color: #ffffff; font-size: 0.8rem; line-height: 1.5; opacity: 0.8; margin-bottom: 1rem;">
-                                                                    ${product.description ? (product.description.length > 120 ? product.description.substring(0, 120) + '...' : product.description) : 'Nikmati keindahan alam dengan paket trip eksklusif kami.'}
-                                                                </p>
-                                                                <div class="product-new-footer">
-                                                                    <div class="product-new-price">Rp${product.price ? product.price.toLocaleString('id-ID') : '0'}</div>
-                                                                    <button class="product-new-btn">Pesan</button>
+                                                                <div class="product-new-content">
+                                                                    <h3 class="product-new-title">${product.name}</h3>
+                                                                    <p class="product-new-subtitle" style="color: #ffffff; font-weight: 600; margin-bottom: 0.8rem;">${product.highlight || 'Highlight Trip Wisata'}</p>
+                                                                    <div style="display: flex; gap: 10px; margin-bottom: 1rem; align-items: flex-start;">
+                                                                        <i data-lucide="map-pin" style="width: 18px; height: 18px; color: white; flex-shrink: 0; margin-top: 2px;"></i>
+                                                                        <span style="font-size: 0.8rem; color: #ffffff; line-height: 1.4;">${product.destination || 'Malang, Jawa Timur'}</span>
+                                                                    </div>
+                                                                    <p style="color: #ffffff; font-size: 0.8rem; line-height: 1.5; opacity: 0.8; margin-bottom: 1rem;">
+                                                                        ${product.description ? (product.description.length > 120 ? product.description.substring(0, 120) + '...' : product.description) : 'Nikmati keindahan alam dengan paket trip eksklusif kami.'}
+                                                                    </p>
+                                                                    <div class="product-new-footer">
+                                                                        <div class="product-new-price">Rp${product.price ? product.price.toLocaleString('id-ID') : '0'}</div>
+                                                                        <button class="product-new-btn">Pesan</button>
+                                                                    </div>
                                                                 </div>
                                                             </div>
-                                                        </div>
-                                                    `;
+                                                        `;
         }
 
 

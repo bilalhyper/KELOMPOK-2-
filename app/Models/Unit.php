@@ -14,6 +14,7 @@ class Unit extends Model
         'price_weekday',
         'price_weekend',
         'status',
+        'short_description',
         'description',
         'features',
         'routes',

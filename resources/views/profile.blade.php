@@ -36,18 +36,7 @@
                         </div>
                     </div>
 
-                    {{-- Bio Section --}}
-                    <div class="hero-bio-area" style="margin-left: auto; max-width: 400px; text-align: right;">
-                        @if($user->bio)
-                            <h3 style="font-size: 1.2rem; font-weight: 700; color: #fff; margin-bottom: 10px;">Tentang Saya</h3>
-                            <p style="color: #aaa; font-size: 0.95rem; line-height: 1.6;">{{ $user->bio }}</p>
-                        @else
-                            <div style="opacity: 0.5;">
-                                <p style="color: #aaa; font-style: italic;">Belum ada bio.</p>
-                                <a href="{{ route('profile.edit') }}" style="color: var(--orange); font-size: 0.85rem; text-decoration: none;">+ Tambahkan bio aja</a>
-                            </div>
-                        @endif
-                    </div>
+
                 </div>
             </div>
         </section>
@@ -116,7 +105,7 @@
                     @forelse($recentOrders as $order)
                         <div class="order-item-card-full">
                             <div class="order-item-left">
-                                <h4 class="order-unit-title">{{ $order->unit_name }}</h4>
+                                <div class="order-unit-title">{{ $order->unit_name }}</div>
                                 <p class="order-meta-text">
                                     {{ \Carbon\Carbon::parse($order->start_date)->translatedFormat('d M Y') }} -
                                     {{ $order->end_date ? \Carbon\Carbon::parse($order->end_date)->translatedFormat('d M Y') : 'Selesai' }}
@@ -157,8 +146,8 @@
 
         /* Hide Global Elements for Dashboard Look - RESTORED */
         /* .navbar-main, footer {
-                display: none !important;
-            } */
+                        display: none !important;
+                    } */
 
         /* Profile Page Theme */
         .profile-dashboard-new {
@@ -605,8 +594,8 @@
         }
 
         .order-unit-title {
-            font-size: 1.2rem;
-            font-weight: 800;
+            font-size: 1.5rem;
+            font-weight: 700;
             margin-bottom: 4px;
         }
 

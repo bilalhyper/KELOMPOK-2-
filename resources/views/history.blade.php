@@ -891,7 +891,7 @@
 
     .order-unit-name {
         font-size: 1.4rem;
-        font-weight: 800;
+        font-weight: 700;
         margin-bottom: 5px;
     }
 

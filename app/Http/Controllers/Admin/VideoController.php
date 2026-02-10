@@ -19,10 +19,14 @@ class VideoController extends Controller
         }
 
         if ($request->has('sort')) {
-            if ($request->sort == 'order_asc') $query->orderBy('order', 'asc');
-            elseif ($request->sort == 'order_desc') $query->orderBy('order', 'desc');
-            elseif ($request->sort == 'title_asc') $query->orderBy('title', 'asc');
-            elseif ($request->sort == 'title_desc') $query->orderBy('title', 'desc');
+            if ($request->sort == 'order_asc')
+                $query->orderBy('order', 'asc');
+            elseif ($request->sort == 'order_desc')
+                $query->orderBy('order', 'desc');
+            elseif ($request->sort == 'title_asc')
+                $query->orderBy('title', 'asc');
+            elseif ($request->sort == 'title_desc')
+                $query->orderBy('title', 'desc');
         } else {
             $query->orderBy('order');
         }
@@ -41,6 +45,8 @@ class VideoController extends Controller
         $validated = $request->validate([
             'title' => 'required|string|max:255',
             'description' => 'nullable|string',
+            'category' => 'nullable|string|max:50',
+            'duration' => 'nullable|string|max:10',
             'video_url' => 'required|string',
             'thumbnail' => 'nullable|image|max:2048',
             'is_featured' => 'boolean',
@@ -73,6 +79,8 @@ class VideoController extends Controller
         $validated = $request->validate([
             'title' => 'required|string|max:255',
             'description' => 'nullable|string',
+            'category' => 'nullable|string|max:50',
+            'duration' => 'nullable|string|max:10',
             'video_url' => 'required|string',
             'thumbnail' => 'nullable|image|max:2048',
             'is_featured' => 'boolean',

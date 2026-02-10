@@ -133,11 +133,7 @@
                                 rows="3">{{ old('address', $user->address) }}</textarea>
                         </div>
 
-                        <div class="form-group-custom">
-                            <label>Bio (Tentang Saya)</label>
-                            <textarea name="bio" placeholder="Tulis sedikit tentang diri Anda..."
-                                rows="3">{{ old('bio', $user->bio) }}</textarea>
-                        </div>
+
 
                         <div class="form-row-grid">
                             <div class="form-group-custom">
@@ -180,7 +176,7 @@
                                     alt="ID Card" class="doc-emoji">
                             </div>
                             <div class="doc-info-wrapper">
-                                <h4 class="doc-title-main">KTP/Identitas</h4>
+                                <div class="doc-title-main">KTP/Identitas</div>
                                 <p class="doc-subtitle-text">Upload KTP atau identitas resmi lainnya</p>
                                 <button class="btn-upload-doc">
                                     <i data-lucide="upload-cloud"></i>
@@ -196,7 +192,7 @@
                                     class="doc-emoji">
                             </div>
                             <div class="doc-info-wrapper">
-                                <h4 class="doc-title-main">SIM (Opsional)</h4>
+                                <div class="doc-title-main">SIM (Opsional)</div>
                                 <p class="doc-subtitle-text">Upload SIM untuk verifikasi tambahan</p>
                                 <button class="btn-upload-doc">
                                     <i data-lucide="upload-cloud"></i>
@@ -218,8 +214,8 @@
 
         /* Hide Global Elements - RESTORED */
         /* .navbar-main, footer {
-            display: none !important;
-        } */
+                    display: none !important;
+                } */
 
         .profile-dashboard-new {
             background-color: #0A0A0A;
@@ -534,8 +530,8 @@
         }
 
         .doc-title-main {
-            font-size: 25px;
-            font-weight: 800;
+            font-size: 1.5rem;
+            font-weight: 700;
             margin-bottom: 5px;
             color: #fff;
         }
@@ -653,7 +649,7 @@
             border: none;
             padding: 15px 35px;
             border-radius: 12px;
-            font-weight: 800;
+            font-weight: 700;
             font-size: 1rem;
             display: flex;
             align-items: center;

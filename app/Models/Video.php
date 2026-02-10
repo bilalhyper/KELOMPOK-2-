@@ -11,6 +11,8 @@ class Video extends Model
         'description',
         'video_url',
         'thumbnail_path',
+        'category',
+        'duration',
         'is_featured',
         'is_highlight',
         'order',

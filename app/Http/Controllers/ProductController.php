@@ -80,10 +80,9 @@ class ProductController extends Controller
 
     public function videos()
     {
-        $featuredVideo = Video::where('is_featured', true)->first();
-        $videos = Video::where('is_featured', false)->orderBy('order')->get();
+        $videos = Video::orderBy('order')->get();
 
-        return view('videos', compact('featuredVideo', 'videos'));
+        return view('videos', compact('videos'));
     }
 
     public function category($slug)
@@ -166,6 +165,7 @@ class ProductController extends Controller
                     'status' => $unit->status,
                     'image' => $unit->image_path ? asset('storage/' . $unit->image_path) : asset('images/trail-unit.jpg'),
                     'sold' => $unit->status,
+                    'short_description' => $unit->short_description,
                     'description' => $unit->description ?: "Rasakan sensasi petualangan tak terlupakan menjelajahi kawasan Bromo Tengger Semeru bersama Trans19 Adventure. Unit ini dipastikan dalam kondisi prima dan telah melalui pengecekan menyeluruh sebelum disewakan.",
                     'features' => (!empty($unit->features) && is_array($unit->features)) ? $unit->features : (strtolower($unit->category) == 'trail' ? ['Kondisi Unit Sehat', 'Gear Lengkap (Helm/Glove)', 'Free BBM & Guide Jalur'] : ['Kapasitas 6 Orang', 'Include Driver', 'Jemput Malkot']),
                     'routes' => (!empty($unit->routes) && is_array($unit->routes)) ? $unit->routes : [
@@ -247,6 +247,7 @@ class ProductController extends Controller
                     'status' => $unit->status,
                     'image' => $unit->image_path ? asset('storage/' . $unit->image_path) : asset('images/trail-unit.jpg'),
                     'sold' => $unit->status,
+                    'short_description' => $unit->short_description,
                 ];
             } else {
                 // Fallback to hardcoded products

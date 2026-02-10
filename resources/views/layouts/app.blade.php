@@ -1,22 +1,25 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>@yield('title', 'Trans19 Adventure') - Sewa Trail & Jeep Bromo</title>
-    
+
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
     <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
-    
+
     <!-- Lenis Smooth Scroll CDN -->
     <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
     <link rel="stylesheet" href="https://unpkg.com/lenis@1.1.18/dist/lenis.css">
-    
+
     <style>
         :root {
             --primary: #8e8cf7;
@@ -29,7 +32,7 @@
             --radius-sm: 8px;
             --radius-md: 16px;
             --radius-lg: 24px;
-            --shadow: 0 4px 20px rgba(0,0,0,0.05);
+            --shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
             --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
             --booking-orange: #ff8c00;
         }
@@ -48,12 +51,16 @@
             padding: 0;
             box-sizing: border-box;
             font-family: 'Poppins', sans-serif;
-            font-weight: 400 !important;
+            font-weight: 400;
             font-size: 14px;
         }
 
         /* Global Heading Styles */
-        h1, h2, h4, h5, h6,
+        h1,
+        h2,
+        h4,
+        h5,
+        h6,
         .hero-title-new,
         .section-title,
         .welcome-title,
@@ -72,7 +79,12 @@
         }
 
         /* Ensure spans inside headings inherit the size */
-        h1 span, h2 span, h3 span, h4 span, h5 span, h6 span,
+        h1 span,
+        h2 span,
+        h3 span,
+        h4 span,
+        h5 span,
+        h6 span,
         .features-title span {
             font-size: inherit !important;
             font-weight: inherit !important;
@@ -90,9 +102,17 @@
             transform: translateY(0);
         }
 
-        .reveal-delay-1 { transition-delay: 0.1s; }
-        .reveal-delay-2 { transition-delay: 0.2s; }
-        .reveal-delay-3 { transition-delay: 0.3s; }
+        .reveal-delay-1 {
+            transition-delay: 0.1s;
+        }
+
+        .reveal-delay-2 {
+            transition-delay: 0.2s;
+        }
+
+        .reveal-delay-3 {
+            transition-delay: 0.3s;
+        }
 
         body {
             background-color: var(--bg);
@@ -111,7 +131,7 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
             width: 100%;
         }
 
@@ -184,7 +204,8 @@
         }
 
         .profile-dropdown:hover .dropdown-menu {
-            display: flex; /* Changed from block to flex to match original dropdown-menu flex-direction */
+            display: flex;
+            /* Changed from block to flex to match original dropdown-menu flex-direction */
             opacity: 1;
             visibility: visible;
             transform: translateY(0);
@@ -196,19 +217,26 @@
             right: 0;
             background: white;
             border-radius: 12px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
             width: 200px;
             display: none;
             flex-direction: column;
             padding: 0.5rem;
             z-index: 1001;
-            border: 1px solid rgba(0,0,0,0.05);
+            border: 1px solid rgba(0, 0, 0, 0.05);
             animation: slideDown 0.3s ease-out;
         }
 
         @keyframes slideDown {
-            from { transform: translateY(-10px); opacity: 0; }
-            to { transform: translateY(0); opacity: 1; }
+            from {
+                transform: translateY(-10px);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
         }
 
         .profile-circle {
@@ -339,7 +367,7 @@
             width: 400px;
             background: white;
             z-index: 1000;
-            box-shadow: 0 0 40px rgba(0,0,0,0.1);
+            box-shadow: 0 0 40px rgba(0, 0, 0, 0.1);
             transition: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
             padding: 2rem;
             display: flex;
@@ -369,7 +397,7 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background: rgba(0,0,0,0.4);
+            background: rgba(0, 0, 0, 0.4);
             backdrop-filter: blur(4px);
             z-index: 999;
             opacity: 0;
@@ -610,7 +638,7 @@
         .overlay {
             position: fixed;
             inset: 0;
-            background: rgba(0,0,0,0.3);
+            background: rgba(0, 0, 0, 0.3);
             backdrop-filter: blur(4px);
             z-index: 999;
             opacity: 0;
@@ -636,7 +664,7 @@
             font-weight: 500;
             z-index: 2000;
             transition: var(--transition);
-            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
         }
 
         #toast.show {
@@ -645,8 +673,15 @@
 
         /* Animations */
         @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
 
         .animate-fade {
@@ -755,37 +790,69 @@
                 text-align: center;
                 gap: 3rem;
             }
+
             .footer-link {
                 justify-content: center;
             }
+
             .nav-center {
                 display: none;
             }
+
             .menu-toggle {
                 display: block;
             }
+
             .brand-logo {
                 font-size: 1.8rem;
             }
         }
 
         @media (max-width: 768px) {
-            .drawer { width: 100%; }
-            .menu-drawer { left: -100%; }
-            .cart-sidebar { right: -100%; }
-            .navbar-main { padding: 0.8rem 1rem; }
-            .auth-group { display: none; } /* Hide auth buttons on very small screens, access via menu drawer */
-            .profile-circle { width: 36px; height: 36px; }
-            .footer-grid { padding: 3rem 5%; }
+            .drawer {
+                width: 100%;
+            }
+
+            .menu-drawer {
+                left: -100%;
+            }
+
+            .cart-sidebar {
+                right: -100%;
+            }
+
+            .navbar-main {
+                padding: 0.8rem 1rem;
+            }
+
+            .auth-group {
+                display: none;
+            }
+
+            /* Hide auth buttons on very small screens, access via menu drawer */
+            .profile-circle {
+                width: 36px;
+                height: 36px;
+            }
+
+            .footer-grid {
+                padding: 3rem 5%;
+            }
         }
 
         @media (max-width: 480px) {
-            .brand-logo { font-size: 1.5rem; }
-            .footer-title { font-size: 1.2rem; }
+            .brand-logo {
+                font-size: 1.5rem;
+            }
+
+            .footer-title {
+                font-size: 1.2rem;
+            }
         }
     </style>
     @yield('styles')
 </head>
+
 <body>
 
     <nav class="navbar-main">
@@ -797,17 +864,20 @@
 
         <div class="nav-center">
             <a href="/" class="nav-link {{ Request::is('/') ? 'active' : '' }}">Home</a>
-            <a href="/unit-rental#rental-list" class="nav-link {{ Request::is('unit-rental') ? 'active' : '' }}">Unit Rental</a>
-            <a href="/paket-trip#trip-list" class="nav-link {{ Request::is('paket-trip') ? 'active' : '' }}">Paket Trip</a>
+            <a href="/unit-rental#rental-list" class="nav-link {{ Request::is('unit-rental') ? 'active' : '' }}">Unit
+                Rental</a>
+            <a href="/paket-trip#trip-list" class="nav-link {{ Request::is('paket-trip') ? 'active' : '' }}">Paket
+                Trip</a>
             <a href="/videos" class="nav-link {{ Request::is('videos') ? 'active' : '' }}">Video</a>
 
         </div>
-        
+
         <div class="nav-right">
             @auth
                 <!-- Profile Link -->
                 <a href="/profile" class="profile-circle" id="profileToggle" style="text-decoration: none;">
-                    <span style="font-weight: 800; font-size: 0.85rem; color: #334155;">{{ strtoupper(substr(Auth::user()->name, 0, 1)) }}{{ strtoupper(substr(explode(' ', Auth::user()->name)[1] ?? '', 0, 1)) }}</span>
+                    <span
+                        style="font-weight: 800; font-size: 0.85rem; color: #334155;">{{ strtoupper(substr(Auth::user()->name, 0, 1)) }}{{ strtoupper(substr(explode(' ', Auth::user()->name)[1] ?? '', 0, 1)) }}</span>
                 </a>
             @else
                 <!-- Guest Buttons -->
@@ -816,7 +886,7 @@
                     <a href="{{ route('register') }}" class="auth-btn register-btn-nav">Daftar</a>
                 </div>
             @endauth
-            
+
             <div class="menu-toggle" id="menuToggle">
                 <i data-lucide="menu" style="width: 28px; height: 28px;"></i>
             </div>
@@ -856,8 +926,10 @@
             @guest
                 <li class="menu-item" style="margin-top: 2rem; border-bottom: none;">
                     <div style="display: flex; flex-direction: column; gap: 1rem;">
-                        <a href="{{ route('login') }}" class="auth-btn login-btn-nav" style="text-align: center; background: #333;">Masuk</a>
-                        <a href="{{ route('register') }}" class="auth-btn register-btn-nav" style="text-align: center;">Daftar</a>
+                        <a href="{{ route('login') }}" class="auth-btn login-btn-nav"
+                            style="text-align: center; background: #333;">Masuk</a>
+                        <a href="{{ route('register') }}" class="auth-btn register-btn-nav"
+                            style="text-align: center;">Daftar</a>
                     </div>
                 </li>
             @endguest
@@ -877,27 +949,40 @@
                 <img src="{{ asset('images/logo.png') }}" alt="Trans19 Adventure" style="width: 220px;">
                 <p>Rental Motor Trail Malang Batu dan Bromo<br>Paket Jeep Bromo | Trip Wisata</p>
             </div>
-            
+
             <div class="footer-info-col">
                 <h3 class="footer-title">Tentang Kami</h3>
                 <ul class="footer-list">
-                    <li><a href="/profile" class="footer-link"><i data-lucide="layout-grid" class="footer-icon-orange"></i> Profil</a></li>
-                    <li><a href="/contact" class="footer-link"><i data-lucide="layout-grid" class="footer-icon-orange"></i> Kontak</a></li>
-                    <li><a href="#" class="footer-link"><i data-lucide="layout-grid" class="footer-icon-orange"></i> Blog</a></li>
-                    <li><a href="#" class="footer-link"><i data-lucide="layout-grid" class="footer-icon-orange"></i> Kerja sama</a></li>
+                    <li><a href="/profile" class="footer-link"><i data-lucide="layout-grid"
+                                class="footer-icon-orange"></i> Profil</a></li>
+                    <li><a href="/contact" class="footer-link"><i data-lucide="layout-grid"
+                                class="footer-icon-orange"></i> Kontak</a></li>
+                    <li><a href="#" class="footer-link"><i data-lucide="layout-grid" class="footer-icon-orange"></i>
+                            Blog</a></li>
+                    <li><a href="#" class="footer-link"><i data-lucide="layout-grid" class="footer-icon-orange"></i>
+                            Kerja sama</a></li>
                 </ul>
             </div>
-            
+
             <div class="footer-info-col">
                 <h3 class="footer-title">Hubungi Kami</h3>
                 <ul class="footer-list">
-                    <li><div class="footer-link"><i data-lucide="map-pin" class="footer-icon-orange"></i> Gadang Gg. 19 No.7, Gadang, Kec. Sukun, Kota Malang</div></li>
-                    <li><div class="footer-link"><i data-lucide="phone" class="footer-icon-orange"></i> +62 877-8141-4321</div></li>
-                    <li><div class="footer-link"><i data-lucide="mail" class="footer-icon-orange"></i> trans19trip@gmail.com</div></li>
+                    <li>
+                        <div class="footer-link"><i data-lucide="map-pin" class="footer-icon-orange"></i> Gadang Gg. 19
+                            No.7, Gadang, Kec. Sukun, Kota Malang</div>
+                    </li>
+                    <li>
+                        <div class="footer-link"><i data-lucide="phone" class="footer-icon-orange"></i> +62
+                            877-8141-4321</div>
+                    </li>
+                    <li>
+                        <div class="footer-link"><i data-lucide="mail" class="footer-icon-orange"></i>
+                            trans19trip@gmail.com</div>
+                    </li>
                 </ul>
             </div>
         </div>
-        
+
         <div class="footer-bottom">
             <p class="footer-copyright">Trans19 Adventure 2026 | Kelompok 2</p>
             <div class="footer-socials">
@@ -924,15 +1009,15 @@
             // Find product in globalProducts or products list of the page
             const product = (typeof products !== 'undefined' ? products : globalProducts).find(p => p.id === id);
             if (!product) return;
-            
+
             const existing = cart.find(item => item.id === id);
-            
+
             if (existing) {
                 existing.qty++;
             } else {
                 cart.push({ ...product, qty: 1 });
             }
-            
+
             saveCart();
             updateCartUI();
             showToast();
@@ -942,7 +1027,7 @@
             const itemsContainer = document.getElementById('cartItems');
             const totalElement = document.getElementById('cartTotal');
             const badge = document.getElementById('cartBadge');
-            
+
             // Re-read cart from localStorage just in case it was changed in another tab
             cart = JSON.parse(localStorage.getItem('cart')) || [];
 
@@ -970,13 +1055,13 @@
 
             const total = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
             if (totalElement) totalElement.innerText = `Rp${total.toLocaleString('id-ID')}`;
-            
+
             const count = cart.reduce((sum, item) => sum + item.qty, 0);
             if (badge) {
                 badge.innerText = count;
                 badge.style.display = count > 0 ? 'flex' : 'none';
             }
-            
+
             lucide.createIcons();
         }
 
@@ -1018,7 +1103,7 @@
             const overlay = document.getElementById('overlay');
             const menuToggle = document.getElementById('menuToggle');
             const closeMenu = document.getElementById('closeMenu');
-            
+
             // Menu Toggle
             if (menuToggle && menuDrawer && overlay) {
                 menuToggle.onclick = () => {
@@ -1087,7 +1172,7 @@
 
         function initScrollReveal() {
             const reveals = document.querySelectorAll('.reveal');
-            
+
             const revealObserver = new IntersectionObserver((entries) => {
                 entries.forEach(entry => {
                     if (entry.isIntersecting) {
@@ -1132,4 +1217,5 @@
     @yield('scripts')
 
 </body>
+
 </html>

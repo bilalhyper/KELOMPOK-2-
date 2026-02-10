@@ -103,7 +103,13 @@
                 </div>
 
                 <div class="form-group">
-                    <label class="form-label">Deskripsi Unit</label>
+                    <label class="form-label">Deskripsi Singkat (Di bawah nama unit)</label>
+                    <textarea name="short_description" class="form-control" rows="2"
+                        placeholder="Ringkasan singkat tentang unit ini...">{{ old('short_description', $unit->short_description) }}</textarea>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Deskripsi Lengkap (Untuk Tab Deskripsi)</label>
                     <textarea name="description" class="form-control" rows="4"
                         placeholder="Jelajahi jalur adrenalin...">{{ $unit->description }}</textarea>
                 </div>
