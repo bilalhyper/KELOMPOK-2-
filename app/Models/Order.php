@@ -20,7 +20,8 @@ class Order extends Model
         'end_date',
         'payment_method',
         'payment_proof',
-        'cancellation_reason'
+        'cancellation_reason',
+        'snap_token'
     ];
 
     public function user()

@@ -17,7 +17,7 @@ Route::get('/unit-rental', [ProductController::class, 'unitRental'])->name('unit
 Route::get('/paket-trip', [ProductController::class, 'paketTrip']);
 Route::get('/videos', [ProductController::class, 'videos']);
 Route::get('/category/{slug}', [ProductController::class, 'category']);
-Route::get('/contact', function() {
+Route::get('/contact', function () {
     return view('contact');
 });
 
@@ -27,6 +27,7 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/profile/edit', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::post('/profile/update', [ProfileController::class, 'update'])->name('profile.update');
     Route::get('/checkout/{id}', [ProductController::class, 'checkout'])->name('checkout');
+    Route::get('/order/{id}/get-token', [ProfileController::class, 'getToken'])->name('order.get-token');
     Route::post('/order/store', [ProfileController::class, 'storeOrder'])->name('order.store');
     Route::post('/order/cancel/{id}', [ProfileController::class, 'cancelOrder'])->name('order.cancel');
     Route::post('/order/upload-proof/{id}', [ProfileController::class, 'uploadProof'])->name('order.upload-proof');

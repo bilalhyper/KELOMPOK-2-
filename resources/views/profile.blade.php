@@ -262,6 +262,11 @@
             margin-bottom: 30px;
         }
 
+        svg.lucide.lucide-user{
+            width: 56px;
+            height: 56px;
+        }
+
         .hero-stats-row {
             display: flex;
             gap: 50px;

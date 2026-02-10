@@ -654,6 +654,8 @@
             padding: 15px 35px;
             border-radius: 12px;
             font-weight: 700;
+
+            
             font-size: 1rem;
             display: flex;
             align-items: center;

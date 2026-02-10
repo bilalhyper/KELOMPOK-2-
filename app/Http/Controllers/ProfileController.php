@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\Order;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Log;
 
 class ProfileController extends Controller
 {
@@ -162,7 +163,8 @@ class ProfileController extends Controller
             'status' => 'Menunggu Pembayaran', // Match database enum
             'start_date' => $request->start_date,
             'end_date' => $request->end_date,
-            'payment_method' => $request->payment_method
+            'payment_method' => $request->payment_method,
+            'snap_token' => null // Will be updated below
         ]);
 
         // Midtrans Integration
@@ -185,6 +187,9 @@ class ProfileController extends Controller
             ];
 
             $snapToken = \Midtrans\Snap::getSnapToken($params);
+
+            // Save Snap Token to Order
+            $order->update(['snap_token' => $snapToken]);
 
             return response()->json([
                 'success' => true,
@@ -227,6 +232,50 @@ class ProfileController extends Controller
         }
 
         return response()->json(['success' => true]);
+    }
+
+
+    public function getToken($id)
+    {
+        $user = Auth::user();
+        if (!$user)
+            return response()->json(['success' => false, 'message' => 'Unauthorized'], 401);
+
+        $order = Order::where('id', $id)->where('user_id', $user->id)->first();
+        if (!$order)
+            return response()->json(['success' => false, 'message' => 'Order not found'], 404);
+
+        if ($order->snap_token) {
+            return response()->json(['success' => true, 'snap_token' => $order->snap_token]);
+        }
+
+        // Generate new token
+        try {
+            \Midtrans\Config::$serverKey = config('services.midtrans.server_key');
+            \Midtrans\Config::$isProduction = (bool) config('services.midtrans.is_production');
+            \Midtrans\Config::$isSanitized = true;
+            \Midtrans\Config::$is3ds = true;
+
+            $params = [
+                'transaction_details' => [
+                    'order_id' => $order->order_id,
+                    'gross_amount' => (int) $order->total_price,
+                ],
+                'customer_details' => [
+                    'first_name' => $user->name,
+                    'email' => $user->email,
+                    'phone' => $user->phone,
+                ],
+            ];
+
+            $snapToken = \Midtrans\Snap::getSnapToken($params);
+            $order->update(['snap_token' => $snapToken]);
+
+            return response()->json(['success' => true, 'snap_token' => $snapToken]);
+        } catch (\Exception $e) {
+            Log::error('Midtrans Token Error for Order ' . $order->id . ': ' . $e->getMessage());
+            return response()->json(['success' => false, 'message' => $e->getMessage()], 500);
+        }
     }
 
     public function cancelOrder(Request $request, $id)

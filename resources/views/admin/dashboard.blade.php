@@ -256,9 +256,9 @@
           labels: ["January", "February", "March", "April", "May", "June"],
           datasets: [{
             label: "Revenue",
-            backgroundColor: "#4e73df",
-            hoverBackgroundColor: "#2e59d9",
-            borderColor: "#4e73df",
+            backgroundColor: "#FF7E3D", // Orange
+            hoverBackgroundColor: "#e06d34",
+            borderColor: "#FF7E3D",
             data: [4215, 5312, 6251, 7841, 9821, 14984],
           }],
         },
@@ -279,7 +279,8 @@
                 drawBorder: false
               },
               ticks: {
-                maxTicksLimit: 6
+                maxTicksLimit: 6,
+                color: '#aaa'
               },
               maxBarThickness: 25,
             },
@@ -289,14 +290,15 @@
                 max: 15000,
                 maxTicksLimit: 5,
                 padding: 10,
+                color: '#aaa',
                 // Include a dollar sign in the ticks
                 callback: function(value, index, values) {
                   return '$' + number_format(value);
                 }
               },
               grid: {
-                color: "rgb(234, 236, 244)",
-                zeroLineColor: "rgb(234, 236, 244)",
+                color: "rgba(255, 255, 255, 0.1)",
+                zeroLineColor: "rgba(255, 255, 255, 0.1)",
                 drawBorder: false,
                 borderDash: [2],
                 zeroLineBorderDash: [2]
@@ -309,13 +311,13 @@
               },
               tooltip: {
                 titleMarginBottom: 10,
-                titleColor: '#6e707e',
+                titleColor: '#fff',
                 titleFont: {
                   size: 14,
                 },
-                backgroundColor: "rgb(255, 255, 255)",
-                bodyColor: "#858796",
-                borderColor: '#dddfeb',
+                backgroundColor: "#333",
+                bodyColor: "#fff",
+                borderColor: '#555',
                 borderWidth: 1,
                 padding: 15,
                 displayColors: false,
@@ -335,30 +337,85 @@
 
 @section('styles')
 <style>
+    :root {
+        --primary-orange: #FF7E3D;
+        --bg-light: #1A1A1A; /* Dark Surface */
+        --text-dark: #FFFFFF; /* White Text */
+        --text-muted: #AAAAAA;
+        --border-color: rgba(255, 255, 255, 0.1);
+    }
+
     /* Additional tweak for font-weight classes that might be missing in default bootstrap 5 if not using SCSS but using CDN */
     .text-xs { font-size: 14px; }
     .no-gutters { margin-right: 0; margin-left: 0; }
     .no-gutters > .col, .no-gutters > [class*="col-"] { padding-right: 0; padding-left: 0; }
     
+    .card {
+        background-color: var(--bg-light) !important;
+        border: 1px solid var(--border-color) !important;
+    }
+
+    .text-gray-800 {
+        color: var(--text-dark) !important;
+    }
+
+    .text-gray-300 {
+        color: var(--text-muted) !important;
+        opacity: 0.3;
+    }
+
+    .table {
+        color: var(--text-dark);
+        border-color: var(--border-color);
+    }
+
     .table thead th {
         font-size: 14px;
-        font-weight: 400;
+        font-weight: 600;
+        color: var(--text-muted);
+        border-bottom: 2px solid var(--border-color);
+        background: transparent;
     }
+    
     .table tbody td {
         font-size: 14px;
+        color: var(--text-dark);
+        border-bottom: 1px solid var(--border-color);
+        background: transparent;
     }
+
+    .table-hover tbody tr:hover {
+        background-color: rgba(255, 255, 255, 0.05);
+        color: #fff;
+    }
+
     .h5 { font-size: 14px; } 
 
     .status-badge-custom {
         padding: 0.4rem 0.8rem;
         border-radius: 8px;
         font-size: 12px;
-        font-weight: 400;
+        font-weight: 500;
         display: inline-block;
     }
 
-    .status-ready { background: #E7F9F0; color: #20C997; }
-    .status-rented { background: #FFF5F0; color: #FF922B; }
-    .status-maintenance { background: #F1F3F5; color: #868E96; }
+    /* Dark Mode Status Badges */
+    .status-ready { background: rgba(32, 201, 151, 0.2); color: #20C997; border: 1px solid rgba(32, 201, 151, 0.3); }
+    .status-rented { background: rgba(255, 146, 43, 0.2); color: #FF922B; border: 1px solid rgba(255, 146, 43, 0.3); }
+    .status-maintenance { background: rgba(134, 142, 150, 0.2); color: #adb5bd; border: 1px solid rgba(134, 142, 150, 0.3); }
+
+    /* Dropdown overrides */
+    .dropdown-menu {
+        background-color: var(--bg-light);
+        border: 1px solid var(--border-color);
+    }
+    .dropdown-item {
+        color: var(--text-dark);
+    }
+    .dropdown-item:hover {
+        background-color: rgba(255, 255, 255, 0.1);
+        color: #fff;
+    }
+
 </style>
 @endsection
