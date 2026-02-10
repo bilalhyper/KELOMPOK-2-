@@ -43,17 +43,25 @@ class AuthController extends Controller
     public function register(Request $request)
     {
         $request->validate([
+            'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'string', 'email', 'max:255', 'unique:users'],
             'password' => ['required', 'string', 'min:8', 'confirmed'],
+            'phone' => ['required', 'string', 'max:20'],
+            'birth_date' => ['nullable', 'date'],
+            'address' => ['nullable', 'string'],
+            'id_number' => ['nullable', 'string', 'max:50'],
+            'gender' => ['nullable', 'string', 'in:Laki-laki,Perempuan'],
         ]);
 
-        // Generate name from email (e.g. user@example.com -> user)
-        $name = explode('@', $request->email)[0];
-
         User::create([
-            'name' => $name,
+            'name' => $request->name,
             'email' => $request->email,
             'password' => Hash::make($request->password),
+            'phone' => $request->phone,
+            'birth_date' => $request->birth_date,
+            'address' => $request->address,
+            'id_number' => $request->id_number,
+            'gender' => $request->gender,
         ]);
 
         return redirect('/login')->with('success', 'Registrasi berhasil! Silakan masuk.');

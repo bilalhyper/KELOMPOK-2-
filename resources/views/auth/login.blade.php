@@ -292,6 +292,9 @@
                     </div>
 
                     <button type="submit" class="login-btn">Masuk</button>
+                    <div style="text-align: center; margin-bottom: 2rem; color: var(--text-muted); font-size: 0.9rem;">
+                        Belum punya akun? <a href="{{ route('register') }}" style="color: white; text-decoration: none; font-weight: 600;">Daftar sekarang</a>
+                    </div>
                 </form>
 
                 <div class="footer-text">

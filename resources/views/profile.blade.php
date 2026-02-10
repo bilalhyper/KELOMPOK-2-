@@ -441,6 +441,12 @@
             border-radius: 20px;
             padding: 25px;
             border: 1px solid rgba(255, 255, 255, 0.05);
+            position: sticky;
+            top: 110px;
+            z-index: 10;
+            align-self: start;
+            will-change: transform;
+            transform: translateZ(0);
         }
 
         .sidebar-menu-new {

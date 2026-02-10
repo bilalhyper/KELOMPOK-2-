@@ -185,10 +185,43 @@
             text-decoration: underline;
         }
 
-        /* Right Section: Visual */
-        .visual-section {
-            background-color: var(--bg-right);
-            position: relative;
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .form-group.full-width {
+            grid-column: span 2;
+        }
+
+        /* Adjustments for the expanded form */
+        .form-section {
+            padding: 1.5rem 8%;
+            justify-content: flex-start;
+            overflow-y: auto;
+        }
+
+        .header-content {
+            margin-bottom: 1.5rem;
+        }
+
+        textarea.form-control {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        select.form-control {
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%23525252' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 1rem center;
+            background-size: 1.2rem;
+        }
+
+        select.form-control option {
+            background-color: var(--bg-dark);
+            color: white;
         }
 
         /* Responsive */
@@ -203,6 +236,14 @@
 
             .form-section {
                 padding: 3rem 5%;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-group.full-width {
+                grid-column: span 1;
             }
         }
 
@@ -252,8 +293,8 @@
             </div>
 
             <div class="header-content">
-                <h1>Buat Akun Saya</h1>
-                <p>Pastikan Anda membuat email dan password<br>yang benar untuk masuk ke Trans19.</p>
+                <h1>Daftar Akun</h1>
+                <p>Pastikan Anda membuat email dan password<br>yang benar untuk masuk ke HNY.</p>
             </div>
 
             <div class="login-form">
@@ -271,39 +312,90 @@
                 <form action="{{ route('register') }}" method="POST">
                     @csrf
 
-                    <!-- Name field removed as per design; auto-generated in backend -->
+                    <div class="form-grid">
+                        <div class="form-group full-width">
+                            <label for="name">Nama Lengkap</label>
+                            <div class="input-container">
+                                <input type="text" id="name" name="name" class="form-control"
+                                    placeholder="Masukkan Nama Lengkap" value="{{ old('name') }}" required>
+                            </div>
+                        </div>
 
-                    <div class="form-group">
-                        <label for="email">Email</label>
-                        <div class="input-container">
-                            <input type="email" id="email" name="email" class="form-control"
-                                placeholder="Masukkan Email" value="{{ old('email') }}" required>
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <div class="input-container">
+                                <input type="email" id="email" name="email" class="form-control"
+                                    placeholder="Masukkan Email" value="{{ old('email') }}" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="phone">Nomor HP</label>
+                            <div class="input-container">
+                                <input type="text" id="phone" name="phone" class="form-control"
+                                    placeholder="Contoh: +62812..." value="{{ old('phone') }}" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="birth_date">Tanggal Lahir</label>
+                            <div class="input-container">
+                                <input type="date" id="birth_date" name="birth_date" class="form-control"
+                                    value="{{ old('birth_date') }}">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="gender">Jenis Kelamin</label>
+                            <div class="input-container">
+                                <select id="gender" name="gender" class="form-control">
+                                    <option value="" disabled selected>Pilih Jenis Kelamin</option>
+                                    <option value="Laki-laki" {{ old('gender') == 'Laki-laki' ? 'selected' : '' }}>Laki-laki</option>
+                                    <option value="Perempuan" {{ old('gender') == 'Perempuan' ? 'selected' : '' }}>Perempuan</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label for="id_number">Nomor KTP/SIM</label>
+                            <div class="input-container">
+                                <input type="text" id="id_number" name="id_number" class="form-control"
+                                    placeholder="Masukkan nomor identitas" value="{{ old('id_number') }}">
+                            </div>
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label for="address">Alamat Lengkap</label>
+                            <div class="input-container">
+                                <textarea id="address" name="address" class="form-control"
+                                    placeholder="Masukkan alamat lengkap">{{ old('address') }}</textarea>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="password">Kata Sandi</label>
+                            <div class="input-container">
+                                <input type="password" id="password" name="password" class="form-control"
+                                    placeholder="Masukkan kata sandi" required>
+                                <i data-lucide="eye" class="password-toggle" id="togglePassword"></i>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="password_confirmation">Konfirmasi Kata Sandi</label>
+                            <div class="input-container">
+                                <input type="password" id="password_confirmation" name="password_confirmation"
+                                    class="form-control" placeholder="Konfirmasi kata sandi" required>
+                                <i data-lucide="eye" class="password-toggle" id="toggleConfirmPassword"></i>
+                            </div>
                         </div>
                     </div>
 
-                    <div class="form-group">
-                        <label for="password">Kata Sandi</label>
-                        <div class="input-container">
-                            <input type="password" id="password" name="password" class="form-control"
-                                placeholder="Masukkan kata sandi" required>
-                            <i data-lucide="eye" class="password-toggle" id="togglePassword"></i>
-                        </div>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="password_confirmation">Konfirmasi Kata Sandi</label>
-                        <div class="input-container">
-                            <input type="password" id="password_confirmation" name="password_confirmation"
-                                class="form-control" placeholder="Konfirmasi kata sandi" required>
-                            <i data-lucide="eye" class="password-toggle" id="toggleConfirmPassword"></i>
-                        </div>
-                    </div>
-
-                    <div class="have-account-text">
+                    <div class="have-account-text" style="margin-top: 1rem;">
                         Saya sudah punya akun? <a href="{{ route('login') }}">masuk</a>
                     </div>
 
-                    <button type="submit" class="login-btn">Buat Akun Saya</button>
+                    <button type="submit" class="login-btn">Daftar Akun</button>
 
                 </form>
 
