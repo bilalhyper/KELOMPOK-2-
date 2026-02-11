@@ -12,6 +12,8 @@ class Order extends Model
     protected $fillable = [
         'order_id',
         'user_id',
+        'unit_id',
+        'trip_id',
         'unit_name',
         'category',
         'total_price',
@@ -27,5 +29,20 @@ class Order extends Model
     public function user()
     {
         return $this->belongsTo(User::class);
+    }
+
+    public function unit()
+    {
+        return $this->belongsTo(Unit::class);
+    }
+
+    public function trip()
+    {
+        return $this->belongsTo(Trip::class);
+    }
+
+    public function reviews()
+    {
+        return $this->hasMany(Review::class);
     }
 }

@@ -12,7 +12,7 @@
             /* Dark Surface */
             --text-dark: #FFFFFF;
             /* White Text */
-            --text-muted: #AAAAAA;
+            --text-muted: #D1D1D1; /* Lighter grey for better visibility */
             --border-color: rgba(255, 255, 255, 0.1);
         }
 
@@ -194,7 +194,11 @@
         </div>
     </div>
 
-    <div class="action-bar-reports">
+    <div class="action-bar-reports" style="align-items: center; gap: 1rem;">
+        <div style="font-size: 13px; color: var(--text-muted); display: flex; align-items: center; gap: 6px;">
+            <div style="width: 8px; height: 8px; background: #20C997; border-radius: 50%; box-shadow: 0 0 5px #20C997;"></div>
+            Terhubung dengan Midtrans
+        </div>
         <a href="{{ route('admin.reports.export') }}" class="btn-export-report text-decoration-none">
             <i data-lucide="download" style="width: 18px;"></i>
             Export PDF Laporan

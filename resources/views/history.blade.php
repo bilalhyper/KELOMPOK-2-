@@ -4,11 +4,6 @@
 
 @section('content')
     <div class="profile-dashboard-new">
-        <div class="breadcrumbs">
-            <a href="/">Home</a>
-            <i data-lucide="chevron-right"></i>
-            <a href="{{ request()->fullUrl() }}" class="breadcrumb-current">Riwayat Pesanan</a>
-        </div>
 
         {{-- Hero Section matching Image --}}
         <section class="profile-hero-new">
@@ -153,6 +148,15 @@
                                 <button class="btn-action dark-outline" onclick='openDetailModal(@json($order))'>
                                     <i data-lucide="eye"></i> Detail
                                 </button>
+                                @if($statusSlug == 'dibatalkan')
+                                    <form action="{{ route('order.destroy', $order->id) }}" method="POST" class="d-inline" onsubmit="return confirm('Hapus pesanan ini dari riwayat?')">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button type="submit" class="btn-action red-outline" title="Hapus Riwayat">
+                                            <i data-lucide="trash-2"></i> Hapus
+                                        </button>
+                                    </form>
+                                @endif
 
 
 
@@ -293,38 +297,39 @@
                         </div>
                     </form>
                 </div>
-                {{-- Review Modal --}}
-                <div id="reviewModal" class="cancel-modal">
-                    <div class="modal-content-small">
-                        <div
-                            style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
-                            <h3 style="margin: 0;">Berikan Ulasan</h3>
-                            <button type="button" class="close-modal-btn" onclick="closeReviewModal()"
-                                style="width: 30px; height: 30px;">
-                                <i data-lucide="x"></i>
-                            </button>
-                        </div>
-                        <form id="reviewForm" method="POST">
-                            @csrf
-                            <div class="rating-input-wrapper" style="text-align: center; margin-bottom: 20px;">
-                                <p style="font-size: 0.85rem; color: #888; margin-bottom: 10px;">Bagaimana pengalaman Anda?
-                                </p>
-                                <div class="star-rating">
-                                    @for($i = 5; $i >= 1; $i--)
-                                        <input type="radio" id="star{{ $i }}" name="rating" value="{{ $i }}" required>
-                                        <label for="star{{ $i }}"><i data-lucide="star"></i></label>
-                                    @endfor
-                                </div>
-                            </div>
-                            <textarea name="comment" placeholder="Tuliskan ulasan Anda mengenai unit dan layanan kami..."
-                                style="width: 100%; height: 100px; background: #000; border: 1px solid #333; border-radius: 10px; padding: 12px; color: #fff; font-size: 0.85rem; resize: none; margin-bottom: 20px; outline: none;"></textarea>
-                            <div class="modal-actions">
-                                <button type="button" class="btn-cancel-modal" onclick="closeReviewModal()">Batal</button>
-                                <button type="submit" class="btn-confirm-modal"
-                                    style="background: #fbbf24; color: #000;">Kirim Ulasan</button>
-                            </div>
-                        </form>
+            </div>
+
+            {{-- Review Modal --}}
+            <div id="reviewModal" class="cancel-modal">
+                <div class="modal-content-small">
+                    <div
+                        style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+                        <h3 style="margin: 0;">Berikan Ulasan</h3>
+                        <button type="button" class="close-modal-btn" onclick="closeReviewModal()"
+                            style="width: 30px; height: 30px;">
+                            <i data-lucide="x"></i>
+                        </button>
                     </div>
+                    <form id="reviewForm" method="POST">
+                        @csrf
+                        <div class="rating-input-wrapper" style="text-align: center; margin-bottom: 20px;">
+                            <p style="font-size: 0.85rem; color: #888; margin-bottom: 10px;">Bagaimana pengalaman Anda?
+                            </p>
+                            <div class="star-rating">
+                                @for($i = 5; $i >= 1; $i--)
+                                    <input type="radio" id="star{{ $i }}" name="rating" value="{{ $i }}" required>
+                                    <label for="star{{ $i }}"><i data-lucide="star"></i></label>
+                                @endfor
+                            </div>
+                        </div>
+                        <textarea name="comment" placeholder="Tuliskan ulasan Anda mengenai unit dan layanan kami..."
+                            style="width: 100%; height: 100px; background: #000; border: 1px solid #333; border-radius: 10px; padding: 12px; color: #fff; font-size: 0.85rem; resize: none; margin-bottom: 20px; outline: none;"></textarea>
+                        <div class="modal-actions">
+                            <button type="button" class="btn-cancel-modal" onclick="closeReviewModal()">Batal</button>
+                            <button type="submit" class="btn-confirm-modal"
+                                style="background: #fbbf24; color: #000;">Kirim Ulasan</button>
+                        </div>
+                    </form>
                 </div>
             </div>
 
@@ -793,12 +798,6 @@
                     border-radius: 20px;
                     padding: 25px;
                     border: 1px solid rgba(255, 255, 255, 0.05);
-                    position: sticky;
-                    top: 110px;
-                    z-index: 10;
-                    align-self: start;
-                    will-change: transform;
-                    transform: translateZ(0);
                 }
 
                 .sidebar-menu-new {

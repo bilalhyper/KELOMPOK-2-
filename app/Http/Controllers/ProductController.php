@@ -41,8 +41,9 @@ class ProductController extends Controller
     {
         $allHardcoded = $this->getProducts();
 
-        // Fetch DB units (Trail and Jeep combined)
-        $rentalUnits = Unit::whereIn('category', ['Trail', 'trail', 'Jeep', 'jeep'])->get();
+        // Fetch DB units separately for Trail and Jeep
+        $trailUnits = Unit::whereIn('category', ['Trail', 'trail'])->get();
+        $jeepUnits = Unit::whereIn('category', ['Jeep', 'jeep'])->get();
 
         // Fetch trips from database
         $dbTrips = Trip::where('status', 'Aktif')->get();
@@ -53,7 +54,8 @@ class ProductController extends Controller
         // Pass everything to the view
         return view('welcome', [
             'products' => $allHardcoded,
-            'rentalUnits' => $rentalUnits,
+            'trailUnits' => $trailUnits,
+            'jeepUnits' => $jeepUnits,
             'tripPackages' => $dbTrips,
             'highlightVideos' => $highlightVideos
         ]);
@@ -115,7 +117,8 @@ class ProductController extends Controller
                     'status' => $trip->status,
                     'image' => $trip->banner_path ? asset('storage/' . $trip->banner_path) : asset('images/paket-trip.jpg'),
                     'sold' => 'Premium',
-                    'description' => $trip->description ?? "Rasakan sensasi petualangan tak terlupakan menjelajahi kawasan Bromo Tengger Semeru bersama Trans19 Adventure. Trip ini mengajak Anda menaklukkan jalur offroad khas Bromo menggunakan motor trail pilihan, menyusuri lautan pasir, perbukitan, hingga spot ikonik dengan panorama alam yang luar biasa.\n\nDipandu oleh guide lokal berpengalaman, perjalanan dirancang aman dan nyaman, baik untuk pemula maupun rider yang sudah terbiasa dengan medan offroad. Anda akan menikmati momen sunrise Bromo, udara pegunungan yang sejuk, serta pemandangan Gunung Semeru yang megah dari sudut terbaik.\n\nPaket trip ini cocok bagi Anda yang ingin liburan berbeda—lebih menantang, lebih dekat dengan alam, dan penuh pengalaman seru. Semua rute telah disesuaikan dengan kondisi medan dan keselamatan peserta, sehingga Anda bisa fokus menikmati petualangan tanpa khawatir.",
+                    'average_rating' => $trip->average_rating,
+                    'description' => $trip->description ?? "Rasakan sensasi petualangan tak terlupakan menjelajahi kawasan Bromo Tengger Semeru bersama Trans19 Adventure. Trip ini mengajak Anda menaklukkan jalur offroad khas Bromo menggunakan motor trail pilihan, menyusuri lautan pasir, perbukitan, hingga spot ikonik dengan panorama alam yang luar biasa.\n\nDipandu oleh guide lokal berpengalaman, perjalanan dirancang aman dan nyaman, baik untuk pemula maupun rider yang sudah terbiasa dengan medan offroad. Anda akan menikmati momen sunrise Bromo, udara pegunungan yang sejuk, serta pemandangan Gunung Semeru yang megah dari sudut terbaik.\n\nPaket trip ini cocok bagi Anda yang ingin liburan berbeda—lebih menantang, lebih dekat dengan alam, and penuh pengalaman seru. Semua rute telah disesuaikan dengan kondisi medan dan keselamatan peserta, sehingga Anda bisa fokus menikmati petualangan tanpa khawatir.",
                     'features' => (!empty($trip->includes) && is_array($trip->includes)) ? $trip->includes : ['Jeep 4x4 Siap Medan', 'Include Driver & BBM', 'Mendapatkan Makanan & Minuman', 'Rute Alam Offroad Premium', 'Akan Ada Kegiatan Outbond'],
                     'routes' => (!empty($trip->routes) && is_array($trip->routes)) ? $trip->routes : [
                         'Rute Gunung Bromo - Lautan pasir & Sunrise point',
@@ -165,6 +168,7 @@ class ProductController extends Controller
                     'status' => $unit->status,
                     'image' => $unit->image_path ? asset('storage/' . $unit->image_path) : asset('images/trail-unit.jpg'),
                     'sold' => $unit->status,
+                    'average_rating' => $unit->average_rating,
                     'short_description' => $unit->short_description,
                     'description' => $unit->description ?: "Rasakan sensasi petualangan tak terlupakan menjelajahi kawasan Bromo Tengger Semeru bersama Trans19 Adventure. Unit ini dipastikan dalam kondisi prima dan telah melalui pengecekan menyeluruh sebelum disewakan.",
                     'features' => (!empty($unit->features) && is_array($unit->features)) ? $unit->features : (strtolower($unit->category) == 'trail' ? ['Kondisi Unit Sehat', 'Gear Lengkap (Helm/Glove)', 'Free BBM & Guide Jalur'] : ['Kapasitas 6 Orang', 'Include Driver', 'Jemput Malkot']),

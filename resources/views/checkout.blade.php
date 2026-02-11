@@ -40,6 +40,8 @@
             <form action="{{ route('order.store') }}" method="POST" id="mainBookingForm">
                 @csrf
                 {{-- Hidden Product Info --}}
+                <input type="hidden" name="unit_id" value="{{ $product['category'] !== 'paket-trip' ? $product['id'] : '' }}">
+                <input type="hidden" name="trip_id" value="{{ $product['category'] === 'paket-trip' ? $product['id'] : '' }}">
                 <input type="hidden" name="unit_name" value="{{ $product['name'] }}">
                 <input type="hidden" name="category" value="{{ $product['category'] }}">
                 <input type="hidden" name="total_price" id="hidden_total_price" value="{{ $price }}">

@@ -27,9 +27,9 @@
                             <div class="trip-content-new">
                                 <h3 class="trip-name-new">{{ $trip->name }}</h3>
 
-                                {{-- Rating (Static for now to match design) --}}
+                                {{-- Rating (Dynamic) --}}
                                 <div class="trip-rating">
-                                    <span class="trip-rating-score">4.7</span>
+                                    <span class="trip-rating-score">{{ number_format($trip->average_rating ?? 0, 1) }}</span>
                                     <i data-lucide="star" style="width:14px; fill:#F1780F; color:#F1780F; border:none;"></i>
                                     <i data-lucide="star" style="width:14px; fill:#F1780F; color:#F1780F; border:none;"></i>
                                     <i data-lucide="star" style="width:14px; fill:#F1780F; color:#F1780F; border:none;"></i>

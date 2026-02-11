@@ -4,11 +4,6 @@
 
 @section('content')
     <div class="profile-dashboard-new">
-        <div class="breadcrumbs">
-            <a href="/">Home</a>
-            <i data-lucide="chevron-right"></i>
-            <a href="{{ request()->fullUrl() }}" class="breadcrumb-current">Edit Profil</a>
-        </div>
 
         {{-- Hero Section matching Image --}}
         <section class="profile-hero-new">
@@ -374,12 +369,6 @@
             border-radius: 20px;
             padding: 25px;
             border: 1px solid rgba(255, 255, 255, 0.05);
-            position: sticky;
-            top: 110px;
-            z-index: 10;
-            align-self: start;
-            will-change: transform;
-            transform: translateZ(0);
         }
 
         .sidebar-menu-new {

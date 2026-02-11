@@ -20,10 +20,7 @@ class AdminMiddleware
         }
 
         if (!auth()->user()->is_admin) {
-            auth()->logout();
-            $request->session()->invalidate();
-            $request->session()->regenerateToken();
-            return redirect('/login')->withErrors(['email' => 'You do not have admin access.']);
+            return redirect('/')->withErrors(['error' => 'You do not have admin access.']);
         }
 
         return $next($request);

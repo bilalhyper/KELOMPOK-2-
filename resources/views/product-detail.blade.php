@@ -39,6 +39,16 @@
             <!-- Right Info -->
             <div class="product-selection">
                 <h1 class="product-title-big">{{ $product['name'] }}</h1>
+                {{-- Dynamic Rating --}}
+                <div class="product-rating-detail" style="display: flex; align-items: center; gap: 8px; margin-bottom: 2rem;">
+                    <span style="font-size: 1.2rem; font-weight: 700; color: #fff;">{{ number_format($product['average_rating'] ?? 0, 1) }}</span>
+                    <i data-lucide="star" style="width: 18px; fill: #F1780F; color: #F1780F;"></i>
+                    <i data-lucide="star" style="width: 18px; fill: #F1780F; color: #F1780F;"></i>
+                    <i data-lucide="star" style="width: 18px; fill: #F1780F; color: #F1780F;"></i>
+                    <i data-lucide="star" style="width: 18px; fill: #F1780F; color: #F1780F;"></i>
+                    <i data-lucide="star-half" style="width: 18px; fill: #F1780F; color: #F1780F;"></i>
+                    <span style="color: #666; font-size: 0.9rem; margin-left: 8px;">Dilihat oleh 1k+ orang</span>
+                </div>
                 <p class="product-short-desc">
                     {{ $product['short_description'] ?? \Illuminate\Support\Str::limit($product['description'] ?? 'Jelajahi jalur adrenalin Malang & Bromo dengan moto trail Anda.', 150) }}
                 </p>

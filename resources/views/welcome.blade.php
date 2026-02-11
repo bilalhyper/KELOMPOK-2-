@@ -141,19 +141,18 @@
     </section>
 
     <main id="homepage-main">
-        <!-- Rental unit Section -->
+        <!-- Trail Rental Section -->
         <div class="section-container reveal" id="products-section">
-            <h2 class="section-title centered">Pilihan Unit Rental</h2>
+            <h2 class="section-title centered">Pilihan Unit Motor Trail</h2>
             <p class="section-desc centered">
-                Temukan unit kendaraan terbaik untuk petualangan Anda. Dari motor trail yang tangguh hingga jeep yang
-                nyaman, kami siap menemani perjalanan tak terlupakan Anda.
+                Temukan motor trail yang tangguh untuk menjelajahi jalur offroad. Kami menyediakan unit berkualitas yang siap menemani petualangan Anda.
             </p>
-            <div class="product-container" id="rental-container">
-                <div class="product-grid" id="rental-grid">
-                    @foreach(($rentalUnits ?? collect())->take(3) as $unit)
+            <div class="product-container" id="trail-container">
+                <div class="product-grid" id="trail-grid">
+                    @foreach(($trailUnits ?? collect())->take(3) as $unit)
                         <div class="glass-card animate-fade" onclick="window.location='/product/{{ $unit->id }}'">
                             <div class="glass-card-image-wrapper">
-                                <img src="{{ $unit->image_path ? asset('storage/' . str_replace('public/', '', $unit->image_path)) : (isset($unit->category) && strtolower($unit->category) == 'jeep' ? asset('images/jeep-unit.jpg') : asset('images/trail-unit.jpg')) }}"
+                                <img src="{{ $unit->image_path ? asset('storage/' . str_replace('public/', '', $unit->image_path)) : asset('images/trail-unit.jpg') }}"
                                     alt="{{ $unit->name }}">
                             </div>
                             <div class="glass-card-content">
@@ -162,14 +161,78 @@
                                         {{ $unit->name }}
                                     </h3>
                                     <p class="glass-card-subtitle">
-                                        {{ strtolower($unit->category) == 'jeep' ? 'Offroad Vehicle' : 'Adventure Trail' }}
+                                        Adventure Trail
                                     </p>
                                 </div>
 
                                 <div class="glass-card-stats">
                                     <div class="stat-item">
-                                        <i data-lucide="{{ strtolower($unit->category) == 'jeep' ? 'users' : 'gauge' }}"></i>
-                                        <span>{{ strtolower($unit->category) == 'jeep' ? '6 Pax' : '150cc' }}</span>
+                                        <i data-lucide="gauge"></i>
+                                        <span>150cc</span>
+                                    </div>
+                                    <div class="stat-item">
+                                        @if(in_array(strtolower($unit->status), ['tersedia', 'ready']))
+                                            <i data-lucide="check-circle" style="color: #22c55e;"></i>
+                                            <span style="color: #22c55e;">{{ $unit->status }}</span>
+                                        @else
+                                            <i data-lucide="x-circle" style="color: #ef4444;"></i>
+                                            <span style="color: #ef4444;">{{ $unit->status }}</span>
+                                        @endif
+                                    </div>
+                                </div>
+
+                                <div class="glass-card-footer">
+                                    <div class="glass-price">
+                                        <span>Mulai</span>
+                                        <strong>Rp{{ number_format($unit->price, 0, ',', '.') }}</strong>
+                                    </div>
+                                    <span class="btn-pill">
+                                        Sewa <i data-lucide="plus" style="width: 14px;"></i>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    @endforeach
+                </div>
+            </div>
+
+            <div class="rental-actions reveal reveal-delay-4"
+                style="margin-top: 3rem; text-align: right; max-width: 1100px; margin-left: auto; margin-right: auto;">
+                <a href="/unit-rental#rental-list" class="btn-lihat-semua">
+                    Lihat Selengkapnya
+                    <i data-lucide="arrow-right" style="width: 18px; margin-left: 8px;"></i>
+                </a>
+            </div>
+        </div>
+
+        <!-- Jeep Rental Section -->
+        <div class="section-container reveal" id="jeep-section" style="background-color: #0d0d0d;">
+            <h2 class="section-title centered">Pilihan Unit Jeep Offroad</h2>
+            <p class="section-desc centered">
+                Nikmati kenyamanan dan ketangguhan Jeep 4x4 untuk menjelajahi medan ekstrem bersama rombongan atau keluarga.
+            </p>
+            <div class="product-container" id="jeep-container">
+                <div class="product-grid" id="jeep-grid">
+                    @foreach(($jeepUnits ?? collect())->take(3) as $unit)
+                        <div class="glass-card animate-fade" onclick="window.location='/product/{{ $unit->id }}'">
+                            <div class="glass-card-image-wrapper">
+                                <img src="{{ $unit->image_path ? asset('storage/' . str_replace('public/', '', $unit->image_path)) : asset('images/jeep-unit.jpg') }}"
+                                    alt="{{ $unit->name }}">
+                            </div>
+                            <div class="glass-card-content">
+                                <div class="glass-card-header">
+                                    <h3 class="glass-card-title">
+                                        {{ $unit->name }}
+                                    </h3>
+                                    <p class="glass-card-subtitle">
+                                        Offroad Vehicle
+                                    </p>
+                                </div>
+
+                                <div class="glass-card-stats">
+                                    <div class="stat-item">
+                                        <i data-lucide="users"></i>
+                                        <span>6 Pax</span>
                                     </div>
                                     <div class="stat-item">
                                         @if(in_array(strtolower($unit->status), ['tersedia', 'ready']))
@@ -1514,115 +1577,9 @@
 
 @section('scripts')
     <script>
-        const products = @json($products);
-        const trailUnits = @json($trailUnits ?? []);
-        const jeepUnits = @json($jeepUnits ?? []);
-
-        function renderContent() {
-            const trailGrid = document.getElementById('trail-grid');
-            const jeepGrid = document.getElementById('jeep-grid');
-            const tripGrid = document.getElementById('trip-grid');
-
-            if (trailGrid) {
-                trailGrid.innerHTML = trailUnits.map(unit => renderUnitCard(unit)).join('');
-            }
-
-            if (jeepGrid) {
-                jeepGrid.innerHTML = jeepUnits.map(unit => renderUnitCard(unit)).join('');
-            }
-
-            if (tripGrid) {
-                const tripProducts = products.filter(p => p.category === 'paket-trip');
-                tripGrid.innerHTML = tripProducts.map(product => renderTripCard(product)).join('');
-            }
-
-            lucide.createIcons();
-        }
-
-        function renderUnitCard(unit) {
-            const imageUrl = unit.image_path
-                ? `{{ asset('storage') }}/${unit.image_path}`
-                : (unit.category === 'Jeep' ? `{{ asset('images/jeep-unit.jpg') }}` : `{{ asset('images/trail-unit.jpg') }}`);
-
-            const features = unit.category === 'Jeep'
-                ? `<li><i data-lucide="check"></i><span>Kapasitas 6 Orang</span></li>
-                                                               <li><i data-lucide="check"></i><span>Include Driver</span></li>
-                                                               <li><i data-lucide="check"></i><span>Jemput Malkot</span></li>`
-                : `<li><i data-lucide="check"></i><span>Kondisi Unit Sehat</span></li>
-                                                               <li><i data-lucide="check"></i><span>Gear Lengkap (Helm/Glove)</span></li>
-                                                               <li><i data-lucide="check"></i><span>Free BBM & Guide Jalur</span></li>`;
-
-            return `
-                                                            <div class="product-new-card animate-fade" onclick="window.location='/product/${unit.id}'">
-                                                                <div class="product-new-image">
-                                                                    <img src="${imageUrl}" alt="${unit.name}">
-                                                                </div>
-                                                                <div class="product-new-content">
-                                                                    <h3 class="product-new-title">${unit.name}</h3>
-                                                                    <ul class="product-new-features">
-                                                                        ${features}
-                                                                    </ul>
-                                                                    <div class="product-new-footer">
-                                                                        <div class="product-new-price">Rp${parseInt(unit.price).toLocaleString('id-ID')}</div>
-                                                                        <button class="product-new-btn">Pesan</button>
-                                                                    </div>
-                                                                </div>
-                                                            </div>
-                                                        `;
-        }
-
-        function renderProductCard(product) {
-            return `
-                                                            <div class="product-new-card animate-fade" onclick="window.location='/product/${product.id}'">
-                                                                <div class="product-new-image">
-                                                                    <img src="${product.image}" alt="${product.name}">
-                                                                </div>
-                                                                <div class="product-new-content">
-                                                                    <h3 class="product-new-title">${product.name}</h3>
-                                                                    <ul class="product-new-features">
-                                                                        <li><i data-lucide="check"></i><span>Premium Quality Service</span></li>
-                                                                        <li><i data-lucide="check"></i><span>Best Experience Guaranteed</span></li>
-                                                                        <li><i data-lucide="check"></i><span>Verified Adventure Unit</span></li>
-                                                                    </ul>
-                                                                    <div class="product-new-footer">
-                                                                        <div class="product-new-price">Rp${product.price ? product.price.toLocaleString('id-ID') : '0'}</div>
-                                                                        <button class="product-new-btn">Pesan</button>
-                                                                    </div>
-                                                                </div>
-                                                            </div>
-                                                        `;
-        }
-
-        function renderTripCard(product) {
-            return `
-                                                            <div class="product-new-card animate-fade" onclick="window.location='/product/${product.id}?type=trip'">
-                                                                <div class="product-new-image">
-                                                                    <img src="${product.image}" alt="${product.name}">
-                                                                </div>
-                                                                <div class="product-new-content">
-                                                                    <h3 class="product-new-title">${product.name}</h3>
-                                                                    <p class="product-new-subtitle" style="color: #ffffff; font-weight: 600; margin-bottom: 0.8rem;">${product.highlight || 'Highlight Trip Wisata'}</p>
-                                                                    <div style="display: flex; gap: 10px; margin-bottom: 1rem; align-items: flex-start;">
-                                                                        <i data-lucide="map-pin" style="width: 18px; height: 18px; color: white; flex-shrink: 0; margin-top: 2px;"></i>
-                                                                        <span style="font-size: 0.8rem; color: #ffffff; line-height: 1.4;">${product.destination || 'Malang, Jawa Timur'}</span>
-                                                                    </div>
-                                                                    <p style="color: #ffffff; font-size: 0.8rem; line-height: 1.5; opacity: 0.8; margin-bottom: 1rem;">
-                                                                        ${product.description ? (product.description.length > 120 ? product.description.substring(0, 120) + '...' : product.description) : 'Nikmati keindahan alam dengan paket trip eksklusif kami.'}
-                                                                    </p>
-                                                                    <div class="product-new-footer">
-                                                                        <div class="product-new-price">Rp${product.price ? product.price.toLocaleString('id-ID') : '0'}</div>
-                                                                        <button class="product-new-btn">Pesan</button>
-                                                                    </div>
-                                                                </div>
-                                                            </div>
-                                                        `;
-        }
-
-
-
         window.sideScroll = (elementId, direction) => {
             const grid = document.getElementById(elementId);
-            const card = grid.querySelector('.product-new-card');
+            const card = grid.querySelector('.glass-card') || grid.querySelector('.product-new-card');
             if (!card) return;
 
             // Calculate scroll amount: card width + gap
@@ -1638,7 +1595,9 @@
         };
 
         document.addEventListener('DOMContentLoaded', () => {
-            lucide.createIcons();
+            if (typeof lucide !== 'undefined') {
+                lucide.createIcons();
+            }
         });
     </script>
 @endsection

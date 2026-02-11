@@ -6,24 +6,67 @@ use Illuminate\Http\Request;
 
 use App\Models\Unit;
 use App\Models\Trip;
+use App\Models\Order;
+use App\Models\Video;
+use App\Services\MidtransService;
+use Carbon\Carbon;
+use Illuminate\Support\Facades\DB;
 
 class AdminController extends Controller
 {
     public function index()
     {
+        // Sync with Midtrans
+        $midtrans = new MidtransService();
+        $midtrans->syncTransactions();
+
+        $today = Carbon::today();
+        
+        // Active rentals based on orders (either currently being processed or already paid)
+        // AND within the rental date range (start_date <= today <= end_date)
+        $activeTrailRentals = Order::whereIn('category', ['Trail', 'trail'])
+            ->whereIn('status', ['Diproses', 'Selesai'])
+            ->whereDate('start_date', '<=', $today)
+            ->whereDate('end_date', '>=', $today)
+            ->count();
+        
+        $activeJeepRentals = Order::whereIn('category', ['Jeep', 'jeep'])
+            ->whereIn('status', ['Diproses', 'Selesai'])
+            ->whereDate('start_date', '<=', $today)
+            ->whereDate('end_date', '>=', $today)
+            ->count();
+
         $stats = [
-            'total_trail' => Unit::where('category', 'Trail')->count(),
-            'total_jeep' => Unit::where('category', 'Jeep')->count(),
+            'total_trail' => Unit::whereIn('category', ['Trail', 'trail'])->count(),
+            'total_jeep' => Unit::whereIn('category', ['Jeep', 'jeep'])->count(),
             'total_trip' => Trip::count(),
-            'rented_trail' => Unit::where('category', 'Trail')->where('status', 'Disewa')->count(),
-            'rented_jeep' => Unit::where('category', 'Jeep')->where('status', 'Disewa')->count(),
-            'urgent_alerts' => 0, // Placeholder for future logic
+            'rented_trail' => $activeTrailRentals,
+            'rented_jeep' => $activeJeepRentals,
+            'pending_orders' => Order::where('status', 'Menunggu Pembayaran')->count(),
+            'total_video' => Video::count(),
+            'urgent_alerts' => 0,
         ];
+
+        // Chart Data (Last 6 Months)
+        $chartLabels = [];
+        $chartData = [];
+        for ($i = 11; $i >= 0; $i--) {
+            $month = Carbon::now()->subMonths($i);
+            // Include Year (e.g., "Feb 2026")
+            $chartLabels[] = $month->translatedFormat('M Y');
+            
+            $income = Order::whereYear('created_at', $month->year)
+                ->whereMonth('created_at', $month->month)
+                ->where('status', 'Selesai')
+                ->sum('total_price');
+            
+            $chartData[] = (int) $income;
+        }
 
         $recentUnits = Unit::latest()->take(5)->get();
         $recentTrips = Trip::latest()->take(5)->get();
 
-        return view('admin.dashboard', compact('stats', 'recentUnits', 'recentTrips'));
+        return view('admin.dashboard', compact('stats', 'recentUnits', 'recentTrips', 'chartLabels', 'chartData'));
     }
 
     public function units()
@@ -69,6 +112,7 @@ class AdminController extends Controller
         ]);
 
         $order = \App\Models\Order::findOrFail($id);
+        $oldStatus = $order->status;
         $order->status = $request->status;
         
         if ($request->status == 'Dibatalkan' && $request->has('reason')) {
@@ -77,19 +121,43 @@ class AdminController extends Controller
         
         $order->save();
 
+        // Automatically update Unit status if applicable
+        if ($order->unit_name) {
+            $unit = Unit::where('name', $order->unit_name)->first();
+            if ($unit) {
+                if ($request->status == 'Diproses') {
+                    $unit->update(['status' => 'Disewa']);
+                } elseif (in_array($request->status, ['Selesai', 'Dibatalkan'])) {
+                    // Check if there are other active orders for this unit before setting to 'Ready'
+                    $otherActive = Order::where('unit_name', $order->unit_name)
+                        ->where('status', 'Diproses')
+                        ->where('id', '!=', $order->id)
+                        ->exists();
+                    
+                    if (!$otherActive) {
+                        $unit->update(['status' => 'Ready']);
+                    }
+                }
+            }
+        }
+
         return response()->json(['success' => true]);
     }
 
     public function reports()
     {
-        $driver = \Illuminate\Support\Facades\DB::getDriverName();
+        // Sync with Midtrans
+        $midtrans = new MidtransService();
+        $midtrans->syncTransactions();
+
+        $driver = DB::getDriverName();
         $select = "YEAR(created_at) as year, MONTH(created_at) as month, SUM(total_price) as total_income, COUNT(*) as total_orders";
         
         if ($driver == 'sqlite') {
             $select = "strftime('%Y', created_at) as year, strftime('%m', created_at) as month, SUM(total_price) as total_income, COUNT(*) as total_orders";
         }
 
-        $monthlyReports = \App\Models\Order::selectRaw($select)
+        $monthlyReports = Order::selectRaw($select)
             ->where('status', 'Selesai')
             ->groupBy('year', 'month')
             ->orderBy('year', 'desc')

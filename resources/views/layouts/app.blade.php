@@ -945,6 +945,17 @@
 
     <div id="toast">Berhasil ditambahkan ke keranjang!</div>
 
+    @if ($errors->any())
+        <div class="reveal" style="padding: 1rem 5% 0 5%;">
+            <div style="background-color: rgba(239, 68, 68, 0.1); border: 1px solid #ef4444; color: #ef4444; padding: 1rem; border-radius: 12px; font-weight: 500; display: flex; align-items: center; gap: 10px;">
+                <i data-lucide="alert-circle" style="width: 20px;"></i>
+                @foreach ($errors->all() as $error)
+                    <span>{{ $error }}</span>
+                @endforeach
+            </div>
+        </div>
+    @endif
+
     @yield('content')
 
     <footer>

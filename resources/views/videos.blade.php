@@ -13,18 +13,21 @@
         <div class="section-container">
             <!-- Video Playlists by Category -->
             @php
-                // Group videos by Category from DB
-                $groupedVideos = $videos->groupBy('category');
-                
-                // If no categories found (e.g. old data or null), put them in 'Uncategorized' or handle gracefully
-                if($groupedVideos->isEmpty() && $videos->isNotEmpty()) {
-                     $groupedVideos = ['Semua Video' => $videos];
-                }
+                // Pre-process videos to ensure null/empty categories have a default value
+                $processedVideos = $videos->map(function($video) {
+                    if (empty($video->category)) {
+                        $video->category = 'Video Adventure';
+                    }
+                    return $video;
+                });
+
+                // Group videos by Category from processed list
+                $groupedVideos = $processedVideos->groupBy('category');
             @endphp
 
             <div class="video-categories-container" style="margin-top: 2rem;">
                 @forelse($groupedVideos as $category => $categoryVideos)
-                    @if($category) <!-- Skip if category is null/empty string, or handle it -->
+                    @if(true) <!-- Always show category row if it exists -->
                         <div class="category-row reveal mb-5">
                             <div style="display: flex; align-items: center; justify-content: start; gap: 15px; margin-bottom: 2rem;">
                                 <div style="width: 4px; height: 35px; background-color: var(--orange); flex-shrink: 0;"></div>

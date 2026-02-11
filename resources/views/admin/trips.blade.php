@@ -9,7 +9,7 @@
         --primary-orange-hover: #e06d34;
         --bg-light: #1A1A1A; /* Dark Surface */
         --text-dark: #FFFFFF; /* White Text */
-        --text-muted: #AAAAAA;
+        --text-muted: #D1D1D1; /* Lighter grey for better visibility */
         --border-color: rgba(255, 255, 255, 0.1);
     }
 

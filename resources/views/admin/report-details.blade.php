@@ -6,11 +6,11 @@
 @section('styles')
 <style>
     :root {
-        --primary-orange: #FF5D02;
-        --bg-light: #F8F9FA;
-        --text-dark: #2D3436;
-        --text-muted: #8E95A2;
-        --border-color: #F1F2F4;
+        --primary-orange: #FF7E3D;
+        --bg-light: #1A1A1A; /* Dark Surface */
+        --text-dark: #FFFFFF; /* White Text */
+        --text-muted: #D1D1D1; /* Lighter grey for better visibility */
+        --border-color: rgba(255, 255, 255, 0.1);
     }
 
     .back-btn-box {
@@ -21,12 +21,12 @@
         display: inline-flex;
         align-items: center;
         gap: 8px;
-        color: var(--text-muted);
+        color: var(--text-dark);
         text-decoration: none;
-        font-weight: 600;
+        font-weight: 500;
         font-size: 0.9rem;
         transition: 0.2s;
-        background: white;
+        background: var(--bg-light);
         padding: 8px 16px;
         border-radius: 10px;
         border: 1px solid var(--border-color);
@@ -39,15 +39,16 @@
     }
 
     .summary-card-mini {
-        background: white;
+        background: var(--bg-light);
         padding: 1.5rem;
         border-radius: 20px;
-        box-shadow: 0 2px 15px rgba(0,0,0,0.03);
+        box-shadow: none;
         margin-bottom: 2rem;
         display: flex;
         justify-content: space-between;
         align-items: center;
-        border: 1px solid rgba(0,0,0,0.02);
+        border: 1px solid var(--border-color);
+        color: var(--text-dark);
     }
 
     .mini-stat-item {
@@ -76,10 +77,10 @@
     }
 
     .admin-card {
-        background: white;
+        background: var(--bg-light);
         border-radius: 24px;
-        border: none;
-        box-shadow: 0 4px 25px rgba(0,0,0,0.04);
+        border: 1px solid var(--border-color);
+        box-shadow: none;
         overflow: hidden;
     }
 
@@ -91,28 +92,29 @@
     .admin-table th {
         padding: 1.25rem 1.5rem;
         font-size: 0.8rem;
-        font-weight: 800;
-        color: var(--text-dark);
+        font-weight: 600;
+        color: var(--text-muted);
         text-transform: uppercase;
         letter-spacing: 0.5px;
-        border-bottom: 2px solid var(--bg-light);
-        background: #fdfdfd;
+        border-bottom: 2px solid var(--border-color);
+        background: transparent;
+        text-align: left;
     }
 
     .admin-table td {
         padding: 1.25rem 1.5rem;
         vertical-align: middle;
-        border-bottom: 1px solid var(--bg-light);
+        border-bottom: 1px solid var(--border-color);
         color: var(--text-dark);
         font-size: 0.95rem;
     }
 
     .order-id-pill {
-        background: #F0F4FF;
+        background: rgba(92, 124, 250, 0.1);
         color: #5C7CFA;
         padding: 4px 12px;
         border-radius: 6px;
-        font-weight: 700;
+        font-weight: 600;
         font-size: 0.8rem;
         font-family: monospace;
     }
@@ -146,15 +148,16 @@
     }
 
     .status-final {
-        background: #E7F9F0;
+        background: rgba(32, 201, 151, 0.1);
         color: #20C997;
         padding: 4px 12px;
         border-radius: 50px;
         font-size: 0.75rem;
-        font-weight: 700;
+        font-weight: 600;
         display: inline-flex;
         align-items: center;
         gap: 5px;
+        border: 1px solid rgba(32, 201, 151, 0.2);
     }
 </style>
 @endsection

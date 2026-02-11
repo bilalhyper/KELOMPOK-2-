@@ -16,7 +16,7 @@
     <div class="row">
 
         <!-- Earnings (Monthly) Card Example -->
-        <div class="col-xl-3 col-md-6 mb-4">
+        <div class="col-xl col-md-6 mb-4">
             <div class="card border-left-primary shadow h-100 py-2">
                 <div class="card-body">
                     <div class="row no-gutters align-items-center">
@@ -29,7 +29,7 @@
                             <i data-lucide="bike" class="text-gray-300" style="width: 2rem; height: 2rem;"></i>
                         </div>
                     </div>
-                    <div class="mt-2 text-xs text-muted">
+                    <div class="mt-2 text-xs text-white">
                         <span class="text-warning font-weight-bold">{{ $stats['rented_trail'] }}</span> unit sedang disewa
                     </div>
                 </div>
@@ -37,7 +37,7 @@
         </div>
 
         <!-- Earnings (Annual) Card Example -->
-        <div class="col-xl-3 col-md-6 mb-4">
+        <div class="col-xl col-md-6 mb-4">
             <div class="card border-left-success shadow h-100 py-2">
                 <div class="card-body">
                     <div class="row no-gutters align-items-center">
@@ -50,7 +50,7 @@
                             <i data-lucide="car" class="text-gray-300" style="width: 2rem; height: 2rem;"></i>
                         </div>
                     </div>
-                    <div class="mt-2 text-xs text-muted">
+                    <div class="mt-2 text-xs text-white">
                         <span class="text-warning font-weight-bold">{{ $stats['rented_jeep'] }}</span> unit sedang disewa
                     </div>
                 </div>
@@ -58,7 +58,7 @@
         </div>
 
         <!-- Trips Card Example -->
-        <div class="col-xl-3 col-md-6 mb-4">
+        <div class="col-xl col-md-6 mb-4">
             <div class="card border-left-info shadow h-100 py-2">
                 <div class="card-body">
                     <div class="row no-gutters align-items-center">
@@ -71,26 +71,45 @@
                             <i data-lucide="map" class="text-gray-300" style="width: 2rem; height: 2rem;"></i>
                         </div>
                     </div>
-                    <div class="mt-2 text-xs text-muted">Destinasi Seru</div>
+                    <div class="mt-2 text-xs text-white">Destinasi Seru</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Video Card Example -->
+        <div class="col-xl col-md-6 mb-4">
+            <div class="card border-left-danger shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-danger text-uppercase mb-1">Total Video
+                            </div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800">{{ $stats['total_video'] }}</div>
+                        </div>
+                        <div class="col-auto">
+                            <i data-lucide="video" class="text-gray-300" style="width: 2rem; height: 2rem;"></i>
+                        </div>
+                    </div>
+                    <div class="mt-2 text-xs text-white">Review & Highlight</div>
                 </div>
             </div>
         </div>
 
         <!-- Pending Requests Card Example -->
-        <div class="col-xl-3 col-md-6 mb-4">
+        <div class="col-xl col-md-6 mb-4">
             <div class="card border-left-warning shadow h-100 py-2">
                 <div class="card-body">
                     <div class="row no-gutters align-items-center">
                         <div class="col mr-2">
                             <div class="text-xs font-weight-bold text-warning text-uppercase mb-1">
                                 Pending Orders</div>
-                            <div class="h5 mb-0 font-weight-bold text-gray-800">18</div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800">{{ $stats['pending_orders'] }}</div>
                         </div>
                         <div class="col-auto">
                             <i data-lucide="shopping-bag" class="text-gray-300" style="width: 2rem; height: 2rem;"></i>
                         </div>
                     </div>
-                    <div class="mt-2 text-xs text-muted">Menunggu Konfirmasi</div>
+                    <div class="mt-2 text-xs text-white">Menunggu Konfirmasi</div>
                 </div>
             </div>
         </div>
@@ -103,8 +122,8 @@
                 <div class="card-header py-3">
                     <h6 class="m-0 font-weight-bold text-primary">Bar Chart Example</h6>
                 </div>
-                <div class="card-body">
-                    <div class="chart-bar" style="position: relative; height:40vh; width:80vw">
+                <div class="card-body" style="overflow-x: auto; padding-bottom: 20px;">
+                    <div class="chart-bar" style="position: relative; height:40vh; min-width: 1200px;">
                         <canvas id="myBarChart"></canvas>
                     </div>
                 </div>
@@ -253,13 +272,13 @@
     var myBarChart = new Chart(ctx, {
         type: 'bar',
         data: {
-          labels: ["January", "February", "March", "April", "May", "June"],
+          labels: @json($chartLabels),
           datasets: [{
             label: "Revenue",
             backgroundColor: "#FF7E3D", // Orange
             hoverBackgroundColor: "#e06d34",
             borderColor: "#FF7E3D",
-            data: [4215, 5312, 6251, 7841, 9821, 14984],
+            data: @json($chartData),
           }],
         },
         options: {
@@ -279,8 +298,8 @@
                 drawBorder: false
               },
               ticks: {
-                maxTicksLimit: 6,
-                color: '#aaa'
+                maxTicksLimit: 12,
+                color: '#D1D1D1'
               },
               maxBarThickness: 25,
             },
@@ -290,10 +309,10 @@
                 max: 15000,
                 maxTicksLimit: 5,
                 padding: 10,
-                color: '#aaa',
+                color: '#D1D1D1',
                 // Include a dollar sign in the ticks
                 callback: function(value, index, values) {
-                  return '$' + number_format(value);
+                  return 'Rp' + number_format(value);
                 }
               },
               grid: {
@@ -325,7 +344,7 @@
                 callbacks: {
                   label: function(tooltipItem, chart) {
                     var datasetLabel = tooltipItem.dataset.label || '';
-                    return datasetLabel + ': $' + number_format(tooltipItem.raw);
+                    return datasetLabel + ': Rp' + number_format(tooltipItem.raw);
                   }
                 }
               },
@@ -341,7 +360,7 @@
         --primary-orange: #FF7E3D;
         --bg-light: #1A1A1A; /* Dark Surface */
         --text-dark: #FFFFFF; /* White Text */
-        --text-muted: #AAAAAA;
+        --text-muted: #D1D1D1; /* Lighter grey for better visibility */
         --border-color: rgba(255, 255, 255, 0.1);
     }
 

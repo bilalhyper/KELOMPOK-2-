@@ -128,6 +128,8 @@ class ProfileController extends Controller
             return redirect('/login');
 
         $request->validate([
+            'unit_id' => 'nullable|integer',
+            'trip_id' => 'nullable|integer',
             'unit_name' => 'required|string',
             'category' => 'required|string',
             'total_price' => 'required|numeric',
@@ -154,11 +156,19 @@ class ProfileController extends Controller
         // Generate a random Order ID like ORD-XXXXXX
         $orderId = 'ORD-' . strtoupper(substr(md5(time() . rand()), 0, 8));
 
+        // Normalize category for consistency with Units table
+        $category = $request->category;
+        if (in_array(strtolower($category), ['trail', 'jeep'])) {
+            $category = ucfirst(strtolower($category));
+        }
+
         $order = Order::create([
             'order_id' => $orderId,
             'user_id' => $user->id,
+            'unit_id' => $request->unit_id ?: null,
+            'trip_id' => $request->trip_id ?: null,
             'unit_name' => $request->unit_name,
-            'category' => $request->category,
+            'category' => $category,
             'total_price' => $request->total_price,
             'status' => 'Menunggu Pembayaran', // Match database enum
             'start_date' => $request->start_date,
@@ -357,5 +367,22 @@ class ProfileController extends Controller
         ]);
 
         return back()->with('success', 'Terima kasih atas ulasan Anda!');
+    }
+
+    public function destroyOrder($id)
+    {
+        $user = Auth::user();
+        if (!$user) {
+            return redirect('/login')->with('error', 'Silakan masuk terlebih dahulu.');
+        }
+
+        $order = Order::where('id', $id)->where('user_id', $user->id)->firstOrFail();
+        
+        // Optionally: if the unit status should revert? Usually handled by Admin status change
+        // but if they delete it, it just removes it from their history.
+        
+        $order->delete();
+
+        return back()->with('success', 'Pesanan berhasil dihapus dari riwayat.');
     }
 }

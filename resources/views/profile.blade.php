@@ -4,11 +4,6 @@
 
 @section('content')
     <div class="profile-dashboard-new">
-        <div class="breadcrumbs">
-            <a href="/">Home</a>
-            <i data-lucide="chevron-right"></i>
-            <a href="{{ request()->fullUrl() }}" class="breadcrumb-current">Profil Saya</a>
-        </div>
 
         {{-- Hero Section matching Image --}}
         <section class="profile-hero-new">
@@ -93,7 +88,13 @@
                     </div>
                     <div class="dash-stat-box">
                         <span class="dash-emoji">💰</span>
-                        <h3 class="dash-stat-val">Rp{{ number_format($totalTransaction / 1000000, 1) }}Jt</h3>
+                        <h3 class="dash-stat-val">
+                            @if($totalTransaction >= 1000000)
+                                Rp{{ number_format($totalTransaction / 1000000, 1) }}Jt
+                            @else
+                                Rp{{ number_format($totalTransaction / 1000, 0, ',', '.') }}Rb
+                            @endif
+                        </h3>
                         <span class="dash-stat-lbl">Total Transaksi</span>
                     </div>
                 </div>
@@ -446,12 +447,6 @@
             border-radius: 20px;
             padding: 25px;
             border: 1px solid rgba(255, 255, 255, 0.05);
-            position: sticky;
-            top: 110px;
-            z-index: 10;
-            align-self: start;
-            will-change: transform;
-            transform: translateZ(0);
         }
 
         .sidebar-menu-new {

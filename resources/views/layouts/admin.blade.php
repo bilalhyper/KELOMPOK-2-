@@ -66,7 +66,7 @@
         }
 
         .text-gray-600 {
-            color: #aaa !important;
+            color: #D1D1D1 !important;
         }
 
         .text-gray-800 {

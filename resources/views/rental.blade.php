@@ -76,6 +76,16 @@
                             {{-- Subtitle --}}
                             <p class="product-new-subtitle">{{ $subtitle }}</p>
 
+                            {{-- Rating (Added to match Trip) --}}
+                            <div class="unit-rating-new">
+                                <span class="rating-score-new">{{ number_format($unit->average_rating ?? 0, 1) }}</span>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star-half-stroke"></i>
+                            </div>
+
                             {{-- Specs Grid Box --}}
                             <div class="specs-grid-new">
                                 {{-- Item 1: CC / Capacity --}}
@@ -742,6 +752,26 @@
             /* White text */
             font-size: 14px;
             font-weight: 500;
+        }
+
+        /* Unit Rating Styles */
+        .unit-rating-new {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            margin-bottom: 20px;
+            font-size: 0.85rem;
+        }
+
+        .rating-score-new {
+            font-weight: 700;
+            color: #ccc;
+            margin-right: 3px;
+        }
+
+        .unit-rating-new i {
+            font-size: 12px;
+            color: #F1780F;
         }
     </style>
 

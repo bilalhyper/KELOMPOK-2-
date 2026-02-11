@@ -54,6 +54,31 @@ In order to ensure that the Laravel community is welcoming to all, please review
 
 If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
 
+## Team Collaboration & Safe Sync
+
+To ensure production data (Orders, Users) is protected while syncing project changes, follow this workflow:
+
+### 1. Code & Structure
+- **Git Pull**: Get the latest code updates.
+- **Migrations**: Run `php artisan migrate` to update your database structure safely. 
+  > [!WARNING]
+  > NEVER run `php artisan migrate:fresh` on production data.
+
+### 2. Catalog Synchronization (Units & Trips)
+Instead of importing a full SQL dump, use seeders to sync content:
+1. Run `php artisan db:seed --class=UnitSeeder`
+2. Run `php artisan db:seed --class=TripSeeder`
+3. Run `php artisan db:seed --class=VideoSeeder`
+
+This uses the `updateOrCreate` pattern, which adds new items or updates existing ones without deleting your orders.
+
+### 3. Partial Database Export (HeidiSQL/Laragon)
+If you need to share specific tables (e.g., only users):
+1. Open HeidiSQL.
+2. Select only the tables you want to share.
+3. Right-click -> **Export database as SQL**.
+4. Set Output to "Single .sql file" and ensure "Drop" is NOT selected for target.
+
 ## License
 
 The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).

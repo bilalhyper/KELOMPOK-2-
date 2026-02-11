@@ -33,6 +33,7 @@ Route::middleware(['auth'])->group(function () {
     Route::post('/order/upload-proof/{id}', [ProfileController::class, 'uploadProof'])->name('order.upload-proof');
     Route::get('/order/invoice/{id}', [ProfileController::class, 'invoice'])->name('order.invoice');
     Route::post('/order/review/{id}', [ProfileController::class, 'storeReview'])->name('order.review');
+    Route::delete('/order/delete/{id}', [ProfileController::class, 'destroyOrder'])->name('order.destroy');
 });
 
 Route::middleware(['guest'])->group(function () {
