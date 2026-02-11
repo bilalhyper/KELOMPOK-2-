@@ -43,18 +43,20 @@ class AuthController extends Controller
     public function register(Request $request)
     {
         $request->validate([
-            'name' => ['required', 'string', 'max:255'],
+            'name' => ['nullable', 'string', 'max:255'],
             'email' => ['required', 'string', 'email', 'max:255', 'unique:users'],
             'password' => ['required', 'string', 'min:8', 'confirmed'],
-            'phone' => ['required', 'string', 'max:20'],
+            'phone' => ['nullable', 'string', 'max:20'],
             'birth_date' => ['nullable', 'date'],
             'address' => ['nullable', 'string'],
             'id_number' => ['nullable', 'string', 'max:50'],
             'gender' => ['nullable', 'string', 'in:Laki-laki,Perempuan'],
         ]);
 
+        $name = $request->name ?? explode('@', $request->email)[0];
+
         User::create([
-            'name' => $request->name,
+            'name' => $name,
             'email' => $request->email,
             'password' => Hash::make($request->password),
             'phone' => $request->phone,

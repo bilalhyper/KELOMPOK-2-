@@ -153,11 +153,15 @@
 
         .logo-trans {
             color: #26a69a;
+            font-size: 1.5rem;
+            font-weight: 700;
             text-shadow: 0 0 10px rgba(38, 166, 154, 0.3);
         }
 
         .logo-19 {
             color: #ff9800;
+            font-size: 2rem;
+            font-weight: 600;
             text-shadow: 0 0 10px rgba(255, 152, 0, 0.3);
         }
 

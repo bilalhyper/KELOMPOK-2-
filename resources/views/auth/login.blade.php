@@ -246,7 +246,7 @@
 
             <div class="header-content">
                 <h1>Masuk Akun</h1>
-                <p>Pastikan Anda menggunakan email dan password<br>yang benar untuk masuk ke HNY.</p>
+                <p>Pastikan Anda menggunakan email dan password<br>yang benar untuk masuk ke Trans19.</p>
             </div>
 
             <div class="login-form">

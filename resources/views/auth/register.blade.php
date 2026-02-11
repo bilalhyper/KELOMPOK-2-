@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Daftar Akun - Trans19 Adventure</title>
+    <title>Buat Akun - Trans19 Adventure</title>
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -21,7 +21,7 @@
             --text-white: #ffffff;
             --text-muted: #a3a3a3;
             --accent-orange: #F97316;
-            --input-bg: transparent;
+            --input-bg: #0A0A0A;
             --input-border: #262626;
             --bg-right: #d9d9d9;
         }
@@ -37,6 +37,8 @@
         html {
             height: 100%;
             width: 100%;
+            background-color: var(--bg-dark);
+            color: var(--text-white);
         }
 
         .login-wrapper {
@@ -49,12 +51,15 @@
         /* Left Section: Form */
         .form-section {
             background-color: var(--bg-dark);
-            padding: 2rem 8%;
+            padding: 3rem 8%;
             display: flex;
             flex-direction: column;
-            justify-content: center;
+            justify-content: flex-start;
+            /* Changed from center to prevent top clipping */
             color: var(--text-white);
             position: relative;
+            height: 100%;
+            overflow-y: auto;
         }
 
         .logo-box {
@@ -89,7 +94,7 @@
         }
 
         .form-group {
-            margin-bottom: 1.5rem;
+            margin-bottom: 1.25rem;
         }
 
         .form-group label {
@@ -142,7 +147,7 @@
             border-radius: 8px;
             padding: 1rem;
             font-size: 1.1rem;
-            font-weight: 700;
+            font-weight: 600;
             cursor: pointer;
             transition: opacity 0.3s ease;
             margin-bottom: 1rem;
@@ -151,13 +156,6 @@
 
         .login-btn:hover {
             opacity: 0.9;
-        }
-
-        .btn-link-login {
-            color: white;
-            font-weight: 600;
-            text-decoration: none;
-            /* Making the 'masuk' text white bold as in design if possible, or just plain text at the bottom */
         }
 
         .have-account-text {
@@ -173,6 +171,8 @@
             font-weight: 600;
         }
 
+        /* Specific link style for 'masuk' to match design usually implicates distinct look, here just bold white */
+
         .footer-text {
             font-size: 0.8rem;
             color: var(--text-muted);
@@ -185,6 +185,7 @@
             text-decoration: underline;
         }
 
+        /* Grid for form fields to compact them */
         .form-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -195,17 +196,7 @@
             grid-column: span 2;
         }
 
-        /* Adjustments for the expanded form */
-        .form-section {
-            padding: 1.5rem 8%;
-            justify-content: flex-start;
-            overflow-y: auto;
-        }
-
-        .header-content {
-            margin-bottom: 1.5rem;
-        }
-
+        /* Select and Textarea overrides */
         textarea.form-control {
             resize: vertical;
             min-height: 80px;
@@ -224,27 +215,11 @@
             color: white;
         }
 
-        /* Responsive */
-        @media (max-width: 900px) {
-            .login-wrapper {
-                grid-template-columns: 1fr;
-            }
-
-            .visual-section {
-                display: none;
-            }
-
-            .form-section {
-                padding: 3rem 5%;
-            }
-
-            .form-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .form-group.full-width {
-                grid-column: span 1;
-            }
+        /* Right Section: Visual */
+        .visual-section {
+            position: relative;
+            background-color: var(--bg-right);
+            overflow: hidden;
         }
 
         .back-to-home {
@@ -271,7 +246,30 @@
             box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
         }
 
-        /* Fix for Chrome/Edge Autofill background color */
+        /* Responsive */
+        @media (max-width: 900px) {
+            .login-wrapper {
+                grid-template-columns: 1fr;
+            }
+
+            .visual-section {
+                display: none;
+            }
+
+            .form-section {
+                padding: 3rem 5%;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-group.full-width {
+                grid-column: span 1;
+            }
+        }
+
+        /* Autofill Fix */
         .form-control:-webkit-autofill,
         .form-control:-webkit-autofill:hover,
         .form-control:-webkit-autofill:focus,
@@ -293,8 +291,8 @@
             </div>
 
             <div class="header-content">
-                <h1>Daftar Akun</h1>
-                <p>Pastikan Anda membuat email dan password<br>yang benar untuk masuk ke HNY.</p>
+                <h1>Buat Akun Saya</h1>
+                <p>Pastikan Anda membuat email dan password<br>yang benar untuk masuk ke Trans19.</p>
             </div>
 
             <div class="login-form">
@@ -312,90 +310,51 @@
                 <form action="{{ route('register') }}" method="POST">
                     @csrf
 
-                    <div class="form-grid">
-                        <div class="form-group full-width">
-                            <label for="name">Nama Lengkap</label>
-                            <div class="input-container">
-                                <input type="text" id="name" name="name" class="form-control"
-                                    placeholder="Masukkan Nama Lengkap" value="{{ old('name') }}" required>
-                            </div>
-                        </div>
+                    <div style="display: flex; flex-direction: column; gap: 1.25rem;">
 
+                        <!-- Email -->
                         <div class="form-group">
                             <label for="email">Email</label>
                             <div class="input-container">
                                 <input type="email" id="email" name="email" class="form-control"
-                                    placeholder="Masukkan Email" value="{{ old('email') }}" required>
+                                    placeholder="Masukkan Email" value="{{ old('email') }}" required
+                                    style="background-color: transparent; border-radius: 4px; padding: 1.2rem 1rem;">
                             </div>
                         </div>
 
-                        <div class="form-group">
-                            <label for="phone">Nomor HP</label>
-                            <div class="input-container">
-                                <input type="text" id="phone" name="phone" class="form-control"
-                                    placeholder="Contoh: +62812..." value="{{ old('phone') }}" required>
-                            </div>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="birth_date">Tanggal Lahir</label>
-                            <div class="input-container">
-                                <input type="date" id="birth_date" name="birth_date" class="form-control"
-                                    value="{{ old('birth_date') }}">
-                            </div>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="gender">Jenis Kelamin</label>
-                            <div class="input-container">
-                                <select id="gender" name="gender" class="form-control">
-                                    <option value="" disabled selected>Pilih Jenis Kelamin</option>
-                                    <option value="Laki-laki" {{ old('gender') == 'Laki-laki' ? 'selected' : '' }}>Laki-laki</option>
-                                    <option value="Perempuan" {{ old('gender') == 'Perempuan' ? 'selected' : '' }}>Perempuan</option>
-                                </select>
-                            </div>
-                        </div>
-
-                        <div class="form-group full-width">
-                            <label for="id_number">Nomor KTP/SIM</label>
-                            <div class="input-container">
-                                <input type="text" id="id_number" name="id_number" class="form-control"
-                                    placeholder="Masukkan nomor identitas" value="{{ old('id_number') }}">
-                            </div>
-                        </div>
-
-                        <div class="form-group full-width">
-                            <label for="address">Alamat Lengkap</label>
-                            <div class="input-container">
-                                <textarea id="address" name="address" class="form-control"
-                                    placeholder="Masukkan alamat lengkap">{{ old('address') }}</textarea>
-                            </div>
-                        </div>
-
+                        <!-- Password -->
                         <div class="form-group">
                             <label for="password">Kata Sandi</label>
                             <div class="input-container">
                                 <input type="password" id="password" name="password" class="form-control"
-                                    placeholder="Masukkan kata sandi" required>
-                                <i data-lucide="eye" class="password-toggle" id="togglePassword"></i>
+                                    placeholder="Masukkan kata sandi" required
+                                    style="background-color: transparent; border-radius: 4px; padding: 1.2rem 1rem;">
+                                <i data-lucide="eye" class="password-toggle" id="togglePassword"
+                                    style="color: #fff;"></i>
                             </div>
                         </div>
 
+                        <!-- Confirm Password -->
                         <div class="form-group">
                             <label for="password_confirmation">Konfirmasi Kata Sandi</label>
                             <div class="input-container">
                                 <input type="password" id="password_confirmation" name="password_confirmation"
-                                    class="form-control" placeholder="Konfirmasi kata sandi" required>
-                                <i data-lucide="eye" class="password-toggle" id="toggleConfirmPassword"></i>
+                                    class="form-control" placeholder="Konfirmasi kata sandi" required
+                                    style="background-color: transparent; border-radius: 4px; padding: 1.2rem 1rem;">
+                                <i data-lucide="eye" class="password-toggle" id="toggleConfirmPassword"
+                                    style="color: #fff;"></i>
                             </div>
                         </div>
+
                     </div>
 
-                    <div class="have-account-text" style="margin-top: 1rem;">
-                        Saya sudah punya akun? <a href="{{ route('login') }}">masuk</a>
+                    <div class="have-account-text" style="text-align: right; margin-top: 1rem; font-size: 1rem;">
+                        Saya sudah punya akun? <a href="{{ route('login') }}"
+                            style="color: white; font-weight: 600; text-decoration: none;">masuk</a>
                     </div>
 
-                    <button type="submit" class="login-btn">Daftar Akun</button>
+                    <button type="submit" class="login-btn">Buat Akun
+                        Saya</button>
 
                 </form>
 
@@ -429,9 +388,8 @@
                 toggle.addEventListener('click', function (e) {
                     const type = input.getAttribute('type') === 'password' ? 'text' : 'password';
                     input.setAttribute('type', type);
-
-                    // Always eye icon in design, but good UX to toggle. 
-                    // Design shows eye icon.
+                    // Optional: Toggle icon style if needed, but Lucide needs re-creation or class toggle
+                    // For now keeping simple as requested by design which just shows eye
                 });
             }
         }
