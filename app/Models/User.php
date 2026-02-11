@@ -28,6 +28,7 @@ class User extends Authenticatable
         'id_number',
         'gender',
         'bio',
+        'profile_picture',
     ];
 
     /**

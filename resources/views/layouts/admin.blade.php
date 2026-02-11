@@ -510,9 +510,11 @@
                         <li class="nav-item dropdown no-arrow">
                             <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button"
                                 data-bs-toggle="dropdown" aria-expanded="false">
-                                <span class="mr-2 d-none d-lg-inline text-gray-600 small me-2">Administrator</span>
+                                <span
+                                    class="mr-2 d-none d-lg-inline text-gray-600 small me-2">{{ Auth::user()->name }}</span>
                                 <img class="img-profile rounded-circle"
-                                    src="https://ui-avatars.com/api/?name=Admin&background=4e73df&color=fff">
+                                    src="{{ Auth::user()->profile_picture ? asset('images/profiles/' . Auth::user()->profile_picture) : 'https://ui-avatars.com/api/?name=' . urlencode(Auth::user()->name) . '&background=4e73df&color=fff' }}"
+                                    style="object-fit: cover;">
                             </a>
                             <!-- Dropdown - User Information -->
                             <div class="dropdown-menu dropdown-menu-end shadow animated--grow-in"

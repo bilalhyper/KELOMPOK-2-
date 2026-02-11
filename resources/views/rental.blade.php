@@ -196,24 +196,40 @@
                     <ul class="support-list"
                         style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 15px;">
                         <li style="display: flex; gap: 10px; align-items: start; font-size: 1.1rem; color: #fff;">
-                            <i class="fa-solid fa-check-circle" style="color: #fff; margin-top: 5px;"></i>
-                            <span>Wajib memiliki EKTP & SIM C aktif.</span>
+                            <i data-lucide="check-circle" style="color: #fff; margin-top: 5px;"></i>
+                            <span>Penyewa wajib meninggalkan jaminan berupa KTP, STNK, dan 1 unit motor yang masih berlaku.</span>
                         </li>
                         <li style="display: flex; gap: 10px; align-items: start; font-size: 1.1rem; color: #fff;">
-                            <i class="fa-solid fa-check-circle" style="color: #fff; margin-top: 5px;"></i>
+                            <i data-lucide="check-circle" style="color: #fff; margin-top: 5px;"></i>
                             <span>Pembayaran lunas di awal (Full Payment).</span>
                         </li>
                         <li style="display: flex; gap: 10px; align-items: start; font-size: 1.1rem; color: #fff;">
-                            <i class="fa-solid fa-check-circle" style="color: #fff; margin-top: 5px;"></i>
-                            <span>Menjaminkan ID asli (KTP/SIM) sebagai deposit.</span>
+                            <i data-lucide="check-circle" style="color: #fff; margin-top: 5px;"></i>
+                            <span>Kerusakan yang terjadi dalam jarak maksimal 5 km dari garasi menjadi tanggung jawab penyewa.</span>
                         </li>
                         <li style="display: flex; gap: 10px; align-items: start; font-size: 1.1rem; color: #fff;">
-                            <i class="fa-solid fa-check-circle" style="color: #fff; margin-top: 5px;"></i>
-                            <span>Kerusakan unit menjadi tanggung jawab penyewa.</span>
+                            <i data-lucide="check-circle" style="color: #fff; margin-top: 5px;"></i>
+                            <span>Kerusakan kampas kopling dikenakan biaya penggantian sebesar Rp100.000.</span>
                         </li>
                         <li style="display: flex; gap: 10px; align-items: start; font-size: 1.1rem; color: #fff;">
-                            <i class="fa-solid fa-check-circle" style="color: #fff; margin-top: 5px;"></i>
+                            <i data-lucide="check-circle" style="color: #fff; margin-top: 5px;"></i>
                             <span>Keterlambatan pengembalian dikenakan denda sesuai ketentuan.</span>
+                        </li>
+                        <li style="display: flex; gap: 10px; align-items: start; font-size: 1.1rem; color: #fff;">
+                            <i data-lucide="check-circle" style="color: #fff; margin-top: 5px;"></i>
+                            <span>Penyewa dilarang melanggar peraturan lalu lintas.</span>
+                        </li>
+                        <li style="display: flex; gap: 10px; align-items: start; font-size: 1.1rem; color: #fff;">
+                            <i data-lucide="check-circle" style="color: #fff; margin-top: 5px;"></i>
+                            <span>Penyewa tidak diperbolehkan meminjamkan atau mengalihkan motor kepada pihak lain tanpa izin pemilik rental.</span>
+                        </li>
+                        <li style="display: flex; gap: 10px; align-items: start; font-size: 1.1rem; color: #fff;">
+                            <i data-lucide="check-circle" style="color: #fff; margin-top: 5px;"></i>
+                            <span>Motor hanya digunakan untuk keperluan pribadi yang wajar, bukan untuk balapan, tindak kriminal, atau dll.</span>
+                        </li>
+                        <li style="display: flex; gap: 10px; align-items: start; font-size: 1.1rem; color: #fff;">
+                            <i data-lucide="check-circle" style="color: #fff; margin-top: 5px;"></i>
+                            <span>Jika motor hilang, penyewa wajib mengganti sesuai harga unit atau kesepakatan yang berlaku.</span>
                         </li>
                     </ul>
                 </div>

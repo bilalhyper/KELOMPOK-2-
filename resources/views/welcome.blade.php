@@ -27,7 +27,7 @@
                 <p class="welcome-desc">
                     Trans19 Adventure adalah penyedia layanan rental kendaraan offroad terpercaya untuk petualangan Anda.
                     Kami menawarkan berbagai pilihan motor trail dan jeep yang terawat dengan baik untuk menemani perjalanan
-                    Anda menjelajahi keindahan alam Indonesia.
+                    Anda menjelajahi keindahan di Malang.
                     Dengan pengalaman bertahun-tahun, kami berkomitmen memberikan layanan terbaik dan kendaraan berkualitas
                     untuk membuat petualangan Anda lebih berkesan dan aman.
                 </p>
@@ -141,18 +141,22 @@
     </section>
 
     <main id="homepage-main">
-        <!-- Trail Rental Section -->
-        <div class="section-container reveal" id="products-section">
-            <h2 class="section-title centered">Pilihan Unit Motor Trail</h2>
+        <!-- Rental Units Section -->
+        <div class="section-container reveal" id="rental-units-section">
+            <h2 class="section-title centered">Pilih Rental Unit</h2>
             <p class="section-desc centered">
-                Temukan motor trail yang tangguh untuk menjelajahi jalur offroad. Kami menyediakan unit berkualitas yang siap menemani petualangan Anda.
+                Temukan kendaraan offroad terbaik untuk petualangan Anda. Dari motor trail tangguh hingga jeep 4x4 untuk
+                rombongan.
             </p>
-            <div class="product-container" id="trail-container">
-                <div class="product-grid" id="trail-grid">
-                    @foreach(($trailUnits ?? collect())->take(3) as $unit)
+            <div class="product-container" id="rental-container">
+                <div class="product-grid" id="rental-grid">
+                    @php
+                        $combinedUnits = ($trailUnits ?? collect())->merge($jeepUnits ?? collect())->take(6);
+                    @endphp
+                    @foreach($combinedUnits as $unit)
                         <div class="glass-card animate-fade" onclick="window.location='/product/{{ $unit->id }}'">
                             <div class="glass-card-image-wrapper">
-                                <img src="{{ $unit->image_path ? asset('storage/' . str_replace('public/', '', $unit->image_path)) : asset('images/trail-unit.jpg') }}"
+                                <img src="{{ $unit->image_path ? asset('storage/' . str_replace('public/', '', $unit->image_path)) : (in_array(strtolower($unit->category), ['jeep']) ? asset('images/jeep-unit.jpg') : asset('images/trail-unit.jpg')) }}"
                                     alt="{{ $unit->name }}">
                             </div>
                             <div class="glass-card-content">
@@ -161,15 +165,23 @@
                                         {{ $unit->name }}
                                     </h3>
                                     <p class="glass-card-subtitle">
-                                        Adventure Trail
+                                        {{ in_array(strtolower($unit->category), ['jeep']) ? 'Offroad Vehicle' : 'Adventure Trail' }}
                                     </p>
                                 </div>
 
                                 <div class="glass-card-stats">
-                                    <div class="stat-item">
-                                        <i data-lucide="gauge"></i>
-                                        <span>150cc</span>
-                                    </div>
+                                    @if(in_array(strtolower($unit->category), ['jeep']))
+                                        <div class="stat-item">
+                                            <i data-lucide="users"></i>
+                                            <span>6 Pax</span>
+                                        </div>
+                                    @else
+                                        <div class="stat-item">
+                                            <i data-lucide="gauge"></i>
+                                            <span>150cc</span>
+                                        </div>
+                                    @endif
+
                                     <div class="stat-item">
                                         @if(in_array(strtolower($unit->status), ['tersedia', 'ready']))
                                             <i data-lucide="check-circle" style="color: #22c55e;"></i>
@@ -198,71 +210,7 @@
 
             <div class="rental-actions reveal reveal-delay-4"
                 style="margin-top: 3rem; text-align: right; max-width: 1100px; margin-left: auto; margin-right: auto;">
-                <a href="/unit-rental#rental-list" class="btn-lihat-semua">
-                    Lihat Selengkapnya
-                    <i data-lucide="arrow-right" style="width: 18px; margin-left: 8px;"></i>
-                </a>
-            </div>
-        </div>
-
-        <!-- Jeep Rental Section -->
-        <div class="section-container reveal" id="jeep-section" style="background-color: #0d0d0d;">
-            <h2 class="section-title centered">Pilihan Unit Jeep Offroad</h2>
-            <p class="section-desc centered">
-                Nikmati kenyamanan dan ketangguhan Jeep 4x4 untuk menjelajahi medan ekstrem bersama rombongan atau keluarga.
-            </p>
-            <div class="product-container" id="jeep-container">
-                <div class="product-grid" id="jeep-grid">
-                    @foreach(($jeepUnits ?? collect())->take(3) as $unit)
-                        <div class="glass-card animate-fade" onclick="window.location='/product/{{ $unit->id }}'">
-                            <div class="glass-card-image-wrapper">
-                                <img src="{{ $unit->image_path ? asset('storage/' . str_replace('public/', '', $unit->image_path)) : asset('images/jeep-unit.jpg') }}"
-                                    alt="{{ $unit->name }}">
-                            </div>
-                            <div class="glass-card-content">
-                                <div class="glass-card-header">
-                                    <h3 class="glass-card-title">
-                                        {{ $unit->name }}
-                                    </h3>
-                                    <p class="glass-card-subtitle">
-                                        Offroad Vehicle
-                                    </p>
-                                </div>
-
-                                <div class="glass-card-stats">
-                                    <div class="stat-item">
-                                        <i data-lucide="users"></i>
-                                        <span>6 Pax</span>
-                                    </div>
-                                    <div class="stat-item">
-                                        @if(in_array(strtolower($unit->status), ['tersedia', 'ready']))
-                                            <i data-lucide="check-circle" style="color: #22c55e;"></i>
-                                            <span style="color: #22c55e;">{{ $unit->status }}</span>
-                                        @else
-                                            <i data-lucide="x-circle" style="color: #ef4444;"></i>
-                                            <span style="color: #ef4444;">{{ $unit->status }}</span>
-                                        @endif
-                                    </div>
-                                </div>
-
-                                <div class="glass-card-footer">
-                                    <div class="glass-price">
-                                        <span>Mulai</span>
-                                        <strong>Rp{{ number_format($unit->price, 0, ',', '.') }}</strong>
-                                    </div>
-                                    <span class="btn-pill">
-                                        Sewa <i data-lucide="plus" style="width: 14px;"></i>
-                                    </span>
-                                </div>
-                            </div>
-                        </div>
-                    @endforeach
-                </div>
-            </div>
-
-            <div class="rental-actions reveal reveal-delay-4"
-                style="margin-top: 3rem; text-align: right; max-width: 1100px; margin-left: auto; margin-right: auto;">
-                <a href="/unit-rental#rental-list" class="btn-lihat-semua">
+                <a href="/unit-rental" class="btn-lihat-semua">
                     Lihat Selengkapnya
                     <i data-lucide="arrow-right" style="width: 18px; margin-left: 8px;"></i>
                 </a>
@@ -273,7 +221,7 @@
         <div class="section-container reveal" id="paket-trip-section">
             <h2 class="section-title centered trip-title-gradient">Pilihan Paket Trip Wisata</h2>
             <p class="section-desc centered">
-                Pilih paket perjalanan yang dirancang khusus untuk Anda. Nikmati keindahan alam yang menakjubkan dan
+                Nikmati keindahan alam yang menakjubkan dan
                 pengalaman petualangan tak terlupakan bersama guide profesional kami.
             </p>
             <div class="product-container">
@@ -529,7 +477,7 @@
             text-decoration: none;
             padding: 1rem 3rem;
             border-radius: 12px;
-            font-weight: 400;
+            font-weight: 700;
             font-size: 14px;
             transition: var(--transition);
         }
@@ -927,6 +875,7 @@
         }
 
         @media (max-width: 1250px) {
+
             #trail-grid,
             #jeep-grid,
             #rental-grid {

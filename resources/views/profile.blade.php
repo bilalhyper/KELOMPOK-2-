@@ -11,9 +11,22 @@
                 <div class="hero-content-flex">
                     <div class="hero-avatar-area">
                         <div class="huge-avatar-circle">
-                            <i data-lucide="user"></i>
+                            @if($user->profile_picture)
+                                <img src="{{ asset('images/profiles/' . $user->profile_picture) }}" alt="Profile"
+                                    class="profile-img-full"
+                                    style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;">
+                            @else
+                                <i data-lucide="user"></i>
+                            @endif
                         </div>
-                        <button class="btn-pilih-gambar">Pilih Gambar</button>
+                        <button class="btn-pilih-gambar" onclick="document.getElementById('profile-upload').click()">Pilih
+                            Gambar</button>
+                        <form id="profile-upload-form" action="{{ route('profile.picture.update') }}" method="POST"
+                            enctype="multipart/form-data" style="display: none;">
+                            @csrf
+                            <input type="file" id="profile-upload" name="profile_picture" accept="image/*"
+                                onchange="uploadProfilePicture(this)">
+                        </form>
                     </div>
                     <div class="hero-info-area">
                         <h1 class="user-name-hero">{{ $user->name }}</h1>
@@ -147,8 +160,8 @@
 
         /* Hide Global Elements for Dashboard Look - RESTORED */
         /* .navbar-main, footer {
-                        display: none !important;
-                    } */
+                            display: none !important;
+                        } */
 
         /* Profile Page Theme */
         .profile-dashboard-new {
@@ -263,7 +276,7 @@
             margin-bottom: 30px;
         }
 
-        svg.lucide.lucide-user{
+        svg.lucide.lucide-user {
             width: 56px;
             height: 56px;
         }
@@ -747,5 +760,50 @@
         document.addEventListener('DOMContentLoaded', () => {
             lucide.createIcons();
         });
+
+        function uploadProfilePicture(input) {
+            if (input.files && input.files[0]) {
+                const formData = new FormData();
+                formData.append('profile_picture', input.files[0]);
+                formData.append('_token', '{{ csrf_token() }}');
+
+                // Show loading state if desired
+                const btn = document.querySelector('.btn-pilih-gambar');
+                const originalText = btn.innerText;
+                btn.innerText = 'Uploading...';
+                btn.disabled = true;
+
+                fetch('{{ route('profile.picture.update') }}', {
+                    method: 'POST',
+                    body: formData,
+                    headers: {
+                        'X-Requested-With': 'XMLHttpRequest'
+                    }
+                })
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.success) {
+                            // Update image source
+                            const avatarCircle = document.querySelector('.huge-avatar-circle');
+                            avatarCircle.innerHTML = `<img src="${data.image_url}" alt="Profile" class="profile-img-full" style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;">`;
+
+                            // Show success message (optional)
+                            // alert('Foto profil berhasil diperbarui!');
+                        } else {
+                            alert(data.message || 'Gagal upload foto.');
+                        }
+                    })
+                    .catch(error => {
+                        console.error('Error:', error);
+                        alert('Terjadi kesalahan saat upload.');
+                    })
+                    .finally(() => {
+                        btn.innerText = originalText;
+                        btn.disabled = false;
+                        // Reset input
+                        input.value = '';
+                    });
+            }
+        }
     </script>
 @endsection

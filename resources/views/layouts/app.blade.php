@@ -174,7 +174,7 @@
         .nav-link {
             color: #a0a0a0;
             text-decoration: none;
-            font-weight: 400 !important;
+            font-weight: 600 !important;
             font-size: 14px !important;
             padding: 4px 0;
             transition: var(--transition);
@@ -879,9 +879,15 @@
         <div class="nav-right">
             @auth
                 <!-- Profile Link -->
-                <a href="/profile" class="profile-circle" id="profileToggle" style="text-decoration: none;">
-                    <span
-                        style="font-weight: 800; font-size: 0.85rem; color: #334155;">{{ strtoupper(substr(Auth::user()->name, 0, 1)) }}{{ strtoupper(substr(explode(' ', Auth::user()->name)[1] ?? '', 0, 1)) }}</span>
+                <a href="/profile" class="profile-circle" id="profileToggle"
+                    style="text-decoration: none; overflow: hidden;">
+                    @if(Auth::user()->profile_picture)
+                        <img src="{{ asset('images/profiles/' . Auth::user()->profile_picture) }}" alt="Profile"
+                            style="width: 100%; height: 100%; object-fit: cover;">
+                    @else
+                        <span
+                            style="font-weight: 800; font-size: 0.85rem; color: #334155;">{{ strtoupper(substr(Auth::user()->name, 0, 1)) }}{{ strtoupper(substr(explode(' ', Auth::user()->name)[1] ?? '', 0, 1)) }}</span>
+                    @endif
                 </a>
             @else
                 <!-- Guest Buttons -->
@@ -947,7 +953,8 @@
 
     @if ($errors->any())
         <div class="reveal" style="padding: 1rem 5% 0 5%;">
-            <div style="background-color: rgba(239, 68, 68, 0.1); border: 1px solid #ef4444; color: #ef4444; padding: 1rem; border-radius: 12px; font-weight: 500; display: flex; align-items: center; gap: 10px;">
+            <div
+                style="background-color: rgba(239, 68, 68, 0.1); border: 1px solid #ef4444; color: #ef4444; padding: 1rem; border-radius: 12px; font-weight: 500; display: flex; align-items: center; gap: 10px;">
                 <i data-lucide="alert-circle" style="width: 20px;"></i>
                 @foreach ($errors->all() as $error)
                     <span>{{ $error }}</span>

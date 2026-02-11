@@ -121,6 +121,39 @@ class ProfileController extends Controller
         return back()->with('success', 'Profil berhasil diperbarui!');
     }
 
+    public function updatePicture(Request $request)
+    {
+        $user = Auth::user();
+
+        if (!$user) {
+            return response()->json(['success' => false, 'message' => 'Unauthorized'], 401);
+        }
+
+        $request->validate([
+            'profile_picture' => 'required|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
+        ]);
+
+        if ($request->hasFile('profile_picture')) {
+            // Delete old image if exists
+            if ($user->profile_picture && file_exists(public_path('images/profiles/' . $user->profile_picture))) {
+                unlink(public_path('images/profiles/' . $user->profile_picture));
+            }
+
+            $imageName = time() . '.' . $request->profile_picture->extension();
+            $request->profile_picture->move(public_path('images/profiles'), $imageName);
+
+            $user->update(['profile_picture' => $imageName]);
+
+            return response()->json([
+                'success' => true,
+                'message' => 'Foto profil berhasil diperbarui!',
+                'image_url' => asset('images/profiles/' . $imageName)
+            ]);
+        }
+
+        return response()->json(['success' => false, 'message' => 'Gagal upload foto.'], 400);
+    }
+
     public function storeOrder(Request $request)
     {
         $user = Auth::user();
@@ -377,10 +410,10 @@ class ProfileController extends Controller
         }
 
         $order = Order::where('id', $id)->where('user_id', $user->id)->firstOrFail();
-        
+
         // Optionally: if the unit status should revert? Usually handled by Admin status change
         // but if they delete it, it just removes it from their history.
-        
+
         $order->delete();
 
         return back()->with('success', 'Pesanan berhasil dihapus dari riwayat.');

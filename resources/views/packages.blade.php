@@ -108,24 +108,62 @@
                     <ul class="support-list"
                         style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 15px;">
                         <li style="display: flex; gap: 10px; align-items: start; font-size: 1.1rem; color: #fff;">
-                            <i data-lucide="check-circle" style="color: #fff; margin-top: 5px; width: 20px;"></i>
-                            <span>Wajib memiliki EKTP & SIM C aktif.</span>
+                            <i data-lucide="check-circle"
+                                style="color: #fff; margin-top: 5px; width: 20px; flex-shrink: 0;"></i>
+                            <span>Pembayaran maksimal H-1 sebelum keberangkatan.</span>
                         </li>
                         <li style="display: flex; gap: 10px; align-items: start; font-size: 1.1rem; color: #fff;">
-                            <i data-lucide="check-circle" style="color: #fff; margin-top: 5px; width: 20px;"></i>
-                            <span>Pembayaran lunas di awal (Full Payment).</span>
+                            <i data-lucide="check-circle"
+                                style="color: #fff; margin-top: 5px; width: 20px; flex-shrink: 0;"></i>
+                            <span>Jika trip dibatalkan penyelenggara (cuaca/force majeure), trip bisa reschedule atau refund
+                                sesuai kesepakatan.</span>
                         </li>
                         <li style="display: flex; gap: 10px; align-items: start; font-size: 1.1rem; color: #fff;">
-                            <i data-lucide="check-circle" style="color: #fff; margin-top: 5px; width: 20px;"></i>
-                            <span>Menjaminkan ID asli (KTP/SIM) sebagai deposit.</span>
+                            <i data-lucide="check-circle"
+                                style="color: #fff; margin-top: 5px; width: 20px; flex-shrink: 0;"></i>
+                            <span>Peserta wajib datang tepat waktu sesuai jadwal keberangkatan.</span>
                         </li>
                         <li style="display: flex; gap: 10px; align-items: start; font-size: 1.1rem; color: #fff;">
-                            <i data-lucide="check-circle" style="color: #fff; margin-top: 5px; width: 20px;"></i>
-                            <span>Kerusakan unit menjadi tanggung jawab penyewa.</span>
+                            <i data-lucide="check-circle"
+                                style="color: #fff; margin-top: 5px; width: 20px; flex-shrink: 0;"></i>
+                            <span>Peserta wajib mematuhi arahan guide/driver selama perjalanan.</span>
                         </li>
                         <li style="display: flex; gap: 10px; align-items: start; font-size: 1.1rem; color: #fff;">
-                            <i data-lucide="check-circle" style="color: #fff; margin-top: 5px; width: 20px;"></i>
-                            <span>Keterlambatan pengembalian dikenakan denda sesuai ketentuan.</span>
+                            <i data-lucide="check-circle"
+                                style="color: #fff; margin-top: 5px; width: 20px; flex-shrink: 0;"></i>
+                            <span>Risiko akibat kelalaian pribadi menjadi tanggung jawab masing-masing peserta.</span>
+                        </li>
+                        <li style="display: flex; gap: 10px; align-items: start; font-size: 1.1rem; color: #fff;">
+                            <i data-lucide="check-circle"
+                                style="color: #fff; margin-top: 5px; width: 20px; flex-shrink: 0;"></i>
+                            <span>Peserta menjaga barang pribadi; kehilangan bukan tanggung jawab penyelenggara.</span>
+                        </li>
+                        <li style="display: flex; gap: 10px; align-items: start; font-size: 1.1rem; color: #fff;">
+                            <i data-lucide="check-circle"
+                                style="color: #fff; margin-top: 5px; width: 20px; flex-shrink: 0;"></i>
+                            <span>Jadwal trip dapat berubah karena cuaca atau kondisi lapangan demi keselamatan.</span>
+                        </li>
+                        <li style="display: flex; gap: 10px; align-items: start; font-size: 1.1rem; color: #fff;">
+                            <i data-lucide="check-circle"
+                                style="color: #fff; margin-top: 5px; width: 20px; flex-shrink: 0;"></i>
+                            <span>Dilarang membawa barang terlarang, minuman keras berlebihan, atau melakukan tindakan
+                                melanggar hukum.</span>
+                        </li>
+                        <li style="display: flex; gap: 10px; align-items: start; font-size: 1.1rem; color: #fff;">
+                            <i data-lucide="check-circle"
+                                style="color: #fff; margin-top: 5px; width: 20px; flex-shrink: 0;"></i>
+                            <span>Peserta yang melanggar dapat dikeluarkan tanpa pengembalian biaya.</span>
+                        </li>
+                        <li style="display: flex; gap: 10px; align-items: start; font-size: 1.1rem; color: #fff;">
+                            <i data-lucide="check-circle"
+                                style="color: #fff; margin-top: 5px; width: 20px; flex-shrink: 0;"></i>
+                            <span>Foto/video selama trip dapat digunakan untuk dokumentasi & promosi.</span>
+                        </li>
+                        <li style="display: flex; gap: 10px; align-items: start; font-size: 1.1rem; color: #fff;">
+                            <i data-lucide="check-circle"
+                                style="color: #fff; margin-top: 5px; width: 20px; flex-shrink: 0;"></i>
+                            <span>Dengan melakukan pembayaran, peserta dianggap setuju dengan semua syarat &
+                                ketentuan.</span>
                         </li>
                     </ul>
                 </div>

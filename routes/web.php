@@ -26,6 +26,7 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/history', [ProfileController::class, 'history'])->name('history');
     Route::get('/profile/edit', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::post('/profile/update', [ProfileController::class, 'update'])->name('profile.update');
+    Route::post('/profile/picture', [ProfileController::class, 'updatePicture'])->name('profile.picture.update');
     Route::get('/checkout/{id}', [ProductController::class, 'checkout'])->name('checkout');
     Route::get('/order/{id}/get-token', [ProfileController::class, 'getToken'])->name('order.get-token');
     Route::post('/order/store', [ProfileController::class, 'storeOrder'])->name('order.store');
