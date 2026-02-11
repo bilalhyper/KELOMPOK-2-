@@ -890,7 +890,7 @@
             padding: 1rem 0;
             margin: 0 auto;
             width: fit-content;
-            max-width: 828px;
+            max-width: 1100px;
             /* Tampilkan maks 3 card */
             overflow-x: auto;
             scroll-behavior: smooth;
@@ -904,10 +904,12 @@
         }
 
         /* Specific Grid for Rental Units (3 in 1 row) */
+        #trail-grid,
+        #jeep-grid,
         #rental-grid {
             display: grid !important;
             grid-template-columns: repeat(3, 1fr) !important;
-            gap: 2.5rem !important;
+            gap: 1.5rem !important;
             max-width: 1100px !important;
             margin: 0 auto !important;
             width: fit-content !important;
@@ -924,10 +926,13 @@
             height: 200px;
         }
 
-        @media (max-width: 1100px) {
+        @media (max-width: 1250px) {
+            #trail-grid,
+            #jeep-grid,
             #rental-grid {
                 grid-template-columns: repeat(2, 1fr) !important;
-                gap: 2rem !important;
+                gap: 1.5rem !important;
+                max-width: 700px !important;
             }
         }
 
@@ -940,9 +945,12 @@
                 font-size: 24px;
             }
 
+            #trail-grid,
+            #jeep-grid,
             #rental-grid {
                 grid-template-columns: 1fr !important;
                 gap: 1.5rem !important;
+                max-width: 100% !important;
             }
 
             #rental-grid .product-new-card {
@@ -1335,9 +1343,11 @@
             transform: scale(1.05);
         }
 
+        #trail-grid .glass-card,
+        #jeep-grid .glass-card,
         #rental-grid .glass-card {
             width: 100%;
-            max-width: 340px;
+            max-width: 320px;
         }
 
         /* Adjust trip cards if needed, or leave them */
