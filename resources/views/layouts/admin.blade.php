@@ -356,17 +356,25 @@
         /* Forms */
         .form-control,
         .form-select {
-            background-color: #000;
+            background-color: #000 !important;
             border: 1px solid var(--border-color);
-            color: #fff;
+            color: #fff !important;
+            color-scheme: dark;
         }
 
         .form-control:focus,
         .form-select:focus {
-            background-color: #000;
+            background-color: #000 !important;
             border-color: var(--primary);
-            color: #fff;
+            color: #fff !important;
             box-shadow: 0 0 0 0.25rem rgba(255, 126, 61, 0.25);
+        }
+
+        /* Ensure options also have black background */
+        .form-control option,
+        .form-select option {
+            background-color: #000 !important;
+            color: #fff !important;
         }
 
         /* Placeholder color */

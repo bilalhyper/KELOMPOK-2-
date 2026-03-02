@@ -210,6 +210,18 @@ class ProfileController extends Controller
             'snap_token' => null // Will be updated below
         ]);
 
+        // Check for "Bayar di Tempat" (COD)
+        if (str_contains($request->payment_method, 'Bayar di Tempat')) {
+             // For COD, we don't need a Snap Token.
+             // We can just return success immediately.
+             return response()->json([
+                'success' => true,
+                'snap_token' => null, // No token needed
+                'order_id' => $orderId,
+                'message' => 'Pesanan berhasil dibuat. Silakan lakukan pembayaran saat pengambilan unit.'
+            ]);
+        }
+
         // Midtrans Integration
         try {
             \Midtrans\Config::$serverKey = config('services.midtrans.server_key');

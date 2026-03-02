@@ -154,10 +154,14 @@
                         $combinedUnits = ($trailUnits ?? collect())->merge($jeepUnits ?? collect())->take(6);
                     @endphp
                     @foreach($combinedUnits as $unit)
-                        <div class="glass-card animate-fade" onclick="window.location='/product/{{ $unit->id }}'">
+                        @php
+                            $isAvailable = in_array(strtolower($unit->status), ['tersedia', 'ready', 'available']);
+                            $action = $isAvailable ? "window.location='/product/{$unit->id}'" : "alert('Unit masih di sewa')";
+                        @endphp
+                        <div class="glass-card animate-fade" onclick="{{ $action }}" style="{{ !$isAvailable ? 'opacity: 0.8; cursor: not-allowed;' : '' }}">
                             <div class="glass-card-image-wrapper">
                                 <img src="{{ $unit->image_path ? asset('storage/' . str_replace('public/', '', $unit->image_path)) : (in_array(strtolower($unit->category), ['jeep']) ? asset('images/jeep-unit.jpg') : asset('images/trail-unit.jpg')) }}"
-                                    alt="{{ $unit->name }}">
+                                    alt="{{ $unit->name }}" style="{{ !$isAvailable ? 'filter: grayscale(100%);' : '' }}">
                             </div>
                             <div class="glass-card-content">
                                 <div class="glass-card-header">
@@ -183,7 +187,7 @@
                                     @endif
 
                                     <div class="stat-item">
-                                        @if(in_array(strtolower($unit->status), ['tersedia', 'ready']))
+                                        @if($isAvailable)
                                             <i data-lucide="check-circle" style="color: #22c55e;"></i>
                                             <span style="color: #22c55e;">{{ $unit->status }}</span>
                                         @else
@@ -198,8 +202,8 @@
                                         <span>Mulai</span>
                                         <strong>Rp{{ number_format($unit->price, 0, ',', '.') }}</strong>
                                     </div>
-                                    <span class="btn-pill">
-                                        Sewa <i data-lucide="plus" style="width: 14px;"></i>
+                                    <span class="btn-pill" style="{{ !$isAvailable ? 'background: #555; border-color: #555;' : '' }}">
+                                        {{ $isAvailable ? 'Sewa ' : 'Disewa' }} <i data-lucide="{{ $isAvailable ? 'plus' : 'lock' }}" style="width: 14px;"></i>
                                     </span>
                                 </div>
                             </div>

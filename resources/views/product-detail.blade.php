@@ -775,8 +775,17 @@
         }
 
         function handleBooking() {
+            const product = @json($product ?? []);
+            
+            // Check Availability for Units (Not for Trips usually, but can be added if needed)
+            const isAvailable = ['tersedia', 'ready', 'available', 'aktif'].includes(product.status?.toLowerCase());
+            
+            if (!isAvailable && product.category !== 'paket-trip') {
+                 alert('Unit masih di sewa');
+                 return;
+            }
+
             @auth
-                            const product = @json($product ?? []);
                 let url = `/checkout/${product.id}?day_type=${selectedType}&qty=1`;
                 if (product.category === 'paket-trip') {
                     url += '&type=trip';
@@ -785,13 +794,21 @@
             @else
                 openModal();
             @endauth
-            }
+        }
 
         function openModal() {
             const modal = document.getElementById('loginModal');
             const loginBtn = modal.querySelector('.login-link-modal');
             const registerBtn = modal.querySelector('.register-link-modal');
             const product = @json($product ?? []);
+            
+            // Check status in modal too just in case
+            const isAvailable = ['tersedia', 'ready', 'available', 'aktif'].includes(product.status?.toLowerCase());
+             if (!isAvailable && product.category !== 'paket-trip') {
+                 alert('Unit masih di sewa');
+                 closeModal();
+                 return;
+            }
 
             let url = `/checkout/${product.id}?day_type=${selectedType}&qty=1`;
             if (product.category === 'paket-trip') {

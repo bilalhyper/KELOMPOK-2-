@@ -24,10 +24,13 @@ class DatabaseSeeder extends Seeder
             'is_admin' => true,
         ]);
 
+        User::factory(10)->create();
+
         $this->call([
             UnitSeeder::class,
             TripSeeder::class,
             VideoSeeder::class,
+            OrderSeeder::class,
         ]);
     }
 }

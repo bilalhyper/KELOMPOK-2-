@@ -51,17 +51,20 @@
                         if ($isJeep) {
                             $subtitle = 'Toyota Hardtop 4x4'; // Or $unit->model if available
                         } else {
-                            $subtitle = $unit->cc ? "Kawasaki KLX {$unit->cc}cc" : 'Kawasaki KLX 150cc';
+                            $subtitle = $unit->cc ? "{$unit->cc}cc" : '150cc';
                         }
+                        
+                        $isAvailable = in_array(strtolower($unit->status), ['tersedia', 'ready', 'available']);
+                        $action = $isAvailable ? "window.location='/product/{$unit->id}'" : "alert('Unit masih di sewa')";
                     @endphp
                     <div class="product-new-card reveal filter-item" data-category="{{ $isJeep ? 'jeep' : 'trail' }}"
-                        onclick="window.location='/product/{{ $unit->id }}'">
+                        onclick="{{ $action }}" style="{{ !$isAvailable ? 'opacity: 0.8; cursor: not-allowed;' : '' }}">
 
                         {{-- Image Section (Nike Style - Floating Rounded) --}}
                         <div class="product-image-container">
                             <div class="product-new-image">
                                 <img src="{{ $unit->image_path ? asset('storage/' . str_replace('public/', '', $unit->image_path)) : asset('images/' . $defaultImage) }}"
-                                    alt="{{ $unit->name }}">
+                                    alt="{{ $unit->name }}" style="{{ !$isAvailable ? 'filter: grayscale(100%);' : '' }}">
                             </div>
                         </div>
 
@@ -117,10 +120,10 @@
                                 <div class="spec-item-new">
                                     <div class="spec-icon-box white-icon">
                                         <i
-                                            class="fa-solid {{ in_array(strtolower($unit->status), ['tersedia', 'ready', 'available']) ? 'fa-circle-check' : 'fa-circle-xmark' }}"></i>
+                                            class="fa-solid {{ $isAvailable ? 'fa-circle-check' : 'fa-circle-xmark' }}"></i>
                                     </div>
                                     <span class="spec-text">
-                                        {{ in_array(strtolower($unit->status), ['tersedia', 'ready', 'available']) ? 'Tersedia' : $unit->status }}
+                                        {{ $isAvailable ? 'Tersedia' : $unit->status }}
                                     </span>
                                 </div>
                             </div>
@@ -134,7 +137,9 @@
                                     <span class="price-label">Mulai dari</span>
                                     <span class="product-new-price">Rp {{ number_format($unit->price, 0, ',', '.') }}</span>
                                 </div>
-                                <span class="product-new-btn">BOOKING</span>
+                                <span class="product-new-btn" style="{{ !$isAvailable ? 'background: #555;' : '' }}">
+                                    {{ $isAvailable ? 'BOOKING' : 'DISEWA' }}
+                                </span>
                             </div>
                         </div>
                     </div>
@@ -788,6 +793,39 @@
         .unit-rating-new i {
             font-size: 12px;
             color: #F1780F;
+        }
+
+        /* Pagination matching Trip Page */
+        .pagination-new {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 40px;
+        }
+
+        .page-link-new {
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #222;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: 0.2s;
+            font-size: 14px;
+        }
+
+        .page-link-new.active,
+        .page-link-new:hover {
+            background: #F1780F;
+            color: #fff;
+        }
+
+        .page-link-new.disabled {
+            opacity: 0.5;
+            cursor: default;
         }
     </style>
 

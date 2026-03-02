@@ -54,5 +54,8 @@ class UnitSeeder extends Seeder
         foreach ($units as $unit) {
             Unit::updateOrCreate(['name' => $unit['name']], $unit);
         }
+
+        // Add 10 more random units using factory
+        Unit::factory(10)->create();
     }
 }

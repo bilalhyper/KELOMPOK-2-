@@ -41,5 +41,8 @@ class TripSeeder extends Seeder
         foreach ($trips as $trip) {
             Trip::updateOrCreate(['name' => $trip['name']], $trip);
         }
+
+        // Add 5 more random trips using factory
+        Trip::factory(5)->create();
     }
 }

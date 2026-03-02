@@ -69,3 +69,8 @@ Route::middleware(['auth', 'admin'])->group(function () {
 // Midtrans Callback (Exclude from CSRF)
 Route::post('/api/midtrans/callback', [ProfileController::class, 'handleNotification'])->name('midtrans.callback');
 
+// Data Fetching Tutorial Routes
+use App\Http\Controllers\RentalController;
+Route::get('/tutorial/rental', [RentalController::class, 'index'])->name('tutorial.rental');
+Route::get('/tutorial/unit/{id}', [RentalController::class, 'show'])->name('tutorial.unit.show');
+

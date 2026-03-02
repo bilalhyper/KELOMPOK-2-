@@ -1014,26 +1014,33 @@
                         .then(response => response.json())
                         .then(data => {
                             if (data.success) {
-                                window.snap.pay(data.snap_token, {
-                                    onSuccess: function (result) {
-                                        window.location.href = '{{ route("history") }}?success=1';
-                                    },
-                                    onPending: function (result) {
-                                        window.location.href = '{{ route("history") }}';
-                                    },
-                                    onError: function (result) {
-                                        alert("Pembayaran gagal!");
-                                        submitBtn.innerHTML = 'Lanjut Pembayaran';
-                                        submitBtn.disabled = false;
-                                        submitBtn.style.opacity = '1';
-                                    },
-                                    onClose: function () {
-                                        alert('Anda menutup popup tanpa menyelesaikan pembayaran.');
-                                        submitBtn.innerHTML = 'Lanjut Pembayaran';
-                                        submitBtn.disabled = false;
-                                        submitBtn.style.opacity = '1';
-                                    }
-                                });
+                                if (data.snap_token) {
+                                    // Midtrans Payment
+                                    window.snap.pay(data.snap_token, {
+                                        onSuccess: function (result) {
+                                            window.location.href = '{{ route("history") }}?success=1';
+                                        },
+                                        onPending: function (result) {
+                                            window.location.href = '{{ route("history") }}';
+                                        },
+                                        onError: function (result) {
+                                            alert("Pembayaran gagal!");
+                                            submitBtn.innerHTML = 'Lanjut Pembayaran';
+                                            submitBtn.disabled = false;
+                                            submitBtn.style.opacity = '1';
+                                        },
+                                        onClose: function () {
+                                            alert('Anda menutup popup tanpa menyelesaikan pembayaran.');
+                                            submitBtn.innerHTML = 'Lanjut Pembayaran';
+                                            submitBtn.disabled = false;
+                                            submitBtn.style.opacity = '1';
+                                        }
+                                    });
+                                } else {
+                                    // Direct Success (COD / Bayar di Tempat)
+                                    // alert(data.message || 'Pesanan berhasil dibuat!');
+                                    window.location.href = '{{ route("history") }}?success=1';
+                                }
                             } else {
                                 alert('Terjadi kesalahan: ' + (data.message || 'Gagal membuat pesanan'));
                                 submitBtn.innerHTML = 'Lanjut Pembayaran';
@@ -1041,6 +1048,7 @@
                                 submitBtn.style.opacity = '1';
                             }
                         })
+
                         .catch(error => {
                             console.error('Error:', error);
                             alert('Terjadi kesalahan sistem.');
